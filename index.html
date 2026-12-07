@@ -445,7 +445,7 @@
       if (e.code === "Space") { e.preventDefault(); playCurrentSection(); }
     });
 
-    fetch("./songs.json")
+    fetch("./songs.json?v=" + Date.now(), { cache: "no-store" })
       .then((r) => r.json())
       .then((data) => { songs = data; selectSong(0); })
       .catch(() => {
