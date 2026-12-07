@@ -292,7 +292,13 @@
     <div id="scoreWrap" class="score-wrap">
       <div class="score-header">
         <span id="scoreLabel">Grand Staff Score — click any bar to play</span>
-        <span>Amber: RH Voicing • Blue: LH Bass • White: Melody</span>
+        <div style="display:flex;align-items:center;gap:8px;flex-wrap:wrap;">
+          <span>Amber: RH • Blue: LH • White: Melody</span>
+          <button class="ctrl" id="importMelodyBtn" style="padding:4px 10px;font-size:0.76rem;">📂 Import Melodies</button>
+          <button class="ctrl" id="downloadTemplateBtn" style="padding:4px 10px;font-size:0.76rem;">⬇ Template</button>
+          <button class="ctrl" id="clearMelodyBtn" style="padding:4px 10px;font-size:0.76rem;display:none;">✕ Clear Local</button>
+          <input id="melodyFileInput" type="file" accept=".json,application/json" style="display:none;" />
+        </div>
       </div>
       <div id="scoreContainer"></div>
     </div>
@@ -993,9 +999,90 @@
     document.addEventListener("fullscreenchange", updateFsBtn);
     document.addEventListener("webkitfullscreenchange", updateFsBtn);
 
+    const MELODY_STORAGE_KEY = "jazz_reharm_melodies_v1";
+    let localMelodies = {};
+    try { localMelodies = JSON.parse(localStorage.getItem(MELODY_STORAGE_KEY) || "{}"); } catch (_) { localMelodies = {}; }
+
+    function applyLocalMelodies() {
+      const hasAny = Object.keys(localMelodies).length > 0;
+      document.getElementById("clearMelodyBtn").style.display = hasAny ? "" : "none";
+      songs.forEach((s) => {
+        const songMels = localMelodies[s.id];
+        s.sections.forEach((sec) => {
+          const secMels = songMels && songMels[sec.name];
+          sec.chords.forEach((ch, idx) => {
+            if (!ch._baseMelody) ch._baseMelody = ch.melody ? [...ch.melody] : null;
+            let custom = null;
+            if (Array.isArray(secMels) && Array.isArray(secMels[idx]) && secMels[idx].length) {
+              custom = secMels[idx];
+            } else if (secMels && typeof secMels === "object" && !Array.isArray(secMels)) {
+              const entry = secMels[ch.bar];
+              if (Array.isArray(entry) && entry.length) custom = entry;
+              else if (entry && Array.isArray(entry.notes) && entry.notes.length) custom = entry.notes;
+            }
+            if (custom) ch.melody = custom;
+            else if (ch._baseMelody) ch.melody = [...ch._baseMelody];
+            else delete ch.melody;
+          });
+        });
+      });
+    }
+
+    document.getElementById("importMelodyBtn").onclick = () => {
+      document.getElementById("melodyFileInput").click();
+    };
+    document.getElementById("melodyFileInput").onchange = (e) => {
+      const file = e.target.files && e.target.files[0];
+      if (!file) return;
+      const reader = new FileReader();
+      reader.onload = () => {
+        try {
+          const parsed = JSON.parse(reader.result);
+          localMelodies = { ...localMelodies, ...parsed };
+          localStorage.setItem(MELODY_STORAGE_KEY, JSON.stringify(localMelodies));
+          applyLocalMelodies();
+          render();
+          document.getElementById("soundStatus").textContent = "Melodies saved locally!";
+          setTimeout(() => { document.getElementById("soundStatus").textContent = ""; }, 3000);
+        } catch (err) {
+          alert("Could not parse melodies JSON: " + err.message);
+        }
+        e.target.value = "";
+      };
+      reader.readAsText(file);
+    };
+    document.getElementById("clearMelodyBtn").onclick = () => {
+      localMelodies = {};
+      localStorage.removeItem(MELODY_STORAGE_KEY);
+      applyLocalMelodies();
+      render();
+    };
+    document.getElementById("downloadTemplateBtn").onclick = () => {
+      const tpl = {};
+      songs.forEach((s) => {
+        tpl[s.id] = {};
+        s.sections.forEach((sec) => {
+          tpl[s.id][sec.name] = {};
+          sec.chords.forEach((ch) => {
+            tpl[s.id][sec.name][ch.bar] = {
+              chord: ch.reharm,
+              notes: ch.melody ? [...ch.melody] : []
+            };
+          });
+        });
+      });
+      const blob = new Blob([JSON.stringify(tpl, null, 2)], { type: "application/json" });
+      const url = URL.createObjectURL(blob);
+      const a = document.createElement("a");
+      a.href = url;
+      a.download = "melodies-template.json";
+      a.click();
+      URL.revokeObjectURL(url);
+    };
+
     fetch("./songs.json?v=" + Date.now(), { cache: "no-store" })
       .then((r) => r.json())
-      .then((data) => { songs = data; selectSong(0); })
+      .then((data) => { songs = data; applyLocalMelodies(); selectSong(0); })
       .catch(() => {
         document.getElementById("songList").innerHTML =
           `<div style="color:#f87171;font-size:0.85rem;">Could not load songs.json. Open via GitHub Pages or a local server.</div>`;
