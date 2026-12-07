@@ -293,11 +293,11 @@
       <div class="score-header">
         <span id="scoreLabel">Grand Staff Score — click any bar to play</span>
         <div style="display:flex;align-items:center;gap:8px;flex-wrap:wrap;">
-          <span>Amber: RH • Blue: LH • White: Melody</span>
-          <button class="ctrl" id="importMelodyBtn" style="padding:4px 10px;font-size:0.76rem;">📂 Import Melodies</button>
+          <span>Amber: RH • Blue: LH • White/Mint: Melody</span>
+          <button class="ctrl" id="importMelodyBtn" style="padding:4px 10px;font-size:0.76rem;">📂 Import MIDI / JSON</button>
           <button class="ctrl" id="downloadTemplateBtn" style="padding:4px 10px;font-size:0.76rem;">⬇ Template</button>
           <button class="ctrl" id="clearMelodyBtn" style="padding:4px 10px;font-size:0.76rem;display:none;">✕ Clear Local</button>
-          <input id="melodyFileInput" type="file" accept=".json,application/json" style="display:none;" />
+          <input id="melodyFileInput" type="file" accept=".json,.mid,.midi,application/json,audio/midi,audio/x-midi" style="display:none;" />
         </div>
       </div>
       <div id="scoreContainer"></div>
@@ -361,8 +361,8 @@
       while (bassM > 55 && Math.min(...rhMs) - bassM >= 12) { bassM -= 12; }
       while (Math.max(...rhMs) > 79) { rhMs = rhMs.map((m) => m - 12); }
 
-      const melody = ch.melody
-        ? ch.melody.map((n) => {
+      const mapLine = (arr) => arr
+        ? arr.map((n) => {
             let mm = noteToMidi(n) + transposeSemi;
             while (mm > 84) mm -= 12;
             while (mm < 55) mm += 12;
@@ -376,7 +376,8 @@
         reharm: transposeSymbol(ch.reharm, transposeSemi, useSharps),
         bass: midiToNoteName(bassM, useSharps),
         rh: rhMs.map((m) => midiToNoteName(m, useSharps)),
-        melody,
+        melody: mapLine(ch.melody),
+        guide: mapLine(ch.guide),
       };
     }
     function populateKeySelect(song) {
@@ -746,10 +747,13 @@
       const bassBotY = bassTopY + 40;
       const [tsTop, tsBot] = (song.timeSig || "4/4").split("/");
       const hasMelody = chords.some((c) => c.melody && c.melody.length);
+      const hasGuide = !hasMelody && chords.some((c) => c.guide && c.guide.length);
 
       document.getElementById("scoreLabel").textContent = hasMelody
         ? "Lead Sheet & Grand Staff Score (Melody + Reharm Voicings) — click any bar to play"
-        : "Grand Staff Reharm Score (RH Voicings + LH Bass) — click any bar to play";
+        : hasGuide
+          ? "Grand Staff Score (Guide-Tone Practice Line + Reharm Voicings) — click any bar to play"
+          : "Grand Staff Reharm Score (RH Voicings + LH Bass) — click any bar to play";
 
       const parts = [`<svg class="score-svg" viewBox="0 0 ${rowW} ${totalH}" xmlns="http://www.w3.org/2000/svg">`];
 
@@ -835,12 +839,14 @@
             prevShifted = shifted;
           });
 
-          // Melody notes (for public-domain songs that include melody)
-          if (c.melody && c.melody.length) {
-            const count = c.melody.length;
+          // Melody (white) or built-in Guide-Tone Practice Line (mint)
+          const lineNotes = (c.melody && c.melody.length) ? c.melody : (c.guide && c.guide.length ? c.guide : null);
+          const lineColor = (c.melody && c.melody.length) ? "#ffffff" : "#6ee7b7";
+          if (lineNotes) {
+            const count = lineNotes.length;
             const startX = bx + 78;
             const availW = barW - 92;
-            c.melody.forEach((mn, mi) => {
+            lineNotes.forEach((mn, mi) => {
               const mp = parseStaffNote(mn);
               const mx = startX + (count === 1 ? availW * 0.35 : (mi / (count - 1)) * availW);
               const my = y0 + trebleBotY - (mp.step - 30) * 5;
@@ -853,14 +859,14 @@
                 parts.push(`<line x1="${mx - 9}" y1="${ly}" x2="${mx + 9}" y2="${ly}" stroke="#94a3b8" stroke-width="1"/>`);
               }
               if (mp.acc) {
-                parts.push(`<text x="${mx - 14}" y="${my + 4}" fill="#ffffff" font-size="12" font-family="serif">${mp.acc}</text>`);
+                parts.push(`<text x="${mx - 14}" y="${my + 4}" fill="${lineColor}" font-size="12" font-family="serif">${mp.acc}</text>`);
               }
-              parts.push(`<ellipse cx="${mx}" cy="${my}" rx="5.2" ry="3.8" transform="rotate(-18 ${mx} ${my})" fill="#ffffff"/>`);
+              parts.push(`<ellipse cx="${mx}" cy="${my}" rx="5.2" ry="3.8" transform="rotate(-18 ${mx} ${my})" fill="${lineColor}"/>`);
               // Stem (up if below B4, down if B4 or above)
               if (mp.step < 34) {
-                parts.push(`<line x1="${mx + 4.8}" y1="${my}" x2="${mx + 4.8}" y2="${my - 24}" stroke="#ffffff" stroke-width="1.3"/>`);
+                parts.push(`<line x1="${mx + 4.8}" y1="${my}" x2="${mx + 4.8}" y2="${my - 24}" stroke="${lineColor}" stroke-width="1.3"/>`);
               } else {
-                parts.push(`<line x1="${mx - 4.8}" y1="${my}" x2="${mx - 4.8}" y2="${my + 24}" stroke="#ffffff" stroke-width="1.3"/>`);
+                parts.push(`<line x1="${mx - 4.8}" y1="${my}" x2="${mx - 4.8}" y2="${my + 24}" stroke="${lineColor}" stroke-width="1.3"/>`);
               }
             });
           }
@@ -1028,28 +1034,120 @@
       });
     }
 
+    function parseMidiToNotes(buf) {
+      const dv = new DataView(buf);
+      if (dv.getUint32(0) !== 0x4d546864) throw new Error("Not a valid MIDI file");
+      const nTracks = dv.getUint16(10);
+      const tpq = dv.getUint16(12) || 480;
+      let off = 14;
+      const tracks = [];
+
+      for (let t = 0; t < nTracks && off + 8 <= dv.byteLength; t++) {
+        const id = dv.getUint32(off);
+        const len = dv.getUint32(off + 4);
+        off += 8;
+        const end = Math.min(off + len, dv.byteLength);
+        if (id !== 0x4d54726b) { off = end; continue; }
+        let p = off, tick = 0, running = 0;
+        const notes = [];
+        while (p < end) {
+          let delta = 0, b;
+          do { b = dv.getUint8(p++); delta = (delta << 7) | (b & 0x7f); } while ((b & 0x80) && p < end);
+          tick += delta;
+          if (p >= end) break;
+          let st = dv.getUint8(p);
+          if (st & 0x80) { p++; running = st; } else { st = running; }
+          const type = st & 0xf0, ch = st & 0x0f;
+          if (type === 0x90) {
+            const note = dv.getUint8(p++), vel = dv.getUint8(p++);
+            if (vel > 0 && ch !== 9) notes.push({ beat: tick / tpq, midi: note });
+          } else if (type === 0x80 || type === 0xa0 || type === 0xb0 || type === 0xe0) {
+            p += 2;
+          } else if (type === 0xc0 || type === 0xd0) {
+            p += 1;
+          } else if (st === 0xff) {
+            p++; // meta type
+            let mlen = 0;
+            do { b = dv.getUint8(p++); mlen = (mlen << 7) | (b & 0x7f); } while ((b & 0x80) && p < end);
+            p += mlen;
+          } else if (st === 0xf0 || st === 0xf7) {
+            let slen = 0;
+            do { b = dv.getUint8(p++); slen = (slen << 7) | (b & 0x7f); } while ((b & 0x80) && p < end);
+            p += slen;
+          } else {
+            break;
+          }
+        }
+        if (notes.length) tracks.push(notes);
+        off = end;
+      }
+      if (!tracks.length) throw new Error("No melody notes found in MIDI");
+      // Pick the track with highest average pitch (melody track)
+      tracks.sort((a, b) => {
+        const avgA = a.reduce((s, n) => s + n.midi, 0) / a.length;
+        const avgB = b.reduce((s, n) => s + n.midi, 0) / b.length;
+        return avgB - avgA;
+      });
+      // Skyline filter: keep highest note per 1/4-beat slot
+      const bySlot = new Map();
+      tracks[0].forEach((n) => {
+        const slot = Math.round(n.beat * 4);
+        if (!bySlot.has(slot) || n.midi > bySlot.get(slot).midi) bySlot.set(slot, n);
+      });
+      return Array.from(bySlot.values()).sort((a, b) => a.beat - b.beat);
+    }
+
     document.getElementById("importMelodyBtn").onclick = () => {
       document.getElementById("melodyFileInput").click();
     };
     document.getElementById("melodyFileInput").onchange = (e) => {
       const file = e.target.files && e.target.files[0];
       if (!file) return;
+      const isMidi = /\.midi?$/i.test(file.name);
       const reader = new FileReader();
       reader.onload = () => {
         try {
-          const parsed = JSON.parse(reader.result);
-          localMelodies = { ...localMelodies, ...parsed };
-          localStorage.setItem(MELODY_STORAGE_KEY, JSON.stringify(localMelodies));
-          applyLocalMelodies();
-          render();
-          document.getElementById("soundStatus").textContent = "Melodies saved locally!";
-          setTimeout(() => { document.getElementById("soundStatus").textContent = ""; }, 3000);
+          if (isMidi) {
+            const midiNotes = parseMidiToNotes(reader.result);
+            const song = songs[songIdx];
+            const sec = song.sections[secIdx];
+            const info = parseKeyInfo(song.key);
+            const useSharps = targetKeyUsesSharps(info.pc, info.isMinor);
+            const firstBeat = Math.floor(midiNotes[0].beat);
+            let cursor = firstBeat;
+            if (!localMelodies[song.id]) localMelodies[song.id] = {};
+            const secMap = {};
+            sec.chords.forEach((ch) => {
+              const dur = ch.beats || 4;
+              const inBar = midiNotes
+                .filter((n) => n.beat >= cursor - 0.15 && n.beat < cursor + dur - 0.15)
+                .slice(0, 4)
+                .map((n) => midiToNoteName(n.midi, useSharps));
+              if (inBar.length) secMap[ch.bar] = inBar;
+              cursor += dur;
+            });
+            localMelodies[song.id][sec.name] = secMap;
+            localStorage.setItem(MELODY_STORAGE_KEY, JSON.stringify(localMelodies));
+            applyLocalMelodies();
+            render();
+            document.getElementById("soundStatus").textContent = `MIDI imported to ${song.title}!`;
+            setTimeout(() => { document.getElementById("soundStatus").textContent = ""; }, 3500);
+          } else {
+            const parsed = JSON.parse(reader.result);
+            localMelodies = { ...localMelodies, ...parsed };
+            localStorage.setItem(MELODY_STORAGE_KEY, JSON.stringify(localMelodies));
+            applyLocalMelodies();
+            render();
+            document.getElementById("soundStatus").textContent = "Melodies saved locally!";
+            setTimeout(() => { document.getElementById("soundStatus").textContent = ""; }, 3000);
+          }
         } catch (err) {
-          alert("Could not parse melodies JSON: " + err.message);
+          alert("Could not import file: " + err.message);
         }
         e.target.value = "";
       };
-      reader.readAsText(file);
+      if (isMidi) reader.readAsArrayBuffer(file);
+      else reader.readAsText(file);
     };
     document.getElementById("clearMelodyBtn").onclick = () => {
       localMelodies = {};

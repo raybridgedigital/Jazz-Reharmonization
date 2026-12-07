@@ -27,7 +27,11 @@
               "5"
             ],
             "trick": "Gm7 in 1st inversion",
-            "beats": 4
+            "beats": 4,
+            "guide": [
+              "Bb4",
+              "G4"
+            ]
           },
           {
             "bar": "2",
@@ -47,7 +51,11 @@
               "#9"
             ],
             "trick": "All 4 notes move by step from Bar 1",
-            "beats": 4
+            "beats": 4,
+            "guide": [
+              "Ab4",
+              "A4"
+            ]
           },
           {
             "bar": "3",
@@ -67,7 +75,11 @@
               "13"
             ],
             "trick": "Keep A; drop top 3 notes a half-step",
-            "beats": 4
+            "beats": 4,
+            "guide": [
+              "A4",
+              "G4"
+            ]
           },
           {
             "bar": "4",
@@ -87,7 +99,11 @@
               "9"
             ],
             "trick": "G–A rub on bottom, D–F on top",
-            "beats": 4
+            "beats": 4,
+            "guide": [
+              "G4",
+              "F4"
+            ]
           },
           {
             "bar": "5",
@@ -107,7 +123,11 @@
               "b5"
             ],
             "trick": "G on bottom + C–D–Eb cluster",
-            "beats": 4
+            "beats": 4,
+            "guide": [
+              "G4",
+              "C5"
+            ]
           },
           {
             "bar": "6",
@@ -127,7 +147,11 @@
               "#9"
             ],
             "trick": "F#–C tritone + Bb–F fifth",
-            "beats": 4
+            "beats": 4,
+            "guide": [
+              "C5",
+              "Bb4"
+            ]
           },
           {
             "bar": "7",
@@ -147,7 +171,11 @@
               "5"
             ],
             "trick": "D major triad (F#–A–D) + Bb",
-            "beats": 4
+            "beats": 4,
+            "guide": [
+              "Bb4",
+              "A4"
+            ]
           },
           {
             "bar": "8",
@@ -167,7 +195,11 @@
               "#11"
             ],
             "trick": "Tritone sub; slides down half-step to Bar 9",
-            "beats": 4
+            "beats": 4,
+            "guide": [
+              "G4",
+              "F4"
+            ]
           }
         ]
       },
@@ -192,7 +224,11 @@
               "5"
             ],
             "trick": "Gm7 in 1st inversion",
-            "beats": 4
+            "beats": 4,
+            "guide": [
+              "Bb4",
+              "G4"
+            ]
           },
           {
             "bar": "10",
@@ -212,7 +248,11 @@
               "#9"
             ],
             "trick": "All 4 notes move by step",
-            "beats": 4
+            "beats": 4,
+            "guide": [
+              "Ab4",
+              "A4"
+            ]
           },
           {
             "bar": "11",
@@ -232,7 +272,11 @@
               "13"
             ],
             "trick": "Keep A; drop top 3 notes a half-step",
-            "beats": 4
+            "beats": 4,
+            "guide": [
+              "A4",
+              "G4"
+            ]
           },
           {
             "bar": "12",
@@ -252,7 +296,11 @@
               "9"
             ],
             "trick": "G–A rub on bottom, D–F on top",
-            "beats": 4
+            "beats": 4,
+            "guide": [
+              "G4",
+              "F4"
+            ]
           },
           {
             "bar": "13",
@@ -272,7 +320,11 @@
               "b5"
             ],
             "trick": "G + C–D–Eb cluster",
-            "beats": 4
+            "beats": 4,
+            "guide": [
+              "G4",
+              "C5"
+            ]
           },
           {
             "bar": "14",
@@ -292,7 +344,11 @@
               "#9"
             ],
             "trick": "F#–C tritone + Bb–F fifth",
-            "beats": 4
+            "beats": 4,
+            "guide": [
+              "C5",
+              "Bb4"
+            ]
           },
           {
             "bar": "15",
@@ -312,7 +368,11 @@
               "5"
             ],
             "trick": "Dm7 shape (F–A–D) + Bb",
-            "beats": 4
+            "beats": 4,
+            "guide": [
+              "Bb4",
+              "A4"
+            ]
           },
           {
             "bar": "16",
@@ -332,7 +392,11 @@
               "5"
             ],
             "trick": "Just drop F down to E",
-            "beats": 4
+            "beats": 4,
+            "guide": [
+              "A4",
+              "Bb4"
+            ]
           }
         ]
       },
@@ -357,7 +421,11 @@
               "b5"
             ],
             "trick": "G on bottom + C–D–Eb cluster",
-            "beats": 4
+            "beats": 4,
+            "guide": [
+              "G4",
+              "C5"
+            ]
           },
           {
             "bar": "18",
@@ -377,7 +445,11 @@
               "b9"
             ],
             "trick": "Keep Eb on top from Bar 17",
-            "beats": 4
+            "beats": 4,
+            "guide": [
+              "C5",
+              "Bb4"
+            ]
           },
           {
             "bar": "19",
@@ -397,7 +469,11 @@
               "5"
             ],
             "trick": "Smooth half-step drop into Gm9",
-            "beats": 4
+            "beats": 4,
+            "guide": [
+              "Bb4",
+              "A4"
+            ]
           },
           {
             "bar": "20",
@@ -417,7 +493,11 @@
               "5"
             ],
             "trick": "Drop F down to E",
-            "beats": 4
+            "beats": 4,
+            "guide": [
+              "A4",
+              "Bb4"
+            ]
           },
           {
             "bar": "21",
@@ -437,7 +517,11 @@
               "5"
             ],
             "trick": "Gm7 in 1st inversion",
-            "beats": 4
+            "beats": 4,
+            "guide": [
+              "Bb4",
+              "G4"
+            ]
           },
           {
             "bar": "22",
@@ -457,7 +541,11 @@
               "b9"
             ],
             "trick": "D–Eb rub in middle, Gb on top",
-            "beats": 4
+            "beats": 4,
+            "guide": [
+              "Gb4",
+              "A4"
+            ]
           },
           {
             "bar": "23",
@@ -477,7 +565,11 @@
               "13"
             ],
             "trick": "Clean resolution with D (3rd)",
-            "beats": 4
+            "beats": 4,
+            "guide": [
+              "A4",
+              "G4"
+            ]
           },
           {
             "bar": "24",
@@ -497,7 +589,11 @@
               "9"
             ],
             "trick": "G–A rub on bottom, D–F on top",
-            "beats": 4
+            "beats": 4,
+            "guide": [
+              "G4",
+              "F4"
+            ]
           }
         ]
       },
@@ -522,7 +618,11 @@
               "b5"
             ],
             "trick": "G + C–D–Eb cluster",
-            "beats": 4
+            "beats": 4,
+            "guide": [
+              "G4",
+              "C5"
+            ]
           },
           {
             "bar": "26",
@@ -542,7 +642,11 @@
               "#9"
             ],
             "trick": "F#–C tritone + Bb–F fifth",
-            "beats": 4
+            "beats": 4,
+            "guide": [
+              "C5",
+              "Bb4"
+            ]
           },
           {
             "bar": "27a",
@@ -562,7 +666,10 @@
               "5"
             ],
             "trick": "Starts chromatic walkdown (2 beats)",
-            "beats": 2
+            "beats": 2,
+            "guide": [
+              "Bb4"
+            ]
           },
           {
             "bar": "27b",
@@ -582,7 +689,10 @@
               "b13"
             ],
             "trick": "Keep Bb–D; drop F–A down a half-step",
-            "beats": 2
+            "beats": 2,
+            "guide": [
+              "Bb4"
+            ]
           },
           {
             "bar": "28a",
@@ -602,7 +712,10 @@
               "5"
             ],
             "trick": "Slide whole shape down a step",
-            "beats": 2
+            "beats": 2,
+            "guide": [
+              "Ab4"
+            ]
           },
           {
             "bar": "28b",
@@ -622,7 +735,10 @@
               "b13"
             ],
             "trick": "Mirror Bar 27: drop Eb–G down a half-step",
-            "beats": 2
+            "beats": 2,
+            "guide": [
+              "Ab4"
+            ]
           },
           {
             "bar": "29",
@@ -642,7 +758,11 @@
               "9"
             ],
             "trick": "Classic Lydian landing",
-            "beats": 4
+            "beats": 4,
+            "guide": [
+              "G4",
+              "F4"
+            ]
           },
           {
             "bar": "30",
@@ -662,7 +782,11 @@
               "#11"
             ],
             "trick": "Tritone sub for D7; Ab walks down to G",
-            "beats": 4
+            "beats": 4,
+            "guide": [
+              "Gb4",
+              "Bb4"
+            ]
           },
           {
             "bar": "31",
@@ -682,7 +806,11 @@
               "5"
             ],
             "trick": "Resolve home to Gm9",
-            "beats": 4
+            "beats": 4,
+            "guide": [
+              "Bb4",
+              "A4"
+            ]
           },
           {
             "bar": "32",
@@ -702,7 +830,11 @@
               "#11"
             ],
             "trick": "Slides down half-step back to Bar 1",
-            "beats": 4
+            "beats": 4,
+            "guide": [
+              "G4",
+              "F4"
+            ]
           }
         ]
       }
@@ -737,7 +869,10 @@
               "5"
             ],
             "trick": "D major triad (F#–A–D) + B",
-            "beats": 2
+            "beats": 2,
+            "guide": [
+              "A4"
+            ]
           },
           {
             "bar": "1b",
@@ -757,7 +892,10 @@
               "b9"
             ],
             "trick": "Keep D; B→C, A→G#",
-            "beats": 2
+            "beats": 2,
+            "guide": [
+              "G#4"
+            ]
           },
           {
             "bar": "2a",
@@ -777,7 +915,10 @@
               "5"
             ],
             "trick": "All 4 notes drop cleanly by step",
-            "beats": 2
+            "beats": 2,
+            "guide": [
+              "G4"
+            ]
           },
           {
             "bar": "2b",
@@ -797,7 +938,10 @@
               "#11"
             ],
             "trick": "Tritone sub; keep C, drop other 3",
-            "beats": 2
+            "beats": 2,
+            "guide": [
+              "F#4"
+            ]
           },
           {
             "bar": "3a",
@@ -817,7 +961,10 @@
               "5"
             ],
             "trick": "Keep F# & D; middle drops half-step",
-            "beats": 2
+            "beats": 2,
+            "guide": [
+              "F#4"
+            ]
           },
           {
             "bar": "3b",
@@ -837,7 +984,10 @@
               "b7"
             ],
             "trick": "1-finger move: just drop A to G",
-            "beats": 2
+            "beats": 2,
+            "guide": [
+              "F#4"
+            ]
           },
           {
             "bar": "4a",
@@ -857,7 +1007,10 @@
               "5"
             ],
             "trick": "G on bottom + C–D–E cluster",
-            "beats": 2
+            "beats": 2,
+            "guide": [
+              "G4"
+            ]
           },
           {
             "bar": "4b",
@@ -877,7 +1030,10 @@
               "b9"
             ],
             "trick": "Keep C; G→F#, E→Eb",
-            "beats": 2
+            "beats": 2,
+            "guide": [
+              "F#4"
+            ]
           },
           {
             "bar": "5a",
@@ -897,7 +1053,10 @@
               "13"
             ],
             "trick": "Keep F# & B; Eb→E",
-            "beats": 2
+            "beats": 2,
+            "guide": [
+              "F#4"
+            ]
           },
           {
             "bar": "5b",
@@ -917,7 +1076,10 @@
               "#11"
             ],
             "trick": "Tritone sub for E7; walks down to Am9",
-            "beats": 2
+            "beats": 2,
+            "guide": [
+              "E4"
+            ]
           },
           {
             "bar": "6a",
@@ -937,7 +1099,10 @@
               "5"
             ],
             "trick": "Keep E; bottom 3 drop by step",
-            "beats": 2
+            "beats": 2,
+            "guide": [
+              "E4"
+            ]
           },
           {
             "bar": "6b",
@@ -957,7 +1122,10 @@
               "b9"
             ],
             "trick": "Keep B & C; outer notes drop half-step",
-            "beats": 2
+            "beats": 2,
+            "guide": [
+              "F#4"
+            ]
           },
           {
             "bar": "7a",
@@ -977,7 +1145,10 @@
               "11"
             ],
             "trick": "A on bottom + C#–D–E cluster",
-            "beats": 2
+            "beats": 2,
+            "guide": [
+              "E4"
+            ]
           },
           {
             "bar": "7b",
@@ -997,7 +1168,10 @@
               "b9"
             ],
             "trick": "Keep D; other 3 move by half-step",
-            "beats": 2
+            "beats": 2,
+            "guide": [
+              "F4"
+            ]
           },
           {
             "bar": "8a",
@@ -1017,7 +1191,10 @@
               "5"
             ],
             "trick": "Clean step-down resolution",
-            "beats": 2
+            "beats": 2,
+            "guide": [
+              "E4"
+            ]
           },
           {
             "bar": "8b",
@@ -1037,7 +1214,10 @@
               "#11"
             ],
             "trick": "Slides smoothly into Bar 9",
-            "beats": 2
+            "beats": 2,
+            "guide": [
+              "F#4"
+            ]
           }
         ]
       },
@@ -1062,7 +1242,10 @@
               "5"
             ],
             "trick": "Play Bars 9–14 like A1, then land here",
-            "beats": 2
+            "beats": 2,
+            "guide": [
+              "A4"
+            ]
           },
           {
             "bar": "15b",
@@ -1082,7 +1265,10 @@
               "9"
             ],
             "trick": "Fmaj7 shape; turns G into ii–V to C",
-            "beats": 2
+            "beats": 2,
+            "guide": [
+              "A4"
+            ]
           },
           {
             "bar": "16",
@@ -1102,7 +1288,11 @@
               "13"
             ],
             "trick": "Keep F & E; middle drops half-step",
-            "beats": 4
+            "beats": 4,
+            "guide": [
+              "G#4",
+              "F4"
+            ]
           }
         ]
       },
@@ -1127,7 +1317,11 @@
               "9"
             ],
             "trick": "Bill Evans A-voicing; starts chromatic bass",
-            "beats": 4
+            "beats": 4,
+            "guide": [
+              "A4",
+              "B4"
+            ]
           },
           {
             "bar": "18a",
@@ -1147,7 +1341,10 @@
               "11"
             ],
             "trick": "A + C#–D–E cluster",
-            "beats": 2
+            "beats": 2,
+            "guide": [
+              "A4"
+            ]
           },
           {
             "bar": "18b",
@@ -1167,7 +1364,10 @@
               "#11"
             ],
             "trick": "Keep D–E; drop A–C# to Ab–C",
-            "beats": 2
+            "beats": 2,
+            "guide": [
+              "G#4"
+            ]
           },
           {
             "bar": "19a",
@@ -1187,7 +1387,10 @@
               "5"
             ],
             "trick": "Keep E; bass walks down to A",
-            "beats": 2
+            "beats": 2,
+            "guide": [
+              "G4"
+            ]
           },
           {
             "bar": "19b",
@@ -1207,7 +1410,10 @@
               "#11"
             ],
             "trick": "Tritone sub; bass walks to Ab",
-            "beats": 2
+            "beats": 2,
+            "guide": [
+              "F#4"
+            ]
           },
           {
             "bar": "20",
@@ -1227,7 +1433,11 @@
               "5"
             ],
             "trick": "Completes 6-note chromatic descent to G",
-            "beats": 4
+            "beats": 4,
+            "guide": [
+              "F#4",
+              "A4"
+            ]
           },
           {
             "bar": "21a",
@@ -1247,7 +1457,10 @@
               "b7"
             ],
             "trick": "Tight E–F#–G cluster + B",
-            "beats": 2
+            "beats": 2,
+            "guide": [
+              "G4"
+            ]
           },
           {
             "bar": "21b",
@@ -1267,7 +1480,10 @@
               "b13"
             ],
             "trick": "Keep E & G anchored on bottom",
-            "beats": 2
+            "beats": 2,
+            "guide": [
+              "G4"
+            ]
           },
           {
             "bar": "22a",
@@ -1287,7 +1503,10 @@
               "9"
             ],
             "trick": "Plain Dmaj7 shape",
-            "beats": 2
+            "beats": 2,
+            "guide": [
+              "F#4"
+            ]
           },
           {
             "bar": "22b",
@@ -1307,7 +1526,10 @@
               "13"
             ],
             "trick": "Keep D & C#; middle drops half-step",
-            "beats": 2
+            "beats": 2,
+            "guide": [
+              "F4"
+            ]
           },
           {
             "bar": "23",
@@ -1327,7 +1549,11 @@
               "#11"
             ],
             "trick": "Bright Lydian dominant",
-            "beats": 4
+            "beats": 4,
+            "guide": [
+              "G4",
+              "B4"
+            ]
           },
           {
             "bar": "24a",
@@ -1347,7 +1573,10 @@
               "5"
             ],
             "trick": "Keep G anchored on bottom",
-            "beats": 2
+            "beats": 2,
+            "guide": [
+              "C5"
+            ]
           },
           {
             "bar": "24b",
@@ -1367,7 +1596,10 @@
               "b9"
             ],
             "trick": "Pulls straight back to Section A3",
-            "beats": 2
+            "beats": 2,
+            "guide": [
+              "C5"
+            ]
           }
         ]
       },
@@ -1392,7 +1624,11 @@
               "9"
             ],
             "trick": "Play Bars 25–28 like A1, then land here",
-            "beats": 4
+            "beats": 4,
+            "guide": [
+              "A4",
+              "B4"
+            ]
           },
           {
             "bar": "30a",
@@ -1412,7 +1648,10 @@
               "9"
             ],
             "trick": "Ebmaj7 shape (minor iv swap)",
-            "beats": 2
+            "beats": 2,
+            "guide": [
+              "A#4"
+            ]
           },
           {
             "bar": "30b",
@@ -1432,7 +1671,10 @@
               "13"
             ],
             "trick": "1-finger move: just drop Bb to A",
-            "beats": 2
+            "beats": 2,
+            "guide": [
+              "A4"
+            ]
           },
           {
             "bar": "31–32",
@@ -1452,7 +1694,11 @@
               "#11"
             ],
             "trick": "Dreamy Lydian ending (B–C# shimmer)",
-            "beats": 4
+            "beats": 4,
+            "guide": [
+              "A4",
+              "B4"
+            ]
           }
         ]
       }
@@ -2134,7 +2380,10 @@
               "9"
             ],
             "trick": "Gm7 shape over Eb bass",
-            "beats": 2
+            "beats": 2,
+            "guide": [
+              "Bb4"
+            ]
           },
           {
             "bar": "1b",
@@ -2154,7 +2403,10 @@
               "b7"
             ],
             "trick": "Warm Bb–C rub inside Fm11",
-            "beats": 2
+            "beats": 2,
+            "guide": [
+              "Bb4"
+            ]
           },
           {
             "bar": "2a",
@@ -2174,7 +2426,10 @@
               "11"
             ],
             "trick": "Stepwise climb from Fm11",
-            "beats": 2
+            "beats": 2,
+            "guide": [
+              "Bb4"
+            ]
           },
           {
             "bar": "2b",
@@ -2194,7 +2449,10 @@
               "#11"
             ],
             "trick": "Chromatic passing Lydian chord",
-            "beats": 2
+            "beats": 2,
+            "guide": [
+              "Bb4"
+            ]
           },
           {
             "bar": "3a",
@@ -2214,7 +2472,10 @@
               "9"
             ],
             "trick": "Bill Evans A-voicing",
-            "beats": 2
+            "beats": 2,
+            "guide": [
+              "C5"
+            ]
           },
           {
             "bar": "3b",
@@ -2234,7 +2495,10 @@
               "13"
             ],
             "trick": "G major triad over Bb–Ab",
-            "beats": 2
+            "beats": 2,
+            "guide": [
+              "B4"
+            ]
           },
           {
             "bar": "4a",
@@ -2254,7 +2518,10 @@
               "9"
             ],
             "trick": "Clean resolution to I",
-            "beats": 2
+            "beats": 2,
+            "guide": [
+              "Bb4"
+            ]
           },
           {
             "bar": "4b",
@@ -2274,7 +2541,10 @@
               "b13"
             ],
             "trick": "Secondary dominant into Abm/Dm",
-            "beats": 2
+            "beats": 2,
+            "guide": [
+              "Bb4"
+            ]
           },
           {
             "bar": "5a",
@@ -2294,7 +2564,10 @@
               "5"
             ],
             "trick": "Cm7 shape over Ab",
-            "beats": 2
+            "beats": 2,
+            "guide": [
+              "Bb4"
+            ]
           },
           {
             "bar": "5b",
@@ -2314,7 +2587,10 @@
               "b13"
             ],
             "trick": "Chromatic drop into Cm9",
-            "beats": 2
+            "beats": 2,
+            "guide": [
+              "B4"
+            ]
           },
           {
             "bar": "6a",
@@ -2334,7 +2610,10 @@
               "11"
             ],
             "trick": "Dense modern minor cluster",
-            "beats": 2
+            "beats": 2,
+            "guide": [
+              "Bb4"
+            ]
           },
           {
             "bar": "6b",
@@ -2354,7 +2633,10 @@
               "9"
             ],
             "trick": "Secondary II7 brightens the bar",
-            "beats": 2
+            "beats": 2,
+            "guide": [
+              "A4"
+            ]
           },
           {
             "bar": "7a",
@@ -2374,7 +2656,10 @@
               "13"
             ],
             "trick": "Abmaj7 over Bb bass",
-            "beats": 2
+            "beats": 2,
+            "guide": [
+              "Ab4"
+            ]
           },
           {
             "bar": "7b",
@@ -2394,7 +2679,10 @@
               "9"
             ],
             "trick": "Tritone sub of Bb7 into Eb",
-            "beats": 2
+            "beats": 2,
+            "guide": [
+              "Ab4"
+            ]
           },
           {
             "bar": "8a",
@@ -2414,7 +2702,10 @@
               "9"
             ],
             "trick": "Smooth half-step bass landing",
-            "beats": 2
+            "beats": 2,
+            "guide": [
+              "G4"
+            ]
           },
           {
             "bar": "8b",
@@ -2434,7 +2725,10 @@
               "b13"
             ],
             "trick": "Turnaround back to A2",
-            "beats": 2
+            "beats": 2,
+            "guide": [
+              "Gb4"
+            ]
           }
         ]
       },
@@ -2459,7 +2753,11 @@
               "11"
             ],
             "trick": "Starts ii–V to Ab major",
-            "beats": 4
+            "beats": 4,
+            "guide": [
+              "Ab4",
+              "C5"
+            ]
           },
           {
             "bar": "18",
@@ -2479,7 +2777,11 @@
               "b9"
             ],
             "trick": "C major triad over Eb–Db",
-            "beats": 4
+            "beats": 4,
+            "guide": [
+              "C5",
+              "Db5"
+            ]
           },
           {
             "bar": "19",
@@ -2499,7 +2801,11 @@
               "#11"
             ],
             "trick": "Lydian shimmer on IV",
-            "beats": 4
+            "beats": 4,
+            "guide": [
+              "C5",
+              "Bb4"
+            ]
           },
           {
             "bar": "20a",
@@ -2519,7 +2825,10 @@
               "11"
             ],
             "trick": "Starts classic backdoor ii–V",
-            "beats": 2
+            "beats": 2,
+            "guide": [
+              "Bb4"
+            ]
           },
           {
             "bar": "20b",
@@ -2539,7 +2848,10 @@
               "9"
             ],
             "trick": "Backdoor dominant to Gb",
-            "beats": 2
+            "beats": 2,
+            "guide": [
+              "Bb4"
+            ]
           },
           {
             "bar": "21",
@@ -2559,7 +2871,11 @@
               "5"
             ],
             "trick": "Bbm7 shape over Gb",
-            "beats": 4
+            "beats": 4,
+            "guide": [
+              "Bb4",
+              "Ab4"
+            ]
           },
           {
             "bar": "22",
@@ -2579,7 +2895,11 @@
               "11"
             ],
             "trick": "Chromatic bass descent continues",
-            "beats": 4
+            "beats": 4,
+            "guide": [
+              "Ab4",
+              "G4"
+            ]
           },
           {
             "bar": "23",
@@ -2599,7 +2919,11 @@
               "b9"
             ],
             "trick": "D major triad over F–Eb",
-            "beats": 4
+            "beats": 4,
+            "guide": [
+              "Gb4",
+              "A4"
+            ]
           },
           {
             "bar": "24",
@@ -2619,7 +2943,11 @@
               "b13"
             ],
             "trick": "Altered dominant back to A3",
-            "beats": 4
+            "beats": 4,
+            "guide": [
+              "Ab4",
+              "Gb4"
+            ]
           }
         ]
       },
@@ -2644,7 +2972,10 @@
               "9"
             ],
             "trick": "Return of main theme",
-            "beats": 2
+            "beats": 2,
+            "guide": [
+              "Bb4"
+            ]
           },
           {
             "bar": "25b",
@@ -2664,7 +2995,10 @@
               "b7"
             ],
             "trick": "Stepwise inner voices",
-            "beats": 2
+            "beats": 2,
+            "guide": [
+              "Bb4"
+            ]
           },
           {
             "bar": "26a",
@@ -2684,7 +3018,10 @@
               "11"
             ],
             "trick": "Climb to iii",
-            "beats": 2
+            "beats": 2,
+            "guide": [
+              "Bb4"
+            ]
           },
           {
             "bar": "26b",
@@ -2704,7 +3041,10 @@
               "b9"
             ],
             "trick": "Pulls strongly to Fm",
-            "beats": 2
+            "beats": 2,
+            "guide": [
+              "Bb4"
+            ]
           },
           {
             "bar": "27",
@@ -2724,7 +3064,11 @@
               "11"
             ],
             "trick": "Lush ii chord before tag",
-            "beats": 4
+            "beats": 4,
+            "guide": [
+              "Bb4",
+              "Ab4"
+            ]
           },
           {
             "bar": "28",
@@ -2744,7 +3088,11 @@
               "13"
             ],
             "trick": "Classic holiday cadence",
-            "beats": 4
+            "beats": 4,
+            "guide": [
+              "Ab4",
+              "G4"
+            ]
           },
           {
             "bar": "29a",
@@ -2764,7 +3112,10 @@
               "11"
             ],
             "trick": "Deceptive iii–VI–ii–V tag",
-            "beats": 2
+            "beats": 2,
+            "guide": [
+              "F4"
+            ]
           },
           {
             "bar": "29b",
@@ -2784,7 +3135,10 @@
               "#11"
             ],
             "trick": "Tritone sub of C7",
-            "beats": 2
+            "beats": 2,
+            "guide": [
+              "E4"
+            ]
           },
           {
             "bar": "30a",
@@ -2804,7 +3158,10 @@
               "11"
             ],
             "trick": "Chromatic bass: G→Gb→F→E",
-            "beats": 2
+            "beats": 2,
+            "guide": [
+              "G4"
+            ]
           },
           {
             "bar": "30b",
@@ -2824,7 +3181,10 @@
               "#11"
             ],
             "trick": "Tritone sub of Bb7",
-            "beats": 2
+            "beats": 2,
+            "guide": [
+              "Gb4"
+            ]
           },
           {
             "bar": "31–32",
@@ -2844,7 +3204,11 @@
               "9"
             ],
             "trick": "Dreamy Lydian final chord",
-            "beats": 4
+            "beats": 4,
+            "guide": [
+              "F4",
+              "G4"
+            ]
           }
         ]
       }
@@ -3483,7 +3847,11 @@
               "9"
             ],
             "trick": "Em7 shape over C",
-            "beats": 4
+            "beats": 4,
+            "guide": [
+              "G4",
+              "E4"
+            ]
           },
           {
             "bar": "2a",
@@ -3503,7 +3871,10 @@
               "9"
             ],
             "trick": "Fmaj7 shape over D",
-            "beats": 2
+            "beats": 2,
+            "guide": [
+              "E4"
+            ]
           },
           {
             "bar": "2b",
@@ -3523,7 +3894,10 @@
               "#11"
             ],
             "trick": "Tritone sub of G7",
-            "beats": 2
+            "beats": 2,
+            "guide": [
+              "F4"
+            ]
           },
           {
             "bar": "3",
@@ -3543,7 +3917,11 @@
               "5"
             ],
             "trick": "Am7 shape over F",
-            "beats": 4
+            "beats": 4,
+            "guide": [
+              "E4",
+              "G4"
+            ]
           },
           {
             "bar": "4",
@@ -3563,7 +3941,11 @@
               "13"
             ],
             "trick": "Classic ballad dominant",
-            "beats": 4
+            "beats": 4,
+            "guide": [
+              "Ab4",
+              "F4"
+            ]
           },
           {
             "bar": "5",
@@ -3583,7 +3965,11 @@
               "5"
             ],
             "trick": "Minor iv swap for nostalgic warmth",
-            "beats": 4
+            "beats": 4,
+            "guide": [
+              "G4",
+              "Ab4"
+            ]
           },
           {
             "bar": "6",
@@ -3603,7 +3989,11 @@
               "13"
             ],
             "trick": "Backdoor bVII7 into C",
-            "beats": 4
+            "beats": 4,
+            "guide": [
+              "Ab4",
+              "G4"
+            ]
           },
           {
             "bar": "7",
@@ -3623,7 +4013,11 @@
               "9"
             ],
             "trick": "Bill Evans A-voicing",
-            "beats": 4
+            "beats": 4,
+            "guide": [
+              "A4",
+              "B4"
+            ]
           },
           {
             "bar": "8a",
@@ -3643,7 +4037,10 @@
               "11"
             ],
             "trick": "Starts iii–VI–ii–V turnaround",
-            "beats": 2
+            "beats": 2,
+            "guide": [
+              "A4"
+            ]
           },
           {
             "bar": "8b",
@@ -3663,7 +4060,10 @@
               "13"
             ],
             "trick": "Tritone sub of A7",
-            "beats": 2
+            "beats": 2,
+            "guide": [
+              "G4"
+            ]
           }
         ]
       },
@@ -3688,7 +4088,11 @@
               "9"
             ],
             "trick": "'May your days be merry and bright'",
-            "beats": 4
+            "beats": 4,
+            "guide": [
+              "G4",
+              "E4"
+            ]
           },
           {
             "bar": "10",
@@ -3708,7 +4112,11 @@
               "b9"
             ],
             "trick": "A major triad over C–Bb",
-            "beats": 4
+            "beats": 4,
+            "guide": [
+              "E4",
+              "A4"
+            ]
           },
           {
             "bar": "11",
@@ -3728,7 +4136,11 @@
               "5"
             ],
             "trick": "Warm resolution to IV",
-            "beats": 4
+            "beats": 4,
+            "guide": [
+              "A4",
+              "G4"
+            ]
           },
           {
             "bar": "12",
@@ -3748,7 +4160,11 @@
               "5"
             ],
             "trick": "Cinematic minor-major 9 on iv",
-            "beats": 4
+            "beats": 4,
+            "guide": [
+              "G4",
+              "Ab4"
+            ]
           },
           {
             "bar": "13a",
@@ -3768,7 +4184,10 @@
               "11"
             ],
             "trick": "Avoids static C with iii",
-            "beats": 2
+            "beats": 2,
+            "guide": [
+              "G4"
+            ]
           },
           {
             "bar": "13b",
@@ -3788,7 +4207,10 @@
               "b13"
             ],
             "trick": "Altered VI7 pulls to Dm",
-            "beats": 2
+            "beats": 2,
+            "guide": [
+              "G4"
+            ]
           },
           {
             "bar": "14",
@@ -3808,7 +4230,11 @@
               "11"
             ],
             "trick": "Lush ii chord",
-            "beats": 4
+            "beats": 4,
+            "guide": [
+              "G4",
+              "F4"
+            ]
           },
           {
             "bar": "15",
@@ -3828,7 +4254,11 @@
               "b13"
             ],
             "trick": "High tension before final I",
-            "beats": 4
+            "beats": 4,
+            "guide": [
+              "F4",
+              "Ab4"
+            ]
           },
           {
             "bar": "16",
@@ -3848,7 +4278,11 @@
               "9"
             ],
             "trick": "Snowy Lydian finish",
-            "beats": 4
+            "beats": 4,
+            "guide": [
+              "Gb4",
+              "E4"
+            ]
           }
         ]
       }
@@ -4503,7 +4937,11 @@
               "11"
             ],
             "trick": "G + B–C–D cluster over A",
-            "beats": 4
+            "beats": 4,
+            "guide": [
+              "G4",
+              "B4"
+            ]
           },
           {
             "bar": "2",
@@ -4523,7 +4961,11 @@
               "11"
             ],
             "trick": "Open quartal-style Dm11",
-            "beats": 4
+            "beats": 4,
+            "guide": [
+              "C5",
+              "A4"
+            ]
           },
           {
             "bar": "3",
@@ -4543,7 +4985,11 @@
               "13"
             ],
             "trick": "E major triad over G–F",
-            "beats": 4
+            "beats": 4,
+            "guide": [
+              "Ab4",
+              "F4"
+            ]
           },
           {
             "bar": "4a",
@@ -4563,7 +5009,10 @@
               "9"
             ],
             "trick": "Em7 shape over C",
-            "beats": 2
+            "beats": 2,
+            "guide": [
+              "E4"
+            ]
           },
           {
             "bar": "4b",
@@ -4583,7 +5032,10 @@
               "b9"
             ],
             "trick": "Adds momentum into F",
-            "beats": 2
+            "beats": 2,
+            "guide": [
+              "E4"
+            ]
           },
           {
             "bar": "5",
@@ -4603,7 +5055,11 @@
               "#11"
             ],
             "trick": "Lydian IV shimmer",
-            "beats": 4
+            "beats": 4,
+            "guide": [
+              "E4",
+              "G4"
+            ]
           },
           {
             "bar": "6",
@@ -4623,7 +5079,11 @@
               "b5"
             ],
             "trick": "A + D–E–F cluster",
-            "beats": 4
+            "beats": 4,
+            "guide": [
+              "F4",
+              "E4"
+            ]
           },
           {
             "bar": "7",
@@ -4643,7 +5103,11 @@
               "b9"
             ],
             "trick": "Keep F on top from Bar 6",
-            "beats": 4
+            "beats": 4,
+            "guide": [
+              "F4",
+              "Ab4"
+            ]
           },
           {
             "bar": "8a",
@@ -4663,7 +5127,10 @@
               "5"
             ],
             "trick": "Cmaj7 shape over A",
-            "beats": 2
+            "beats": 2,
+            "guide": [
+              "G4"
+            ]
           },
           {
             "bar": "8b",
@@ -4683,7 +5150,10 @@
               "13"
             ],
             "trick": "Tritone sub of A7 into Dm",
-            "beats": 2
+            "beats": 2,
+            "guide": [
+              "G4"
+            ]
           }
         ]
       },
@@ -4708,7 +5178,11 @@
               "9"
             ],
             "trick": "Fmaj7 shape over D",
-            "beats": 4
+            "beats": 4,
+            "guide": [
+              "A4",
+              "C5"
+            ]
           },
           {
             "bar": "10",
@@ -4728,7 +5202,11 @@
               "b13"
             ],
             "trick": "Altered dominant into C",
-            "beats": 4
+            "beats": 4,
+            "guide": [
+              "B4",
+              "Ab4"
+            ]
           },
           {
             "bar": "11",
@@ -4748,7 +5226,11 @@
               "11"
             ],
             "trick": "iii substitution for Cmaj7",
-            "beats": 4
+            "beats": 4,
+            "guide": [
+              "G4",
+              "Gb4"
+            ]
           },
           {
             "bar": "12",
@@ -4768,7 +5250,11 @@
               "b13"
             ],
             "trick": "Crunchy #9/3 rub",
-            "beats": 4
+            "beats": 4,
+            "guide": [
+              "F4",
+              "G4"
+            ]
           },
           {
             "bar": "13",
@@ -4788,7 +5274,11 @@
               "11"
             ],
             "trick": "Stepwise minor voicing",
-            "beats": 4
+            "beats": 4,
+            "guide": [
+              "G4",
+              "F4"
+            ]
           },
           {
             "bar": "14",
@@ -4808,7 +5298,11 @@
               "#11"
             ],
             "trick": "Tritone sub of G7",
-            "beats": 4
+            "beats": 4,
+            "guide": [
+              "F4",
+              "G4"
+            ]
           },
           {
             "bar": "15",
@@ -4828,7 +5322,11 @@
               "9"
             ],
             "trick": "Bill Evans A-voicing",
-            "beats": 4
+            "beats": 4,
+            "guide": [
+              "A4",
+              "B4"
+            ]
           },
           {
             "bar": "16a",
@@ -4848,7 +5346,10 @@
               "b5"
             ],
             "trick": "Half-diminished turnaround",
-            "beats": 2
+            "beats": 2,
+            "guide": [
+              "A4"
+            ]
           },
           {
             "bar": "16b",
@@ -4868,7 +5369,10 @@
               "#9"
             ],
             "trick": "Back to Am in A2",
-            "beats": 2
+            "beats": 2,
+            "guide": [
+              "Ab4"
+            ]
           }
         ]
       },
@@ -4893,7 +5397,11 @@
               "9"
             ],
             "trick": "'In other words...'",
-            "beats": 4
+            "beats": 4,
+            "guide": [
+              "A4",
+              "C5"
+            ]
           },
           {
             "bar": "26",
@@ -4913,7 +5421,11 @@
               "13"
             ],
             "trick": "Bright swing dominant",
-            "beats": 4
+            "beats": 4,
+            "guide": [
+              "B4",
+              "A4"
+            ]
           },
           {
             "bar": "27a",
@@ -4933,7 +5445,10 @@
               "11"
             ],
             "trick": "Starts chromatic walkdown",
-            "beats": 2
+            "beats": 2,
+            "guide": [
+              "A4"
+            ]
           },
           {
             "bar": "27b",
@@ -4953,7 +5468,10 @@
               "13"
             ],
             "trick": "Dominant sub for Ebdim7",
-            "beats": 2
+            "beats": 2,
+            "guide": [
+              "G4"
+            ]
           },
           {
             "bar": "28a",
@@ -4973,7 +5491,10 @@
               "11"
             ],
             "trick": "E→Eb→D→Db bass line",
-            "beats": 2
+            "beats": 2,
+            "guide": [
+              "G4"
+            ]
           },
           {
             "bar": "28b",
@@ -4993,7 +5514,10 @@
               "#11"
             ],
             "trick": "Tritone sub of G7",
-            "beats": 2
+            "beats": 2,
+            "guide": [
+              "G4"
+            ]
           },
           {
             "bar": "29",
@@ -5013,7 +5537,11 @@
               "9"
             ],
             "trick": "'I love you'",
-            "beats": 4
+            "beats": 4,
+            "guide": [
+              "G4",
+              "E4"
+            ]
           },
           {
             "bar": "30",
@@ -5033,7 +5561,11 @@
               "13"
             ],
             "trick": "Backdoor tag",
-            "beats": 4
+            "beats": 4,
+            "guide": [
+              "G4",
+              "Ab4"
+            ]
           },
           {
             "bar": "31–32",
@@ -5053,7 +5585,11 @@
               "7"
             ],
             "trick": "Sparkling Lydian closer",
-            "beats": 4
+            "beats": 4,
+            "guide": [
+              "A4",
+              "B4"
+            ]
           }
         ]
       }
@@ -5088,7 +5624,11 @@
               "9"
             ],
             "trick": "Gm7 shape over Eb",
-            "beats": 4
+            "beats": 4,
+            "guide": [
+              "Bb4",
+              "G4"
+            ]
           },
           {
             "bar": "2a",
@@ -5108,7 +5648,10 @@
               "11"
             ],
             "trick": "ii–V to IV (Ab)",
-            "beats": 2
+            "beats": 2,
+            "guide": [
+              "Ab4"
+            ]
           },
           {
             "bar": "2b",
@@ -5128,7 +5671,10 @@
               "b9"
             ],
             "trick": "C major triad over Eb–Db",
-            "beats": 2
+            "beats": 2,
+            "guide": [
+              "G4"
+            ]
           },
           {
             "bar": "3",
@@ -5148,7 +5694,11 @@
               "#11"
             ],
             "trick": "Lush Lydian IV",
-            "beats": 4
+            "beats": 4,
+            "guide": [
+              "G4",
+              "Bb4"
+            ]
           },
           {
             "bar": "4a",
@@ -5168,7 +5718,10 @@
               "11"
             ],
             "trick": "Classic Misty backdoor ii–V",
-            "beats": 2
+            "beats": 2,
+            "guide": [
+              "Bb4"
+            ]
           },
           {
             "bar": "4b",
@@ -5188,7 +5741,10 @@
               "9"
             ],
             "trick": "Warm bVII13 into Eb",
-            "beats": 2
+            "beats": 2,
+            "guide": [
+              "Bb4"
+            ]
           },
           {
             "bar": "5a",
@@ -5208,7 +5764,10 @@
               "9"
             ],
             "trick": "Bill Evans A-voicing",
-            "beats": 2
+            "beats": 2,
+            "guide": [
+              "C5"
+            ]
           },
           {
             "bar": "5b",
@@ -5228,7 +5787,10 @@
               "b9"
             ],
             "trick": "Altered VI7 pulls to Fm",
-            "beats": 2
+            "beats": 2,
+            "guide": [
+              "Db5"
+            ]
           },
           {
             "bar": "6a",
@@ -5248,7 +5810,10 @@
               "11"
             ],
             "trick": "Smooth ii chord",
-            "beats": 2
+            "beats": 2,
+            "guide": [
+              "Bb4"
+            ]
           },
           {
             "bar": "6b",
@@ -5268,7 +5833,10 @@
               "b13"
             ],
             "trick": "Altered V7",
-            "beats": 2
+            "beats": 2,
+            "guide": [
+              "B4"
+            ]
           },
           {
             "bar": "7a",
@@ -5288,7 +5856,10 @@
               "11"
             ],
             "trick": "Turnaround iii–bIII–ii–bII",
-            "beats": 2
+            "beats": 2,
+            "guide": [
+              "Bb4"
+            ]
           },
           {
             "bar": "7b",
@@ -5308,7 +5879,10 @@
               "13"
             ],
             "trick": "Tritone sub of C7",
-            "beats": 2
+            "beats": 2,
+            "guide": [
+              "Bb4"
+            ]
           },
           {
             "bar": "8a",
@@ -5328,7 +5902,10 @@
               "11"
             ],
             "trick": "Chromatic bass descent",
-            "beats": 2
+            "beats": 2,
+            "guide": [
+              "Bb4"
+            ]
           },
           {
             "bar": "8b",
@@ -5348,7 +5925,10 @@
               "#11"
             ],
             "trick": "Tritone sub of Bb7",
-            "beats": 2
+            "beats": 2,
+            "guide": [
+              "Bb4"
+            ]
           }
         ]
       },
@@ -5373,7 +5953,11 @@
               "11"
             ],
             "trick": "'Walk my way...'",
-            "beats": 4
+            "beats": 4,
+            "guide": [
+              "Ab4",
+              "C5"
+            ]
           },
           {
             "bar": "18",
@@ -5393,7 +5977,11 @@
               "#9"
             ],
             "trick": "Rich altered pull to Ab",
-            "beats": 4
+            "beats": 4,
+            "guide": [
+              "B4",
+              "Db5"
+            ]
           },
           {
             "bar": "19",
@@ -5413,7 +6001,11 @@
               "5"
             ],
             "trick": "Cm7 shape over Ab",
-            "beats": 4
+            "beats": 4,
+            "guide": [
+              "C5",
+              "Bb4"
+            ]
           },
           {
             "bar": "20",
@@ -5433,7 +6025,11 @@
               "11"
             ],
             "trick": "Sets up ii–V to G/F",
-            "beats": 4
+            "beats": 4,
+            "guide": [
+              "B4",
+              "C5"
+            ]
           },
           {
             "bar": "21",
@@ -5453,7 +6049,11 @@
               "b9"
             ],
             "trick": "B major triad over D–C",
-            "beats": 4
+            "beats": 4,
+            "guide": [
+              "C5",
+              "B4"
+            ]
           },
           {
             "bar": "22",
@@ -5473,7 +6073,11 @@
               "11"
             ],
             "trick": "Resolves to iii",
-            "beats": 4
+            "beats": 4,
+            "guide": [
+              "Bb4",
+              "A4"
+            ]
           },
           {
             "bar": "23a",
@@ -5493,7 +6097,10 @@
               "b9"
             ],
             "trick": "Pulls to Fm",
-            "beats": 2
+            "beats": 2,
+            "guide": [
+              "Ab4"
+            ]
           },
           {
             "bar": "23b",
@@ -5513,7 +6120,10 @@
               "11"
             ],
             "trick": "ii chord",
-            "beats": 2
+            "beats": 2,
+            "guide": [
+              "Ab4"
+            ]
           },
           {
             "bar": "24",
@@ -5533,7 +6143,11 @@
               "13"
             ],
             "trick": "Back to final A section",
-            "beats": 4
+            "beats": 4,
+            "guide": [
+              "Ab4",
+              "G4"
+            ]
           }
         ]
       }
@@ -5568,7 +6182,11 @@
               "5"
             ],
             "trick": "Dm7 shape over Bb",
-            "beats": 3
+            "beats": 3,
+            "guide": [
+              "A4",
+              "C5"
+            ]
           },
           {
             "bar": "2",
@@ -5588,7 +6206,11 @@
               "b9"
             ],
             "trick": "Iconic #5/b13 Disney jazz color",
-            "beats": 3
+            "beats": 3,
+            "guide": [
+              "C5",
+              "Bb4"
+            ]
           },
           {
             "bar": "3",
@@ -5608,7 +6230,11 @@
               "9"
             ],
             "trick": "Lydian IV in 3/4",
-            "beats": 3
+            "beats": 3,
+            "guide": [
+              "A4",
+              "G4"
+            ]
           },
           {
             "bar": "4",
@@ -5628,7 +6254,11 @@
               "b13"
             ],
             "trick": "Pulls smoothly into Cm",
-            "beats": 3
+            "beats": 3,
+            "guide": [
+              "Ab4",
+              "F4"
+            ]
           },
           {
             "bar": "5",
@@ -5648,7 +6278,11 @@
               "11"
             ],
             "trick": "Bill Evans waltz cluster",
-            "beats": 3
+            "beats": 3,
+            "guide": [
+              "F4",
+              "Bb4"
+            ]
           },
           {
             "bar": "6",
@@ -5668,7 +6302,11 @@
               "#11"
             ],
             "trick": "Tritone sub of G7",
-            "beats": 3
+            "beats": 3,
+            "guide": [
+              "G4",
+              "F4"
+            ]
           },
           {
             "bar": "7",
@@ -5688,7 +6326,11 @@
               "5"
             ],
             "trick": "Ebmaj7 shape over C",
-            "beats": 3
+            "beats": 3,
+            "guide": [
+              "G4",
+              "Bb4"
+            ]
           },
           {
             "bar": "8",
@@ -5708,7 +6350,11 @@
               "b9"
             ],
             "trick": "D major triad over F–Eb",
-            "beats": 3
+            "beats": 3,
+            "guide": [
+              "A4",
+              "Gb4"
+            ]
           }
         ]
       },
@@ -5733,7 +6379,11 @@
               "11"
             ],
             "trick": "Starts chromatic inner line",
-            "beats": 3
+            "beats": 3,
+            "guide": [
+              "G4",
+              "F4"
+            ]
           },
           {
             "bar": "10",
@@ -5753,7 +6403,11 @@
               "13"
             ],
             "trick": "Dominant sub for Dbdim7",
-            "beats": 3
+            "beats": 3,
+            "guide": [
+              "F4",
+              "Bb4"
+            ]
           },
           {
             "bar": "11",
@@ -5773,7 +6427,11 @@
               "11"
             ],
             "trick": "D→Db→C→B bass line",
-            "beats": 3
+            "beats": 3,
+            "guide": [
+              "Bb4",
+              "D5"
+            ]
           },
           {
             "bar": "12",
@@ -5793,7 +6451,11 @@
               "#11"
             ],
             "trick": "Tritone sub of F7",
-            "beats": 3
+            "beats": 3,
+            "guide": [
+              "Db5",
+              "Eb5"
+            ]
           },
           {
             "bar": "13",
@@ -5813,7 +6475,11 @@
               "9"
             ],
             "trick": "Resolves cleanly to I",
-            "beats": 3
+            "beats": 3,
+            "guide": [
+              "C5",
+              "A4"
+            ]
           },
           {
             "bar": "14",
@@ -5833,7 +6499,11 @@
               "b13"
             ],
             "trick": "Secondary dominant to Cm",
-            "beats": 3
+            "beats": 3,
+            "guide": [
+              "Ab4",
+              "F4"
+            ]
           },
           {
             "bar": "15",
@@ -5853,7 +6523,11 @@
               "11"
             ],
             "trick": "ii chord",
-            "beats": 3
+            "beats": 3,
+            "guide": [
+              "F4",
+              "Bb4"
+            ]
           },
           {
             "bar": "16",
@@ -5873,7 +6547,11 @@
               "#9"
             ],
             "trick": "Back to A2",
-            "beats": 3
+            "beats": 3,
+            "guide": [
+              "A4",
+              "Ab4"
+            ]
           }
         ]
       },
@@ -5898,7 +6576,11 @@
               "11"
             ],
             "trick": "Final climb begins",
-            "beats": 3
+            "beats": 3,
+            "guide": [
+              "Bb4",
+              "D5"
+            ]
           },
           {
             "bar": "26",
@@ -5918,7 +6600,11 @@
               "9"
             ],
             "trick": "Bright dominant",
-            "beats": 3
+            "beats": 3,
+            "guide": [
+              "D5",
+              "Eb5"
+            ]
           },
           {
             "bar": "27",
@@ -5938,7 +6624,11 @@
               "11"
             ],
             "trick": "Deceptive iii",
-            "beats": 3
+            "beats": 3,
+            "guide": [
+              "G4",
+              "F4"
+            ]
           },
           {
             "bar": "28",
@@ -5958,7 +6648,11 @@
               "13"
             ],
             "trick": "Tritone sub of G7",
-            "beats": 3
+            "beats": 3,
+            "guide": [
+              "F4",
+              "Bb4"
+            ]
           },
           {
             "bar": "29",
@@ -5978,7 +6672,11 @@
               "5"
             ],
             "trick": "ii chord",
-            "beats": 3
+            "beats": 3,
+            "guide": [
+              "Bb4",
+              "G4"
+            ]
           },
           {
             "bar": "30",
@@ -5998,7 +6696,11 @@
               "#11"
             ],
             "trick": "Half-step drop into Bb",
-            "beats": 3
+            "beats": 3,
+            "guide": [
+              "F4",
+              "A4"
+            ]
           },
           {
             "bar": "31",
@@ -6018,7 +6720,11 @@
               "5"
             ],
             "trick": "Home waltz landing",
-            "beats": 3
+            "beats": 3,
+            "guide": [
+              "A4",
+              "C5"
+            ]
           },
           {
             "bar": "32",
@@ -6038,7 +6744,11 @@
               "7"
             ],
             "trick": "Bill Evans Lydian closer",
-            "beats": 3
+            "beats": 3,
+            "guide": [
+              "A4",
+              "G4"
+            ]
           }
         ]
       }
@@ -6073,7 +6783,10 @@
               "9"
             ],
             "trick": "Iconic octave leap over lush I",
-            "beats": 2
+            "beats": 2,
+            "guide": [
+              "Bb4"
+            ]
           },
           {
             "bar": "1b",
@@ -6093,7 +6806,10 @@
               "11"
             ],
             "trick": "Keep D–F on top",
-            "beats": 2
+            "beats": 2,
+            "guide": [
+              "Bb4"
+            ]
           },
           {
             "bar": "2a",
@@ -6113,7 +6829,10 @@
               "11"
             ],
             "trick": "Warm iii chord",
-            "beats": 2
+            "beats": 2,
+            "guide": [
+              "Bb4"
+            ]
           },
           {
             "bar": "2b",
@@ -6133,7 +6852,10 @@
               "#11"
             ],
             "trick": "Tritone sub of Eb7 into Ab",
-            "beats": 2
+            "beats": 2,
+            "guide": [
+              "B4"
+            ]
           },
           {
             "bar": "3a",
@@ -6153,7 +6875,10 @@
               "#11"
             ],
             "trick": "Lydian shimmer on IV",
-            "beats": 2
+            "beats": 2,
+            "guide": [
+              "Bb4"
+            ]
           },
           {
             "bar": "3b",
@@ -6173,7 +6898,10 @@
               "5"
             ],
             "trick": "Minor iv heart-tug",
-            "beats": 2
+            "beats": 2,
+            "guide": [
+              "Bb4"
+            ]
           },
           {
             "bar": "4a",
@@ -6193,7 +6921,10 @@
               "11"
             ],
             "trick": "iii instead of I",
-            "beats": 2
+            "beats": 2,
+            "guide": [
+              "Bb4"
+            ]
           },
           {
             "bar": "4b",
@@ -6213,7 +6944,10 @@
               "13"
             ],
             "trick": "Tritone sub of C7",
-            "beats": 2
+            "beats": 2,
+            "guide": [
+              "Bb4"
+            ]
           },
           {
             "bar": "5a",
@@ -6233,7 +6967,10 @@
               "11"
             ],
             "trick": "Chromatic bass: Ab→G→Gb→F",
-            "beats": 2
+            "beats": 2,
+            "guide": [
+              "Bb4"
+            ]
           },
           {
             "bar": "5b",
@@ -6253,7 +6990,10 @@
               "13"
             ],
             "trick": "G major triad over Bb–Ab",
-            "beats": 2
+            "beats": 2,
+            "guide": [
+              "B4"
+            ]
           },
           {
             "bar": "6a",
@@ -6273,7 +7013,10 @@
               "11"
             ],
             "trick": "Deceptive iii",
-            "beats": 2
+            "beats": 2,
+            "guide": [
+              "Bb4"
+            ]
           },
           {
             "bar": "6b",
@@ -6293,7 +7036,10 @@
               "#9"
             ],
             "trick": "Pulls back to Fm",
-            "beats": 2
+            "beats": 2,
+            "guide": [
+              "Bb4"
+            ]
           },
           {
             "bar": "7a",
@@ -6313,7 +7059,10 @@
               "5"
             ],
             "trick": "Abmaj7 shape over F",
-            "beats": 2
+            "beats": 2,
+            "guide": [
+              "Ab4"
+            ]
           },
           {
             "bar": "7b",
@@ -6333,7 +7082,10 @@
               "#11"
             ],
             "trick": "Tritone sub of Bb7",
-            "beats": 2
+            "beats": 2,
+            "guide": [
+              "Ab4"
+            ]
           },
           {
             "bar": "8",
@@ -6353,7 +7105,11 @@
               "9"
             ],
             "trick": "Peaceful resolution",
-            "beats": 4
+            "beats": 4,
+            "guide": [
+              "G4",
+              "F4"
+            ]
           }
         ]
       },
@@ -6378,7 +7134,11 @@
               "9"
             ],
             "trick": "'Someday I'll wish upon a star'",
-            "beats": 4
+            "beats": 4,
+            "guide": [
+              "Bb4",
+              "G4"
+            ]
           },
           {
             "bar": "18a",
@@ -6398,7 +7158,10 @@
               "11"
             ],
             "trick": "Gentle ii–V motion",
-            "beats": 2
+            "beats": 2,
+            "guide": [
+              "G4"
+            ]
           },
           {
             "bar": "18b",
@@ -6418,7 +7181,10 @@
               "13"
             ],
             "trick": "Bright dominant",
-            "beats": 2
+            "beats": 2,
+            "guide": [
+              "G4"
+            ]
           },
           {
             "bar": "19",
@@ -6438,7 +7204,11 @@
               "9"
             ],
             "trick": "Return to I",
-            "beats": 4
+            "beats": 4,
+            "guide": [
+              "G4",
+              "F4"
+            ]
           },
           {
             "bar": "20",
@@ -6458,7 +7228,11 @@
               "b5"
             ],
             "trick": "Starts minor ii–V to Gm",
-            "beats": 4
+            "beats": 4,
+            "guide": [
+              "G4",
+              "C5"
+            ]
           },
           {
             "bar": "21",
@@ -6478,7 +7252,11 @@
               "b9"
             ],
             "trick": "Keep Eb on top",
-            "beats": 4
+            "beats": 4,
+            "guide": [
+              "C5",
+              "Bb4"
+            ]
           },
           {
             "bar": "22",
@@ -6498,7 +7276,11 @@
               "11"
             ],
             "trick": "'Where troubles melt like lemon drops'",
-            "beats": 4
+            "beats": 4,
+            "guide": [
+              "Bb4",
+              "A4"
+            ]
           },
           {
             "bar": "23",
@@ -6518,7 +7300,11 @@
               "b9"
             ],
             "trick": "Secondary dominant",
-            "beats": 4
+            "beats": 4,
+            "guide": [
+              "A4",
+              "Bb4"
+            ]
           },
           {
             "bar": "24a",
@@ -6538,7 +7324,10 @@
               "11"
             ],
             "trick": "Setup back to A3",
-            "beats": 2
+            "beats": 2,
+            "guide": [
+              "Bb4"
+            ]
           },
           {
             "bar": "24b",
@@ -6558,7 +7347,10 @@
               "b13"
             ],
             "trick": "Lush altered turnaround",
-            "beats": 2
+            "beats": 2,
+            "guide": [
+              "B4"
+            ]
           }
         ]
       }
@@ -6593,7 +7385,11 @@
               "11"
             ],
             "trick": "Dark modern minor opener",
-            "beats": 4
+            "beats": 4,
+            "guide": [
+              "G4",
+              "B4"
+            ]
           },
           {
             "bar": "2",
@@ -6613,7 +7409,11 @@
               "b5"
             ],
             "trick": "Pedal-like bass rise A→B",
-            "beats": 4
+            "beats": 4,
+            "guide": [
+              "A4",
+              "F4"
+            ]
           },
           {
             "bar": "3",
@@ -6633,7 +7433,11 @@
               "9"
             ],
             "trick": "Relative major Lydian color",
-            "beats": 4
+            "beats": 4,
+            "guide": [
+              "E4",
+              "Gb4"
+            ]
           },
           {
             "bar": "4",
@@ -6653,7 +7457,11 @@
               "#11"
             ],
             "trick": "Tritone sub of B7/E7 color",
-            "beats": 4
+            "beats": 4,
+            "guide": [
+              "G4",
+              "A4"
+            ]
           },
           {
             "bar": "5",
@@ -6673,7 +7481,11 @@
               "5"
             ],
             "trick": "Cmaj7 shape over A",
-            "beats": 4
+            "beats": 4,
+            "guide": [
+              "G4",
+              "E4"
+            ]
           },
           {
             "bar": "6",
@@ -6693,7 +7505,11 @@
               "b13"
             ],
             "trick": "Altered pull into Dm",
-            "beats": 4
+            "beats": 4,
+            "guide": [
+              "F4",
+              "G4"
+            ]
           },
           {
             "bar": "7",
@@ -6713,7 +7529,11 @@
               "11"
             ],
             "trick": "'Fish are jumpin''",
-            "beats": 4
+            "beats": 4,
+            "guide": [
+              "G4",
+              "F4"
+            ]
           },
           {
             "bar": "8",
@@ -6733,7 +7553,11 @@
               "#9"
             ],
             "trick": "Bluesy Hendrix/jazz #9 voicing",
-            "beats": 4
+            "beats": 4,
+            "guide": [
+              "G4",
+              "Ab4"
+            ]
           }
         ]
       },
@@ -6758,7 +7582,11 @@
               "11"
             ],
             "trick": "'Your daddy's rich'",
-            "beats": 4
+            "beats": 4,
+            "guide": [
+              "G4",
+              "B4"
+            ]
           },
           {
             "bar": "10",
@@ -6778,7 +7606,11 @@
               "#11"
             ],
             "trick": "Tritone sub of E7",
-            "beats": 4
+            "beats": 4,
+            "guide": [
+              "C5",
+              "D5"
+            ]
           },
           {
             "bar": "11",
@@ -6798,7 +7630,11 @@
               "5"
             ],
             "trick": "Noir minor-major 9 color",
-            "beats": 4
+            "beats": 4,
+            "guide": [
+              "C5",
+              "B4"
+            ]
           },
           {
             "bar": "12",
@@ -6818,7 +7654,11 @@
               "b7"
             ],
             "trick": "Lydian dominant bVI7",
-            "beats": 4
+            "beats": 4,
+            "guide": [
+              "B4",
+              "A4"
+            ]
           },
           {
             "bar": "13",
@@ -6838,7 +7678,11 @@
               "9"
             ],
             "trick": "'So hush little baby'",
-            "beats": 4
+            "beats": 4,
+            "guide": [
+              "G4",
+              "E4"
+            ]
           },
           {
             "bar": "14a",
@@ -6858,7 +7702,10 @@
               "11"
             ],
             "trick": "Stepwise climb into turnaround",
-            "beats": 2
+            "beats": 2,
+            "guide": [
+              "E4"
+            ]
           },
           {
             "bar": "14b",
@@ -6878,7 +7725,10 @@
               "b5"
             ],
             "trick": "Half-diminished ii",
-            "beats": 2
+            "beats": 2,
+            "guide": [
+              "E4"
+            ]
           },
           {
             "bar": "15",
@@ -6898,7 +7748,11 @@
               "b9"
             ],
             "trick": "Altered V7",
-            "beats": 4
+            "beats": 4,
+            "guide": [
+              "F4",
+              "Ab4"
+            ]
           },
           {
             "bar": "16",
@@ -6918,7 +7772,11 @@
               "5"
             ],
             "trick": "Smoky Dorian final chord",
-            "beats": 4
+            "beats": 4,
+            "guide": [
+              "Gb4",
+              "E4"
+            ]
           }
         ]
       }
@@ -6953,7 +7811,11 @@
               "5"
             ],
             "trick": "Classic Jobim bossa voicing",
-            "beats": 4
+            "beats": 4,
+            "guide": [
+              "A4",
+              "G4"
+            ]
           },
           {
             "bar": "3–4",
@@ -6973,7 +7835,11 @@
               "#11"
             ],
             "trick": "Lydian dominant II7 — signature sound",
-            "beats": 4
+            "beats": 4,
+            "guide": [
+              "F4",
+              "A4"
+            ]
           },
           {
             "bar": "5",
@@ -6993,7 +7859,11 @@
               "11"
             ],
             "trick": "Keep F–A; drop B→Bb",
-            "beats": 4
+            "beats": 4,
+            "guide": [
+              "A4",
+              "Bb4"
+            ]
           },
           {
             "bar": "6",
@@ -7013,7 +7883,11 @@
               "#11"
             ],
             "trick": "Tritone sub of C7 (Jobim original!)",
-            "beats": 4
+            "beats": 4,
+            "guide": [
+              "Bb4",
+              "Ab4"
+            ]
           },
           {
             "bar": "7",
@@ -7033,7 +7907,11 @@
               "9"
             ],
             "trick": "Warm resolution to I",
-            "beats": 4
+            "beats": 4,
+            "guide": [
+              "G4",
+              "A4"
+            ]
           },
           {
             "bar": "8",
@@ -7053,7 +7931,11 @@
               "#11"
             ],
             "trick": "Bossa turnaround back to F",
-            "beats": 4
+            "beats": 4,
+            "guide": [
+              "Ab4",
+              "Bb4"
+            ]
           }
         ]
       },
@@ -7078,7 +7960,11 @@
               "5"
             ],
             "trick": "Modulates up a half-step to Gb!",
-            "beats": 4
+            "beats": 4,
+            "guide": [
+              "Ab4",
+              "Bb4"
+            ]
           },
           {
             "bar": "19–20",
@@ -7098,7 +7984,11 @@
               "13"
             ],
             "trick": "Backdoor dominant feel",
-            "beats": 4
+            "beats": 4,
+            "guide": [
+              "A4",
+              "Ab4"
+            ]
           },
           {
             "bar": "21–22",
@@ -7118,7 +8008,11 @@
               "11"
             ],
             "trick": "Enharmonic shift to F# minor",
-            "beats": 4
+            "beats": 4,
+            "guide": [
+              "Ab4",
+              "A4"
+            ]
           },
           {
             "bar": "23–24",
@@ -7138,7 +8032,11 @@
               "#11"
             ],
             "trick": "Lydian dominant D7",
-            "beats": 4
+            "beats": 4,
+            "guide": [
+              "Ab4",
+              "Gb4"
+            ]
           },
           {
             "bar": "25–26",
@@ -7158,7 +8056,11 @@
               "11"
             ],
             "trick": "Moves up another half-step",
-            "beats": 4
+            "beats": 4,
+            "guide": [
+              "F4",
+              "A4"
+            ]
           },
           {
             "bar": "27–28",
@@ -7178,7 +8080,11 @@
               "#11"
             ],
             "trick": "Rich bossa tension",
-            "beats": 4
+            "beats": 4,
+            "guide": [
+              "A4",
+              "G4"
+            ]
           },
           {
             "bar": "29",
@@ -7198,7 +8104,11 @@
               "11"
             ],
             "trick": "Starts descending ii–V chain",
-            "beats": 4
+            "beats": 4,
+            "guide": [
+              "G4",
+              "B4"
+            ]
           },
           {
             "bar": "30",
@@ -7218,7 +8128,11 @@
               "b9"
             ],
             "trick": "Altered VI7",
-            "beats": 4
+            "beats": 4,
+            "guide": [
+              "Bb4",
+              "C5"
+            ]
           },
           {
             "bar": "31",
@@ -7238,7 +8152,11 @@
               "11"
             ],
             "trick": "ii chord",
-            "beats": 4
+            "beats": 4,
+            "guide": [
+              "C5",
+              "Bb4"
+            ]
           },
           {
             "bar": "32",
@@ -7258,7 +8176,11 @@
               "b9"
             ],
             "trick": "Resolves back to A3 (Fmaj9)",
-            "beats": 4
+            "beats": 4,
+            "guide": [
+              "Bb4",
+              "Ab4"
+            ]
           }
         ]
       }
@@ -7293,7 +8215,11 @@
               "5"
             ],
             "trick": "Soulful Am7 over F",
-            "beats": 4
+            "beats": 4,
+            "guide": [
+              "A4",
+              "G4"
+            ]
           },
           {
             "bar": "2a",
@@ -7313,7 +8239,10 @@
               "b5"
             ],
             "trick": "Starts minor ii–V to Dm",
-            "beats": 2
+            "beats": 2,
+            "guide": [
+              "G4"
+            ]
           },
           {
             "bar": "2b",
@@ -7333,7 +8262,10 @@
               "b13"
             ],
             "trick": "Gospel-jazz pull into Dm",
-            "beats": 2
+            "beats": 2,
+            "guide": [
+              "G4"
+            ]
           },
           {
             "bar": "3a",
@@ -7353,7 +8285,10 @@
               "11"
             ],
             "trick": "Warm vi chord",
-            "beats": 2
+            "beats": 2,
+            "guide": [
+              "G4"
+            ]
           },
           {
             "bar": "3b",
@@ -7373,7 +8308,10 @@
               "b7"
             ],
             "trick": "Walking bass D→C→Bb",
-            "beats": 2
+            "beats": 2,
+            "guide": [
+              "F4"
+            ]
           },
           {
             "bar": "4a",
@@ -7393,7 +8331,10 @@
               "5"
             ],
             "trick": "Lush IV",
-            "beats": 2
+            "beats": 2,
+            "guide": [
+              "F4"
+            ]
           },
           {
             "bar": "4b",
@@ -7413,7 +8354,10 @@
               "13"
             ],
             "trick": "Chromatic passing chord to C",
-            "beats": 2
+            "beats": 2,
+            "guide": [
+              "Ab4"
+            ]
           },
           {
             "bar": "5a",
@@ -7433,7 +8377,10 @@
               "11"
             ],
             "trick": "iii–VI–ii–V ballad move",
-            "beats": 2
+            "beats": 2,
+            "guide": [
+              "G4"
+            ]
           },
           {
             "bar": "5b",
@@ -7453,7 +8400,10 @@
               "b9"
             ],
             "trick": "Pulls to G7",
-            "beats": 2
+            "beats": 2,
+            "guide": [
+              "Gb4"
+            ]
           },
           {
             "bar": "6a",
@@ -7473,7 +8423,10 @@
               "13"
             ],
             "trick": "Soulful II13",
-            "beats": 2
+            "beats": 2,
+            "guide": [
+              "F4"
+            ]
           },
           {
             "bar": "6b",
@@ -7493,7 +8446,10 @@
               "b9"
             ],
             "trick": "A major triad over C–Bb",
-            "beats": 2
+            "beats": 2,
+            "guide": [
+              "E4"
+            ]
           },
           {
             "bar": "7a",
@@ -7513,7 +8469,10 @@
               "9"
             ],
             "trick": "Sweet resolution",
-            "beats": 2
+            "beats": 2,
+            "guide": [
+              "E4"
+            ]
           },
           {
             "bar": "7b",
@@ -7533,7 +8492,10 @@
               "13"
             ],
             "trick": "Tritone sub of D7",
-            "beats": 2
+            "beats": 2,
+            "guide": [
+              "F4"
+            ]
           },
           {
             "bar": "8a",
@@ -7553,7 +8515,10 @@
               "11"
             ],
             "trick": "ii chord",
-            "beats": 2
+            "beats": 2,
+            "guide": [
+              "F4"
+            ]
           },
           {
             "bar": "8b",
@@ -7573,7 +8538,10 @@
               "#9"
             ],
             "trick": "Bluesy turnaround",
-            "beats": 2
+            "beats": 2,
+            "guide": [
+              "E4"
+            ]
           }
         ]
       },
@@ -7598,7 +8566,10 @@
               "11"
             ],
             "trick": "'Other arms reach out to me'",
-            "beats": 2
+            "beats": 2,
+            "guide": [
+              "G4"
+            ]
           },
           {
             "bar": "17b",
@@ -7618,7 +8589,10 @@
               "11"
             ],
             "trick": "Cycle of fourths",
-            "beats": 2
+            "beats": 2,
+            "guide": [
+              "F4"
+            ]
           },
           {
             "bar": "18a",
@@ -7638,7 +8612,10 @@
               "9"
             ],
             "trick": "Return to Dm",
-            "beats": 2
+            "beats": 2,
+            "guide": [
+              "F4"
+            ]
           },
           {
             "bar": "18b",
@@ -7658,7 +8635,10 @@
               "#11"
             ],
             "trick": "Bluesy bVI7 color",
-            "beats": 2
+            "beats": 2,
+            "guide": [
+              "E4"
+            ]
           },
           {
             "bar": "19a",
@@ -7678,7 +8658,10 @@
               "11"
             ],
             "trick": "Second phrase",
-            "beats": 2
+            "beats": 2,
+            "guide": [
+              "E4"
+            ]
           },
           {
             "bar": "19b",
@@ -7698,7 +8681,10 @@
               "11"
             ],
             "trick": "Smooth comping",
-            "beats": 2
+            "beats": 2,
+            "guide": [
+              "F4"
+            ]
           },
           {
             "bar": "20a",
@@ -7718,7 +8704,10 @@
               "9"
             ],
             "trick": "Setup to G7",
-            "beats": 2
+            "beats": 2,
+            "guide": [
+              "F4"
+            ]
           },
           {
             "bar": "20b",
@@ -7738,7 +8727,10 @@
               "13"
             ],
             "trick": "Bright gospel turn",
-            "beats": 2
+            "beats": 2,
+            "guide": [
+              "F4"
+            ]
           },
           {
             "bar": "21a",
@@ -7758,7 +8750,10 @@
               "11"
             ],
             "trick": "'Still in peaceful dreams I see'",
-            "beats": 2
+            "beats": 2,
+            "guide": [
+              "F4"
+            ]
           },
           {
             "bar": "21b",
@@ -7778,7 +8773,10 @@
               "11"
             ],
             "trick": "Dramatic minor iv shift",
-            "beats": 2
+            "beats": 2,
+            "guide": [
+              "Ab4"
+            ]
           },
           {
             "bar": "22a",
@@ -7798,7 +8796,10 @@
               "11"
             ],
             "trick": "Chromatic bass Bb→A→Ab→G",
-            "beats": 2
+            "beats": 2,
+            "guide": [
+              "G4"
+            ]
           },
           {
             "bar": "22b",
@@ -7818,7 +8819,10 @@
               "13"
             ],
             "trick": "Dominant sub for Abdim7",
-            "beats": 2
+            "beats": 2,
+            "guide": [
+              "Gb4"
+            ]
           },
           {
             "bar": "23",
@@ -7838,7 +8842,11 @@
               "11"
             ],
             "trick": "ii chord",
-            "beats": 4
+            "beats": 4,
+            "guide": [
+              "F4",
+              "A4"
+            ]
           },
           {
             "bar": "24",
@@ -7858,7 +8866,11 @@
               "b9"
             ],
             "trick": "Back to final A section",
-            "beats": 4
+            "beats": 4,
+            "guide": [
+              "Ab4",
+              "Bb4"
+            ]
           }
         ]
       }
@@ -7893,7 +8905,11 @@
               "9"
             ],
             "trick": "Em7 shape over C",
-            "beats": 3
+            "beats": 3,
+            "guide": [
+              "G4",
+              "E4"
+            ]
           },
           {
             "bar": "2",
@@ -7913,7 +8929,11 @@
               "11"
             ],
             "trick": "Keep G–B–D; swap E→C",
-            "beats": 3
+            "beats": 3,
+            "guide": [
+              "G4",
+              "B4"
+            ]
           },
           {
             "bar": "3",
@@ -7933,7 +8953,11 @@
               "#11"
             ],
             "trick": "Floating Lydian IV",
-            "beats": 3
+            "beats": 3,
+            "guide": [
+              "B4",
+              "A4"
+            ]
           },
           {
             "bar": "4",
@@ -7953,7 +8977,11 @@
               "11"
             ],
             "trick": "iii swap keeps bass descending",
-            "beats": 3
+            "beats": 3,
+            "guide": [
+              "A4",
+              "G4"
+            ]
           },
           {
             "bar": "5",
@@ -7973,7 +9001,11 @@
               "5"
             ],
             "trick": "'I'm crossing you in style'",
-            "beats": 3
+            "beats": 3,
+            "guide": [
+              "G4",
+              "A4"
+            ]
           },
           {
             "bar": "6",
@@ -7993,7 +9025,11 @@
               "9"
             ],
             "trick": "Bill Evans A-voicing",
-            "beats": 3
+            "beats": 3,
+            "guide": [
+              "A4",
+              "B4"
+            ]
           },
           {
             "bar": "7",
@@ -8013,7 +9049,11 @@
               "b5"
             ],
             "trick": "Starts minor ii–V to Am",
-            "beats": 3
+            "beats": 3,
+            "guide": [
+              "A4",
+              "F4"
+            ]
           },
           {
             "bar": "8",
@@ -8033,7 +9073,11 @@
               "b9"
             ],
             "trick": "Keep F on top from Bar 7",
-            "beats": 3
+            "beats": 3,
+            "guide": [
+              "F4",
+              "Ab4"
+            ]
           }
         ]
       },
@@ -8058,7 +9102,11 @@
               "5"
             ],
             "trick": "'Oh dream maker'",
-            "beats": 3
+            "beats": 3,
+            "guide": [
+              "G4",
+              "E4"
+            ]
           },
           {
             "bar": "10",
@@ -8078,7 +9126,11 @@
               "b9"
             ],
             "trick": "Dominant pull to F",
-            "beats": 3
+            "beats": 3,
+            "guide": [
+              "E4",
+              "A4"
+            ]
           },
           {
             "bar": "11",
@@ -8098,7 +9150,11 @@
               "5"
             ],
             "trick": "Warm IV",
-            "beats": 3
+            "beats": 3,
+            "guide": [
+              "A4",
+              "G4"
+            ]
           },
           {
             "bar": "12",
@@ -8118,7 +9174,11 @@
               "5"
             ],
             "trick": "Minor iv cinematic color",
-            "beats": 3
+            "beats": 3,
+            "guide": [
+              "G4",
+              "Ab4"
+            ]
           },
           {
             "bar": "13",
@@ -8138,7 +9198,11 @@
               "11"
             ],
             "trick": "'Wherever you're going'",
-            "beats": 3
+            "beats": 3,
+            "guide": [
+              "G4",
+              "B4"
+            ]
           },
           {
             "bar": "14",
@@ -8158,7 +9222,11 @@
               "#11"
             ],
             "trick": "Bright Lydian II7",
-            "beats": 3
+            "beats": 3,
+            "guide": [
+              "Ab4",
+              "Gb4"
+            ]
           },
           {
             "bar": "15",
@@ -8178,7 +9246,11 @@
               "11"
             ],
             "trick": "ii chord",
-            "beats": 3
+            "beats": 3,
+            "guide": [
+              "F4",
+              "E4"
+            ]
           },
           {
             "bar": "16",
@@ -8198,7 +9270,11 @@
               "13"
             ],
             "trick": "Back to C",
-            "beats": 3
+            "beats": 3,
+            "guide": [
+              "E4",
+              "F4"
+            ]
           }
         ]
       },
@@ -8223,7 +9299,11 @@
               "9"
             ],
             "trick": "'Two drifters off to see the world'",
-            "beats": 3
+            "beats": 3,
+            "guide": [
+              "G4",
+              "E4"
+            ]
           },
           {
             "bar": "18",
@@ -8243,7 +9323,11 @@
               "11"
             ],
             "trick": "Gentle waltz sway",
-            "beats": 3
+            "beats": 3,
+            "guide": [
+              "G4",
+              "B4"
+            ]
           },
           {
             "bar": "19",
@@ -8263,7 +9347,11 @@
               "#11"
             ],
             "trick": "Lydian glow",
-            "beats": 3
+            "beats": 3,
+            "guide": [
+              "B4",
+              "A4"
+            ]
           },
           {
             "bar": "20",
@@ -8283,7 +9371,11 @@
               "13"
             ],
             "trick": "Backdoor dominant to C",
-            "beats": 3
+            "beats": 3,
+            "guide": [
+              "Ab4",
+              "G4"
+            ]
           },
           {
             "bar": "21",
@@ -8303,7 +9395,11 @@
               "11"
             ],
             "trick": "Chromatic bass: E→Eb→D→Db",
-            "beats": 3
+            "beats": 3,
+            "guide": [
+              "G4",
+              "Gb4"
+            ]
           },
           {
             "bar": "22",
@@ -8323,7 +9419,11 @@
               "13"
             ],
             "trick": "Tritone sub of A7",
-            "beats": 3
+            "beats": 3,
+            "guide": [
+              "F4",
+              "G4"
+            ]
           },
           {
             "bar": "23a",
@@ -8343,7 +9443,10 @@
               "11"
             ],
             "trick": "ii chord",
-            "beats": 1.5
+            "beats": 1.5,
+            "guide": [
+              "G4"
+            ]
           },
           {
             "bar": "23b",
@@ -8363,7 +9466,10 @@
               "#11"
             ],
             "trick": "Tritone sub of G7",
-            "beats": 1.5
+            "beats": 1.5,
+            "guide": [
+              "G4"
+            ]
           },
           {
             "bar": "24",
@@ -8383,7 +9489,11 @@
               "9"
             ],
             "trick": "Dreamy Mancini Lydian closer",
-            "beats": 3
+            "beats": 3,
+            "guide": [
+              "Gb4",
+              "E4"
+            ]
           }
         ]
       }
