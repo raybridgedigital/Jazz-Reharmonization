@@ -25,7 +25,7 @@
       min-height: 100vh;
     }
     aside {
-      width: 260px;
+      width: 270px;
       background: var(--panel);
       border-right: 1px solid var(--border);
       padding: 20px 16px;
@@ -33,8 +33,25 @@
       flex-direction: column;
       gap: 12px;
       flex-shrink: 0;
+      max-height: 100vh;
+      overflow-y: auto;
     }
     aside h1 { font-size: 1.1rem; color: var(--accent); letter-spacing: 0.3px; }
+    .filter-bar { display: flex; gap: 6px; }
+    .filter-btn {
+      flex: 1;
+      background: var(--card);
+      color: var(--muted);
+      border: 1px solid var(--border);
+      padding: 6px 8px;
+      border-radius: 7px;
+      cursor: pointer;
+      font-size: 0.78rem;
+      font-weight: 600;
+      transition: 0.15s;
+    }
+    .filter-btn:hover { border-color: var(--accent); color: var(--text); }
+    .filter-btn.active { background: var(--accent); color: #111; border-color: var(--accent); }
     .song-list { display: flex; flex-direction: column; gap: 8px; }
     .song-btn {
       text-align: left;
@@ -202,6 +219,11 @@
 <body>
   <aside>
     <h1>Jazz Reharm Songbook</h1>
+    <div id="filterBar" class="filter-bar">
+      <button class="filter-btn active" onclick="setFilter('all')">All</button>
+      <button class="filter-btn" onclick="setFilter('christmas')">Christmas</button>
+      <button class="filter-btn" onclick="setFilter('jazz')">Jazz</button>
+    </div>
     <div id="songList" class="song-list">Loading songs...</div>
   </aside>
 
@@ -246,7 +268,7 @@
 
   <script>
     const NOTE_MAP = { C:0, "C#":1, Db:1, D:2, "D#":3, Eb:3, E:4, F:5, "F#":6, Gb:6, G:7, "G#":8, Ab:8, A:9, "A#":10, Bb:10, B:11 };
-    let songs = [], songIdx = 0, secIdx = 0, chordIdx = 0;
+    let songs = [], songIdx = 0, secIdx = 0, chordIdx = 0, activeFilter = "all";
     let audioCtx = null, isPlaying = false, playTimer = null;
 
     function noteToMidi(n) {
@@ -317,12 +339,21 @@
       document.getElementById("songTitle").textContent = song.title;
       document.getElementById("songMeta").textContent = `Key: ${song.key} • Time: ${song.timeSig}`;
 
-      document.getElementById("songList").innerHTML = songs.map((s, i) => `
+      const filtered = songs
+        .map((s, i) => ({ s, i }))
+        .filter(({ s }) => activeFilter === "all" || (s.category || "jazz") === activeFilter);
+
+      document.getElementById("songList").innerHTML = filtered.map(({ s, i }) => `
         <button class="song-btn ${i === songIdx ? "active" : ""}" onclick="selectSong(${i})">
           <span class="title">${s.title}</span>
           <span class="meta">${s.key} • ${s.timeSig}</span>
         </button>
       `).join("");
+
+      document.querySelectorAll("#filterBar .filter-btn").forEach((btn) => {
+        const val = btn.textContent.toLowerCase();
+        btn.classList.toggle("active", val === activeFilter);
+      });
 
       document.getElementById("sectionTabs").innerHTML = song.sections.map((s, i) => `
         <button class="tab-btn ${i === secIdx ? "active" : ""}" onclick="selectSection(${i})">${s.name}</button>
@@ -344,6 +375,15 @@
       buildPiano(ch.bass, ch.rh, ch.int);
     }
 
+    window.setFilter = (cat) => {
+      activeFilter = cat;
+      const firstMatch = songs.findIndex((s) => cat === "all" || (s.category || "jazz") === cat);
+      if (firstMatch !== -1 && (cat !== "all" && (songs[songIdx].category || "jazz") !== cat)) {
+        selectSong(firstMatch);
+      } else {
+        render();
+      }
+    };
     window.selectSong = (i) => {
       stopLoop();
       songIdx = i; secIdx = 0; chordIdx = 0;
