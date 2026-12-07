@@ -760,10 +760,8 @@
     let grandState = "idle";
     const SALAMANDER_URL = "https://tonejs.github.io/audio/salamander/";
     const SALAMANDER_NOTES = [
-      ["C2", 36], ["Ds2", 39], ["Fs2", 42], ["A2", 45],
-      ["C3", 48], ["Ds3", 51], ["Fs3", 54], ["A3", 57],
-      ["C4", 60], ["Ds4", 63], ["Fs4", 66], ["A4", 69],
-      ["C5", 72], ["Ds5", 75], ["Fs5", 78], ["A5", 81],
+      ["C2", 36], ["Fs2", 42], ["C3", 48], ["Fs3", 54],
+      ["C4", 60], ["Fs4", 66], ["C5", 72], ["Fs5", 78],
     ];
 
     function ensureAudio() {
@@ -784,25 +782,24 @@
         lpf.connect(delay); delay.connect(fb); fb.connect(delay); delay.connect(wet); wet.connect(audioCtx.destination);
       }
       if (audioCtx.state === "suspended") audioCtx.resume();
-      if (currentSound === "grand" && grandState === "idle") loadGrandPiano();
     }
 
     async function loadGrandPiano() {
       if (grandState === "ready" || grandState === "loading") return;
-      ensureAudio();
       grandState = "loading";
+      ensureAudio();
       const st = document.getElementById("soundStatus");
       st.textContent = "Loading piano...";
       let loaded = 0;
       try {
-        await Promise.all(SALAMANDER_NOTES.map(async ([name, midi]) => {
+        for (const [name, midi] of SALAMANDER_NOTES) {
           const res = await fetch(`${SALAMANDER_URL}${name}.mp3`);
           if (!res.ok) throw new Error("HTTP " + res.status);
           const decoded = await audioCtx.decodeAudioData(await res.arrayBuffer());
           grandSamples.set(midi, decoded);
           loaded++;
           st.textContent = `Loading piano (${loaded}/${SALAMANDER_NOTES.length})...`;
-        }));
+        }
         grandState = "ready";
         st.textContent = "";
       } catch (_) {
@@ -828,6 +825,7 @@
 
     function playNotes(notes, durSec = 1.6, single = false) {
       ensureAudio();
+      if (currentSound === "grand" && grandState === "idle") loadGrandPiano();
       if (!single) releaseVoices(0.07);
       const startBase = audioCtx.currentTime + 0.04;
       const midis = notes.map((n) => (typeof n === "number" ? n : noteToMidi(n))).sort((a, b) => a - b);

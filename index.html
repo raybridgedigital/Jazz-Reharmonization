@@ -451,10 +451,8 @@
 
     const SALAMANDER_URL = "https://tonejs.github.io/audio/salamander/";
     const SALAMANDER_NOTES = [
-      ["C2", 36], ["Ds2", 39], ["Fs2", 42], ["A2", 45],
-      ["C3", 48], ["Ds3", 51], ["Fs3", 54], ["A3", 57],
-      ["C4", 60], ["Ds4", 63], ["Fs4", 66], ["A4", 69],
-      ["C5", 72], ["Ds5", 75], ["Fs5", 78], ["A5", 81],
+      ["C2", 36], ["Fs2", 42], ["C3", 48], ["Fs3", 54],
+      ["C4", 60], ["Fs4", 66], ["C5", 72], ["Fs5", 78],
     ];
 
     function noteToMidi(n) {
@@ -501,7 +499,6 @@
         wet.connect(audioCtx.destination);
       }
       if (audioCtx.state === "suspended") audioCtx.resume();
-      if (currentSound === "grand" && grandState === "idle") loadGrandPiano();
     }
 
     function releaseActiveVoices(fadeSec = 0.08) {
@@ -524,13 +521,13 @@
 
     async function loadGrandPiano() {
       if (grandState === "ready" || grandState === "loading") return;
-      ensureAudio();
       grandState = "loading";
+      ensureAudio();
       const status = document.getElementById("soundStatus");
       status.textContent = "Loading piano...";
       let loaded = 0;
       try {
-        await Promise.all(SALAMANDER_NOTES.map(async ([name, midi]) => {
+        for (const [name, midi] of SALAMANDER_NOTES) {
           const res = await fetch(`${SALAMANDER_URL}${name}.mp3`);
           if (!res.ok) throw new Error("HTTP " + res.status);
           const arr = await res.arrayBuffer();
@@ -538,7 +535,7 @@
           grandSamples.set(midi, decoded);
           loaded++;
           status.textContent = `Loading piano (${loaded}/${SALAMANDER_NOTES.length})...`;
-        }));
+        }
         grandState = "ready";
         status.textContent = "";
       } catch (err) {
@@ -669,6 +666,7 @@
 
     function playNotes(notes, durSec = 1.6, isSingleKey = false) {
       ensureAudio();
+      if (currentSound === "grand" && grandState === "idle") loadGrandPiano();
       if (!isSingleKey) releaseActiveVoices(0.07);
       // 40ms lookahead gives Android audio hardware plenty of buffer headroom
       const startBase = audioCtx.currentTime + 0.04;
