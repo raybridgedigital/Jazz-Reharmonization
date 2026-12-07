@@ -1,0 +1,2004 @@
+[
+  {
+    "id": "autumn-leaves-gm",
+    "title": "Autumn Leaves",
+    "key": "G Minor",
+    "timeSig": "4/4",
+    "defaultBpm": 105,
+    "sections": [
+      {
+        "name": "A1 (1–8)",
+        "chords": [
+          {
+            "bar": "1",
+            "orig": "Cm7",
+            "reharm": "Cm11",
+            "bass": "C3",
+            "rh": [
+              "Bb3",
+              "D4",
+              "F4",
+              "G4"
+            ],
+            "int": [
+              "b7",
+              "9",
+              "11",
+              "5"
+            ],
+            "trick": "Gm7 in 1st inversion",
+            "beats": 4
+          },
+          {
+            "bar": "2",
+            "orig": "F7",
+            "reharm": "F7alt",
+            "bass": "F3",
+            "rh": [
+              "A3",
+              "Db4",
+              "Eb4",
+              "Ab4"
+            ],
+            "int": [
+              "3",
+              "b13",
+              "b7",
+              "#9"
+            ],
+            "trick": "All 4 notes move by step from Bar 1",
+            "beats": 4
+          },
+          {
+            "bar": "3",
+            "orig": "Bbmaj7",
+            "reharm": "Bbmaj13",
+            "bass": "Bb2",
+            "rh": [
+              "A3",
+              "C4",
+              "D4",
+              "G4"
+            ],
+            "int": [
+              "7",
+              "9",
+              "3",
+              "13"
+            ],
+            "trick": "Keep A; drop top 3 notes a half-step",
+            "beats": 4
+          },
+          {
+            "bar": "4",
+            "orig": "Ebmaj7",
+            "reharm": "Ebmaj9(#11)",
+            "bass": "Eb3",
+            "rh": [
+              "G3",
+              "A3",
+              "D4",
+              "F4"
+            ],
+            "int": [
+              "3",
+              "#11",
+              "7",
+              "9"
+            ],
+            "trick": "G–A rub on bottom, D–F on top",
+            "beats": 4
+          },
+          {
+            "bar": "5",
+            "orig": "Am7b5",
+            "reharm": "Am11(b5)",
+            "bass": "A2",
+            "rh": [
+              "G3",
+              "C4",
+              "D4",
+              "Eb4"
+            ],
+            "int": [
+              "b7",
+              "b3",
+              "11",
+              "b5"
+            ],
+            "trick": "G on bottom + C–D–Eb cluster",
+            "beats": 4
+          },
+          {
+            "bar": "6",
+            "orig": "D7",
+            "reharm": "D7(#9, b13)",
+            "bass": "D3",
+            "rh": [
+              "F#3",
+              "Bb3",
+              "C4",
+              "F4"
+            ],
+            "int": [
+              "3",
+              "b13",
+              "b7",
+              "#9"
+            ],
+            "trick": "F#–C tritone + Bb–F fifth",
+            "beats": 4
+          },
+          {
+            "bar": "7",
+            "orig": "Gm7",
+            "reharm": "Gm(maj9)",
+            "bass": "G2",
+            "rh": [
+              "F#3",
+              "A3",
+              "Bb3",
+              "D4"
+            ],
+            "int": [
+              "maj7",
+              "9",
+              "b3",
+              "5"
+            ],
+            "trick": "D major triad (F#–A–D) + Bb",
+            "beats": 4
+          },
+          {
+            "bar": "8",
+            "orig": "G7",
+            "reharm": "Db13(#11)",
+            "bass": "Db3",
+            "rh": [
+              "B3",
+              "Eb4",
+              "F4",
+              "G4"
+            ],
+            "int": [
+              "b7",
+              "9",
+              "3",
+              "#11"
+            ],
+            "trick": "Tritone sub; slides down half-step to Bar 9",
+            "beats": 4
+          }
+        ]
+      },
+      {
+        "name": "A2 (9–16)",
+        "chords": [
+          {
+            "bar": "9",
+            "orig": "Cm7",
+            "reharm": "Cm11",
+            "bass": "C3",
+            "rh": [
+              "Bb3",
+              "D4",
+              "F4",
+              "G4"
+            ],
+            "int": [
+              "b7",
+              "9",
+              "11",
+              "5"
+            ],
+            "trick": "Gm7 in 1st inversion",
+            "beats": 4
+          },
+          {
+            "bar": "10",
+            "orig": "F7",
+            "reharm": "F7alt",
+            "bass": "F3",
+            "rh": [
+              "A3",
+              "Db4",
+              "Eb4",
+              "Ab4"
+            ],
+            "int": [
+              "3",
+              "b13",
+              "b7",
+              "#9"
+            ],
+            "trick": "All 4 notes move by step",
+            "beats": 4
+          },
+          {
+            "bar": "11",
+            "orig": "Bbmaj7",
+            "reharm": "Bbmaj13",
+            "bass": "Bb2",
+            "rh": [
+              "A3",
+              "C4",
+              "D4",
+              "G4"
+            ],
+            "int": [
+              "7",
+              "9",
+              "3",
+              "13"
+            ],
+            "trick": "Keep A; drop top 3 notes a half-step",
+            "beats": 4
+          },
+          {
+            "bar": "12",
+            "orig": "Ebmaj7",
+            "reharm": "Ebmaj9(#11)",
+            "bass": "Eb3",
+            "rh": [
+              "G3",
+              "A3",
+              "D4",
+              "F4"
+            ],
+            "int": [
+              "3",
+              "#11",
+              "7",
+              "9"
+            ],
+            "trick": "G–A rub on bottom, D–F on top",
+            "beats": 4
+          },
+          {
+            "bar": "13",
+            "orig": "Am7b5",
+            "reharm": "Am11(b5)",
+            "bass": "A2",
+            "rh": [
+              "G3",
+              "C4",
+              "D4",
+              "Eb4"
+            ],
+            "int": [
+              "b7",
+              "b3",
+              "11",
+              "b5"
+            ],
+            "trick": "G + C–D–Eb cluster",
+            "beats": 4
+          },
+          {
+            "bar": "14",
+            "orig": "D7",
+            "reharm": "D7(#9, b13)",
+            "bass": "D3",
+            "rh": [
+              "F#3",
+              "Bb3",
+              "C4",
+              "F4"
+            ],
+            "int": [
+              "3",
+              "b13",
+              "b7",
+              "#9"
+            ],
+            "trick": "F#–C tritone + Bb–F fifth",
+            "beats": 4
+          },
+          {
+            "bar": "15",
+            "orig": "Gm7",
+            "reharm": "Gm9",
+            "bass": "G2",
+            "rh": [
+              "F3",
+              "A3",
+              "Bb3",
+              "D4"
+            ],
+            "int": [
+              "b7",
+              "9",
+              "b3",
+              "5"
+            ],
+            "trick": "Dm7 shape (F–A–D) + Bb",
+            "beats": 4
+          },
+          {
+            "bar": "16",
+            "orig": "Gm7",
+            "reharm": "Gm6/9",
+            "bass": "G2",
+            "rh": [
+              "E3",
+              "A3",
+              "Bb3",
+              "D4"
+            ],
+            "int": [
+              "6",
+              "9",
+              "b3",
+              "5"
+            ],
+            "trick": "Just drop F down to E",
+            "beats": 4
+          }
+        ]
+      },
+      {
+        "name": "B Bridge (17–24)",
+        "chords": [
+          {
+            "bar": "17",
+            "orig": "Am7b5",
+            "reharm": "Am11(b5)",
+            "bass": "A2",
+            "rh": [
+              "G3",
+              "C4",
+              "D4",
+              "Eb4"
+            ],
+            "int": [
+              "b7",
+              "b3",
+              "11",
+              "b5"
+            ],
+            "trick": "G on bottom + C–D–Eb cluster",
+            "beats": 4
+          },
+          {
+            "bar": "18",
+            "orig": "D7",
+            "reharm": "D7(b9, b13)",
+            "bass": "D3",
+            "rh": [
+              "F#3",
+              "Bb3",
+              "C4",
+              "Eb4"
+            ],
+            "int": [
+              "3",
+              "b13",
+              "b7",
+              "b9"
+            ],
+            "trick": "Keep Eb on top from Bar 17",
+            "beats": 4
+          },
+          {
+            "bar": "19",
+            "orig": "Gm7",
+            "reharm": "Gm9",
+            "bass": "G2",
+            "rh": [
+              "F3",
+              "A3",
+              "Bb3",
+              "D4"
+            ],
+            "int": [
+              "b7",
+              "9",
+              "b3",
+              "5"
+            ],
+            "trick": "Smooth half-step drop into Gm9",
+            "beats": 4
+          },
+          {
+            "bar": "20",
+            "orig": "Gm7",
+            "reharm": "Gm6/9",
+            "bass": "G2",
+            "rh": [
+              "E3",
+              "A3",
+              "Bb3",
+              "D4"
+            ],
+            "int": [
+              "6",
+              "9",
+              "b3",
+              "5"
+            ],
+            "trick": "Drop F down to E",
+            "beats": 4
+          },
+          {
+            "bar": "21",
+            "orig": "Cm7",
+            "reharm": "Cm11",
+            "bass": "C3",
+            "rh": [
+              "Bb3",
+              "D4",
+              "F4",
+              "G4"
+            ],
+            "int": [
+              "b7",
+              "9",
+              "11",
+              "5"
+            ],
+            "trick": "Gm7 in 1st inversion",
+            "beats": 4
+          },
+          {
+            "bar": "22",
+            "orig": "F7",
+            "reharm": "F13(b9)",
+            "bass": "F3",
+            "rh": [
+              "A3",
+              "D4",
+              "Eb4",
+              "Gb4"
+            ],
+            "int": [
+              "3",
+              "13",
+              "b7",
+              "b9"
+            ],
+            "trick": "D–Eb rub in middle, Gb on top",
+            "beats": 4
+          },
+          {
+            "bar": "23",
+            "orig": "Bbmaj7",
+            "reharm": "Bbmaj13",
+            "bass": "Bb2",
+            "rh": [
+              "A3",
+              "C4",
+              "D4",
+              "G4"
+            ],
+            "int": [
+              "7",
+              "9",
+              "3",
+              "13"
+            ],
+            "trick": "Clean resolution with D (3rd)",
+            "beats": 4
+          },
+          {
+            "bar": "24",
+            "orig": "Ebmaj7",
+            "reharm": "Ebmaj9(#11)",
+            "bass": "Eb3",
+            "rh": [
+              "G3",
+              "A3",
+              "D4",
+              "F4"
+            ],
+            "int": [
+              "3",
+              "#11",
+              "7",
+              "9"
+            ],
+            "trick": "G–A rub on bottom, D–F on top",
+            "beats": 4
+          }
+        ]
+      },
+      {
+        "name": "C Walkdown (25–32)",
+        "chords": [
+          {
+            "bar": "25",
+            "orig": "Am7b5",
+            "reharm": "Am11(b5)",
+            "bass": "A2",
+            "rh": [
+              "G3",
+              "C4",
+              "D4",
+              "Eb4"
+            ],
+            "int": [
+              "b7",
+              "b3",
+              "11",
+              "b5"
+            ],
+            "trick": "G + C–D–Eb cluster",
+            "beats": 4
+          },
+          {
+            "bar": "26",
+            "orig": "D7",
+            "reharm": "D7(#9, b13)",
+            "bass": "D3",
+            "rh": [
+              "F#3",
+              "Bb3",
+              "C4",
+              "F4"
+            ],
+            "int": [
+              "3",
+              "b13",
+              "b7",
+              "#9"
+            ],
+            "trick": "F#–C tritone + Bb–F fifth",
+            "beats": 4
+          },
+          {
+            "bar": "27a",
+            "orig": "Gm7",
+            "reharm": "Gm9",
+            "bass": "G2",
+            "rh": [
+              "F3",
+              "A3",
+              "Bb3",
+              "D4"
+            ],
+            "int": [
+              "b7",
+              "9",
+              "b3",
+              "5"
+            ],
+            "trick": "Starts chromatic walkdown (2 beats)",
+            "beats": 2
+          },
+          {
+            "bar": "27b",
+            "orig": "C7",
+            "reharm": "Gb9(b13)",
+            "bass": "Gb2",
+            "rh": [
+              "E3",
+              "Ab3",
+              "Bb3",
+              "D4"
+            ],
+            "int": [
+              "b7",
+              "9",
+              "3",
+              "b13"
+            ],
+            "trick": "Keep Bb–D; drop F–A down a half-step",
+            "beats": 2
+          },
+          {
+            "bar": "28a",
+            "orig": "Fm7",
+            "reharm": "Fm9",
+            "bass": "F2",
+            "rh": [
+              "Eb3",
+              "G3",
+              "Ab3",
+              "C4"
+            ],
+            "int": [
+              "b7",
+              "9",
+              "b3",
+              "5"
+            ],
+            "trick": "Slide whole shape down a step",
+            "beats": 2
+          },
+          {
+            "bar": "28b",
+            "orig": "Bb7",
+            "reharm": "E9(b13)",
+            "bass": "E2",
+            "rh": [
+              "D3",
+              "F#3",
+              "G#3",
+              "C4"
+            ],
+            "int": [
+              "b7",
+              "9",
+              "3",
+              "b13"
+            ],
+            "trick": "Mirror Bar 27: drop Eb–G down a half-step",
+            "beats": 2
+          },
+          {
+            "bar": "29",
+            "orig": "Ebmaj7",
+            "reharm": "Ebmaj9(#11)",
+            "bass": "Eb2",
+            "rh": [
+              "G3",
+              "A3",
+              "D4",
+              "F4"
+            ],
+            "int": [
+              "3",
+              "#11",
+              "7",
+              "9"
+            ],
+            "trick": "Classic Lydian landing",
+            "beats": 4
+          },
+          {
+            "bar": "30",
+            "orig": "D7",
+            "reharm": "Ab13(#11)",
+            "bass": "Ab2",
+            "rh": [
+              "Gb3",
+              "Bb3",
+              "C4",
+              "D4"
+            ],
+            "int": [
+              "b7",
+              "9",
+              "3",
+              "#11"
+            ],
+            "trick": "Tritone sub for D7; Ab walks down to G",
+            "beats": 4
+          },
+          {
+            "bar": "31",
+            "orig": "Gm7",
+            "reharm": "Gm9",
+            "bass": "G2",
+            "rh": [
+              "F3",
+              "A3",
+              "Bb3",
+              "D4"
+            ],
+            "int": [
+              "b7",
+              "9",
+              "b3",
+              "5"
+            ],
+            "trick": "Resolve home to Gm9",
+            "beats": 4
+          },
+          {
+            "bar": "32",
+            "orig": "G7",
+            "reharm": "Db13(#11)",
+            "bass": "Db3",
+            "rh": [
+              "B3",
+              "Eb4",
+              "F4",
+              "G4"
+            ],
+            "int": [
+              "b7",
+              "9",
+              "3",
+              "#11"
+            ],
+            "trick": "Slides down half-step back to Bar 1",
+            "beats": 4
+          }
+        ]
+      }
+    ]
+  },
+  {
+    "id": "merry-little-xmas-g",
+    "title": "Have Yourself a Merry Little Christmas",
+    "key": "G Major",
+    "timeSig": "4/4",
+    "defaultBpm": 82,
+    "sections": [
+      {
+        "name": "A1 (1–8)",
+        "chords": [
+          {
+            "bar": "1a",
+            "orig": "Gmaj7",
+            "reharm": "Gmaj9",
+            "bass": "G2",
+            "rh": [
+              "F#3",
+              "A3",
+              "B3",
+              "D4"
+            ],
+            "int": [
+              "7",
+              "9",
+              "3",
+              "5"
+            ],
+            "trick": "D major triad (F#–A–D) + B",
+            "beats": 2
+          },
+          {
+            "bar": "1b",
+            "orig": "Em7",
+            "reharm": "E7(b9, b13)",
+            "bass": "E2",
+            "rh": [
+              "G#3",
+              "C4",
+              "D4",
+              "F4"
+            ],
+            "int": [
+              "3",
+              "b13",
+              "b7",
+              "b9"
+            ],
+            "trick": "Keep D; B→C, A→G#",
+            "beats": 2
+          },
+          {
+            "bar": "2a",
+            "orig": "Am7",
+            "reharm": "Am9",
+            "bass": "A2",
+            "rh": [
+              "G3",
+              "B3",
+              "C4",
+              "E4"
+            ],
+            "int": [
+              "b7",
+              "9",
+              "b3",
+              "5"
+            ],
+            "trick": "All 4 notes drop cleanly by step",
+            "beats": 2
+          },
+          {
+            "bar": "2b",
+            "orig": "D7",
+            "reharm": "Ab9(#11)",
+            "bass": "Ab2",
+            "rh": [
+              "Gb3",
+              "Bb3",
+              "C4",
+              "D4"
+            ],
+            "int": [
+              "b7",
+              "9",
+              "3",
+              "#11"
+            ],
+            "trick": "Tritone sub; keep C, drop other 3",
+            "beats": 2
+          },
+          {
+            "bar": "3a",
+            "orig": "Gmaj7",
+            "reharm": "Gmaj9",
+            "bass": "G2",
+            "rh": [
+              "F#3",
+              "A3",
+              "B3",
+              "D4"
+            ],
+            "int": [
+              "7",
+              "9",
+              "3",
+              "5"
+            ],
+            "trick": "Keep F# & D; middle drops half-step",
+            "beats": 2
+          },
+          {
+            "bar": "3b",
+            "orig": "Em7",
+            "reharm": "Em9",
+            "bass": "E2",
+            "rh": [
+              "F#3",
+              "G3",
+              "B3",
+              "D4"
+            ],
+            "int": [
+              "9",
+              "b3",
+              "5",
+              "b7"
+            ],
+            "trick": "1-finger move: just drop A to G",
+            "beats": 2
+          },
+          {
+            "bar": "4a",
+            "orig": "Am7",
+            "reharm": "Am11",
+            "bass": "A2",
+            "rh": [
+              "G3",
+              "C4",
+              "D4",
+              "E4"
+            ],
+            "int": [
+              "b7",
+              "b3",
+              "11",
+              "5"
+            ],
+            "trick": "G on bottom + C–D–E cluster",
+            "beats": 2
+          },
+          {
+            "bar": "4b",
+            "orig": "D7",
+            "reharm": "D13(b9)",
+            "bass": "D2",
+            "rh": [
+              "F#3",
+              "B3",
+              "C4",
+              "Eb4"
+            ],
+            "int": [
+              "3",
+              "13",
+              "b7",
+              "b9"
+            ],
+            "trick": "Keep C; G→F#, E→Eb",
+            "beats": 2
+          },
+          {
+            "bar": "5a",
+            "orig": "Gmaj7",
+            "reharm": "Gmaj13",
+            "bass": "G2",
+            "rh": [
+              "F#3",
+              "A3",
+              "B3",
+              "E4"
+            ],
+            "int": [
+              "7",
+              "9",
+              "3",
+              "13"
+            ],
+            "trick": "Keep F# & B; Eb→E",
+            "beats": 2
+          },
+          {
+            "bar": "5b",
+            "orig": "Em7",
+            "reharm": "Bb9(#11)",
+            "bass": "Bb2",
+            "rh": [
+              "Ab3",
+              "C4",
+              "D4",
+              "E4"
+            ],
+            "int": [
+              "b7",
+              "9",
+              "3",
+              "#11"
+            ],
+            "trick": "Tritone sub for E7; walks down to Am9",
+            "beats": 2
+          },
+          {
+            "bar": "6a",
+            "orig": "Am7",
+            "reharm": "Am9",
+            "bass": "A2",
+            "rh": [
+              "G3",
+              "B3",
+              "C4",
+              "E4"
+            ],
+            "int": [
+              "b7",
+              "9",
+              "b3",
+              "5"
+            ],
+            "trick": "Keep E; bottom 3 drop by step",
+            "beats": 2
+          },
+          {
+            "bar": "6b",
+            "orig": "D7",
+            "reharm": "D13(b9)",
+            "bass": "D2",
+            "rh": [
+              "F#3",
+              "B3",
+              "C4",
+              "Eb4"
+            ],
+            "int": [
+              "3",
+              "13",
+              "b7",
+              "b9"
+            ],
+            "trick": "Keep B & C; outer notes drop half-step",
+            "beats": 2
+          },
+          {
+            "bar": "7a",
+            "orig": "Bm7",
+            "reharm": "Bm11",
+            "bass": "B2",
+            "rh": [
+              "A3",
+              "C#4",
+              "D4",
+              "E4"
+            ],
+            "int": [
+              "b7",
+              "9",
+              "b3",
+              "11"
+            ],
+            "trick": "A on bottom + C#–D–E cluster",
+            "beats": 2
+          },
+          {
+            "bar": "7b",
+            "orig": "E7",
+            "reharm": "E7(b9, b13)",
+            "bass": "E2",
+            "rh": [
+              "G#3",
+              "C4",
+              "D4",
+              "F4"
+            ],
+            "int": [
+              "3",
+              "b13",
+              "b7",
+              "b9"
+            ],
+            "trick": "Keep D; other 3 move by half-step",
+            "beats": 2
+          },
+          {
+            "bar": "8a",
+            "orig": "Am7",
+            "reharm": "Am9",
+            "bass": "A2",
+            "rh": [
+              "G3",
+              "B3",
+              "C4",
+              "E4"
+            ],
+            "int": [
+              "b7",
+              "9",
+              "b3",
+              "5"
+            ],
+            "trick": "Clean step-down resolution",
+            "beats": 2
+          },
+          {
+            "bar": "8b",
+            "orig": "D7",
+            "reharm": "Ab9(#11)",
+            "bass": "Ab2",
+            "rh": [
+              "Gb3",
+              "Bb3",
+              "C4",
+              "D4"
+            ],
+            "int": [
+              "b7",
+              "9",
+              "3",
+              "#11"
+            ],
+            "trick": "Slides smoothly into Bar 9",
+            "beats": 2
+          }
+        ]
+      },
+      {
+        "name": "A2 (15–16 Setup)",
+        "chords": [
+          {
+            "bar": "15a",
+            "orig": "Gmaj7",
+            "reharm": "Gmaj9",
+            "bass": "G2",
+            "rh": [
+              "F#3",
+              "A3",
+              "B3",
+              "D4"
+            ],
+            "int": [
+              "7",
+              "9",
+              "3",
+              "5"
+            ],
+            "trick": "Play Bars 9–14 like A1, then land here",
+            "beats": 2
+          },
+          {
+            "bar": "15b",
+            "orig": "Gmaj7",
+            "reharm": "Dm9",
+            "bass": "D3",
+            "rh": [
+              "F3",
+              "A3",
+              "C4",
+              "E4"
+            ],
+            "int": [
+              "b3",
+              "5",
+              "b7",
+              "9"
+            ],
+            "trick": "Fmaj7 shape; turns G into ii–V to C",
+            "beats": 2
+          },
+          {
+            "bar": "16",
+            "orig": "G7",
+            "reharm": "G13(b9)",
+            "bass": "G2",
+            "rh": [
+              "F3",
+              "Ab3",
+              "B3",
+              "E4"
+            ],
+            "int": [
+              "b7",
+              "b9",
+              "3",
+              "13"
+            ],
+            "trick": "Keep F & E; middle drops half-step",
+            "beats": 4
+          }
+        ]
+      },
+      {
+        "name": "B Bridge (17–24)",
+        "chords": [
+          {
+            "bar": "17",
+            "orig": "Cmaj7",
+            "reharm": "Cmaj13",
+            "bass": "C3",
+            "rh": [
+              "E3",
+              "A3",
+              "B3",
+              "D4"
+            ],
+            "int": [
+              "3",
+              "13",
+              "7",
+              "9"
+            ],
+            "trick": "Bill Evans A-voicing; starts chromatic bass",
+            "beats": 4
+          },
+          {
+            "bar": "18a",
+            "orig": "Bm7",
+            "reharm": "Bm11",
+            "bass": "B2",
+            "rh": [
+              "A3",
+              "C#4",
+              "D4",
+              "E4"
+            ],
+            "int": [
+              "b7",
+              "9",
+              "b3",
+              "11"
+            ],
+            "trick": "A + C#–D–E cluster",
+            "beats": 2
+          },
+          {
+            "bar": "18b",
+            "orig": "E7",
+            "reharm": "Bb9(#11)",
+            "bass": "Bb2",
+            "rh": [
+              "Ab3",
+              "C4",
+              "D4",
+              "E4"
+            ],
+            "int": [
+              "b7",
+              "9",
+              "3",
+              "#11"
+            ],
+            "trick": "Keep D–E; drop A–C# to Ab–C",
+            "beats": 2
+          },
+          {
+            "bar": "19a",
+            "orig": "Am7",
+            "reharm": "Am9",
+            "bass": "A2",
+            "rh": [
+              "G3",
+              "B3",
+              "C4",
+              "E4"
+            ],
+            "int": [
+              "b7",
+              "9",
+              "b3",
+              "5"
+            ],
+            "trick": "Keep E; bass walks down to A",
+            "beats": 2
+          },
+          {
+            "bar": "19b",
+            "orig": "D7",
+            "reharm": "Ab9(#11)",
+            "bass": "Ab2",
+            "rh": [
+              "Gb3",
+              "Bb3",
+              "C4",
+              "D4"
+            ],
+            "int": [
+              "b7",
+              "9",
+              "3",
+              "#11"
+            ],
+            "trick": "Tritone sub; bass walks to Ab",
+            "beats": 2
+          },
+          {
+            "bar": "20",
+            "orig": "Gmaj7",
+            "reharm": "Gmaj9",
+            "bass": "G2",
+            "rh": [
+              "F#3",
+              "A3",
+              "B3",
+              "D4"
+            ],
+            "int": [
+              "7",
+              "9",
+              "3",
+              "5"
+            ],
+            "trick": "Completes 6-note chromatic descent to G",
+            "beats": 4
+          },
+          {
+            "bar": "21a",
+            "orig": "C#m7b5",
+            "reharm": "C#m11(b5)",
+            "bass": "C#3",
+            "rh": [
+              "E3",
+              "F#3",
+              "G3",
+              "B3"
+            ],
+            "int": [
+              "b3",
+              "11",
+              "b5",
+              "b7"
+            ],
+            "trick": "Tight E–F#–G cluster + B",
+            "beats": 2
+          },
+          {
+            "bar": "21b",
+            "orig": "F#7",
+            "reharm": "F#7(b9, b13)",
+            "bass": "F#2",
+            "rh": [
+              "E3",
+              "G3",
+              "A#3",
+              "D4"
+            ],
+            "int": [
+              "b7",
+              "b9",
+              "3",
+              "b13"
+            ],
+            "trick": "Keep E & G anchored on bottom",
+            "beats": 2
+          },
+          {
+            "bar": "22a",
+            "orig": "Bm7",
+            "reharm": "Bm9",
+            "bass": "B2",
+            "rh": [
+              "D3",
+              "F#3",
+              "A3",
+              "C#4"
+            ],
+            "int": [
+              "b3",
+              "5",
+              "b7",
+              "9"
+            ],
+            "trick": "Plain Dmaj7 shape",
+            "beats": 2
+          },
+          {
+            "bar": "22b",
+            "orig": "E7",
+            "reharm": "E13(b9)",
+            "bass": "E2",
+            "rh": [
+              "D3",
+              "F3",
+              "G#3",
+              "C#4"
+            ],
+            "int": [
+              "b7",
+              "b9",
+              "3",
+              "13"
+            ],
+            "trick": "Keep D & C#; middle drops half-step",
+            "beats": 2
+          },
+          {
+            "bar": "23",
+            "orig": "A7",
+            "reharm": "A9(#11)",
+            "bass": "A2",
+            "rh": [
+              "G3",
+              "B3",
+              "C#4",
+              "D#4"
+            ],
+            "int": [
+              "b7",
+              "9",
+              "3",
+              "#11"
+            ],
+            "trick": "Bright Lydian dominant",
+            "beats": 4
+          },
+          {
+            "bar": "24a",
+            "orig": "Am7",
+            "reharm": "Am11",
+            "bass": "A2",
+            "rh": [
+              "G3",
+              "C4",
+              "D4",
+              "E4"
+            ],
+            "int": [
+              "b7",
+              "b3",
+              "11",
+              "5"
+            ],
+            "trick": "Keep G anchored on bottom",
+            "beats": 2
+          },
+          {
+            "bar": "24b",
+            "orig": "D7",
+            "reharm": "D13(b9)",
+            "bass": "D2",
+            "rh": [
+              "F#3",
+              "B3",
+              "C4",
+              "Eb4"
+            ],
+            "int": [
+              "3",
+              "13",
+              "b7",
+              "b9"
+            ],
+            "trick": "Pulls straight back to Section A3",
+            "beats": 2
+          }
+        ]
+      },
+      {
+        "name": "A3 Ending (29–32)",
+        "chords": [
+          {
+            "bar": "29",
+            "orig": "Cmaj7",
+            "reharm": "Cmaj13",
+            "bass": "C3",
+            "rh": [
+              "E3",
+              "A3",
+              "B3",
+              "D4"
+            ],
+            "int": [
+              "3",
+              "13",
+              "7",
+              "9"
+            ],
+            "trick": "Play Bars 25–28 like A1, then land here",
+            "beats": 4
+          },
+          {
+            "bar": "30a",
+            "orig": "Am7",
+            "reharm": "Cm9",
+            "bass": "C3",
+            "rh": [
+              "Eb3",
+              "G3",
+              "Bb3",
+              "D4"
+            ],
+            "int": [
+              "b3",
+              "5",
+              "b7",
+              "9"
+            ],
+            "trick": "Ebmaj7 shape (minor iv swap)",
+            "beats": 2
+          },
+          {
+            "bar": "30b",
+            "orig": "D7",
+            "reharm": "F13",
+            "bass": "F2",
+            "rh": [
+              "Eb3",
+              "G3",
+              "A3",
+              "D4"
+            ],
+            "int": [
+              "b7",
+              "9",
+              "3",
+              "13"
+            ],
+            "trick": "1-finger move: just drop Bb to A",
+            "beats": 2
+          },
+          {
+            "bar": "31–32",
+            "orig": "Gmaj7",
+            "reharm": "Gmaj9(#11)",
+            "bass": "G2",
+            "rh": [
+              "F#3",
+              "A3",
+              "B3",
+              "C#4"
+            ],
+            "int": [
+              "7",
+              "9",
+              "3",
+              "#11"
+            ],
+            "trick": "Dreamy Lydian ending (B–C# shimmer)",
+            "beats": 4
+          }
+        ]
+      }
+    ]
+  },
+  {
+    "id": "silent-night-c",
+    "title": "Silent Night",
+    "key": "C Major",
+    "timeSig": "3/4",
+    "defaultBpm": 88,
+    "sections": [
+      {
+        "name": "Phrase 1 (1–8)",
+        "chords": [
+          {
+            "bar": "1",
+            "orig": "C",
+            "reharm": "Cmaj9",
+            "bass": "C3",
+            "rh": [
+              "E3",
+              "G3",
+              "B3",
+              "D4"
+            ],
+            "int": [
+              "3",
+              "5",
+              "7",
+              "9"
+            ],
+            "trick": "Plain Em7 shape",
+            "beats": 3
+          },
+          {
+            "bar": "2",
+            "orig": "C",
+            "reharm": "Bm11",
+            "bass": "B2",
+            "rh": [
+              "A3",
+              "C#4",
+              "D4",
+              "E4"
+            ],
+            "int": [
+              "b7",
+              "9",
+              "b3",
+              "11"
+            ],
+            "trick": "A + C#–D–E cluster",
+            "beats": 3
+          },
+          {
+            "bar": "3",
+            "orig": "C",
+            "reharm": "Bb9(#11)",
+            "bass": "Bb2",
+            "rh": [
+              "Ab3",
+              "C4",
+              "D4",
+              "E4"
+            ],
+            "int": [
+              "b7",
+              "9",
+              "3",
+              "#11"
+            ],
+            "trick": "Keep D–E; drop A–C# to Ab–C",
+            "beats": 3
+          },
+          {
+            "bar": "4",
+            "orig": "C",
+            "reharm": "Am9",
+            "bass": "A2",
+            "rh": [
+              "G3",
+              "B3",
+              "C4",
+              "E4"
+            ],
+            "int": [
+              "b7",
+              "9",
+              "b3",
+              "5"
+            ],
+            "trick": "Keep E; bottom 3 step down",
+            "beats": 3
+          },
+          {
+            "bar": "5",
+            "orig": "G7",
+            "reharm": "Ab9(#11)",
+            "bass": "Ab2",
+            "rh": [
+              "Gb3",
+              "Bb3",
+              "C4",
+              "D4"
+            ],
+            "int": [
+              "b7",
+              "9",
+              "3",
+              "#11"
+            ],
+            "trick": "Tritone sub for G7; bass walks A to Ab",
+            "beats": 3
+          },
+          {
+            "bar": "6",
+            "orig": "G7",
+            "reharm": "G13(b9)",
+            "bass": "G2",
+            "rh": [
+              "F3",
+              "Ab3",
+              "B3",
+              "E4"
+            ],
+            "int": [
+              "b7",
+              "b9",
+              "3",
+              "13"
+            ],
+            "trick": "Classic dark dominant",
+            "beats": 3
+          },
+          {
+            "bar": "7",
+            "orig": "C",
+            "reharm": "Cmaj13",
+            "bass": "C3",
+            "rh": [
+              "E3",
+              "A3",
+              "B3",
+              "D4"
+            ],
+            "int": [
+              "3",
+              "13",
+              "7",
+              "9"
+            ],
+            "trick": "Keep E & B; Ab→A, F→D",
+            "beats": 3
+          },
+          {
+            "bar": "8 (1–2)",
+            "orig": "C",
+            "reharm": "Gm9",
+            "bass": "G2",
+            "rh": [
+              "F3",
+              "A3",
+              "Bb3",
+              "D4"
+            ],
+            "int": [
+              "b7",
+              "9",
+              "b3",
+              "5"
+            ],
+            "trick": "Starts ii–V into F",
+            "beats": 2
+          },
+          {
+            "bar": "8 (3)",
+            "orig": "C",
+            "reharm": "C13(b9)",
+            "bass": "C3",
+            "rh": [
+              "E3",
+              "A3",
+              "Bb3",
+              "Db4"
+            ],
+            "int": [
+              "3",
+              "13",
+              "b7",
+              "b9"
+            ],
+            "trick": "Beat 3 pickup into Bar 9",
+            "beats": 1
+          }
+        ]
+      },
+      {
+        "name": "Phrase 2 (9–16)",
+        "chords": [
+          {
+            "bar": "9",
+            "orig": "F",
+            "reharm": "Fmaj13",
+            "bass": "F2",
+            "rh": [
+              "E3",
+              "G3",
+              "A3",
+              "D4"
+            ],
+            "int": [
+              "7",
+              "9",
+              "3",
+              "13"
+            ],
+            "trick": "Warm G–A rub inside",
+            "beats": 3
+          },
+          {
+            "bar": "10",
+            "orig": "F",
+            "reharm": "Fm9",
+            "bass": "F2",
+            "rh": [
+              "Eb3",
+              "G3",
+              "Ab3",
+              "C4"
+            ],
+            "int": [
+              "b7",
+              "9",
+              "b3",
+              "5"
+            ],
+            "trick": "Minor iv swap; keep G",
+            "beats": 3
+          },
+          {
+            "bar": "11",
+            "orig": "C",
+            "reharm": "Em11",
+            "bass": "E2",
+            "rh": [
+              "G3",
+              "A3",
+              "B3",
+              "D4"
+            ],
+            "int": [
+              "b3",
+              "11",
+              "5",
+              "b7"
+            ],
+            "trick": "Tonic sub (iii for I)",
+            "beats": 3
+          },
+          {
+            "bar": "12",
+            "orig": "C",
+            "reharm": "Eb9(#11)",
+            "bass": "Eb2",
+            "rh": [
+              "G3",
+              "A3",
+              "Db4",
+              "F4"
+            ],
+            "int": [
+              "3",
+              "#11",
+              "b7",
+              "9"
+            ],
+            "trick": "Keep G–A on bottom; tritone sub for A7",
+            "beats": 3
+          },
+          {
+            "bar": "13",
+            "orig": "F",
+            "reharm": "Dm9",
+            "bass": "D2",
+            "rh": [
+              "F3",
+              "A3",
+              "C4",
+              "E4"
+            ],
+            "int": [
+              "b3",
+              "5",
+              "b7",
+              "9"
+            ],
+            "trick": "Fmaj7 shape",
+            "beats": 3
+          },
+          {
+            "bar": "14",
+            "orig": "F",
+            "reharm": "Db9(#11)",
+            "bass": "Db2",
+            "rh": [
+              "F3",
+              "G3",
+              "B3",
+              "Eb4"
+            ],
+            "int": [
+              "3",
+              "#11",
+              "b7",
+              "9"
+            ],
+            "trick": "Keep F; tritone sub for G7",
+            "beats": 3
+          },
+          {
+            "bar": "15",
+            "orig": "C",
+            "reharm": "Cmaj9",
+            "bass": "C2",
+            "rh": [
+              "E3",
+              "G3",
+              "B3",
+              "D4"
+            ],
+            "int": [
+              "3",
+              "5",
+              "7",
+              "9"
+            ],
+            "trick": "Keep G–B; outer notes drop half-step",
+            "beats": 3
+          },
+          {
+            "bar": "16 (1–2)",
+            "orig": "C",
+            "reharm": "F#m11(b5)",
+            "bass": "F#2",
+            "rh": [
+              "E3",
+              "A3",
+              "B3",
+              "C4"
+            ],
+            "int": [
+              "b7",
+              "b3",
+              "11",
+              "b5"
+            ],
+            "trick": "E + A–B–C cluster",
+            "beats": 2
+          },
+          {
+            "bar": "16 (3)",
+            "orig": "C",
+            "reharm": "B7(b9, b13)",
+            "bass": "B2",
+            "rh": [
+              "D#3",
+              "G3",
+              "A3",
+              "C4"
+            ],
+            "int": [
+              "3",
+              "b13",
+              "b7",
+              "b9"
+            ],
+            "trick": "Beat 3 dominant pulls to Em",
+            "beats": 1
+          }
+        ]
+      },
+      {
+        "name": "Phrase 3 (17–24)",
+        "chords": [
+          {
+            "bar": "17",
+            "orig": "G7",
+            "reharm": "Em9",
+            "bass": "E2",
+            "rh": [
+              "D3",
+              "F#3",
+              "G3",
+              "B3"
+            ],
+            "int": [
+              "b7",
+              "9",
+              "b3",
+              "5"
+            ],
+            "trick": "Starts chromatic bass walkdown",
+            "beats": 3
+          },
+          {
+            "bar": "18",
+            "orig": "G7",
+            "reharm": "Eb9(b13)",
+            "bass": "Eb2",
+            "rh": [
+              "Db3",
+              "F3",
+              "G3",
+              "B3"
+            ],
+            "int": [
+              "b7",
+              "9",
+              "3",
+              "b13"
+            ],
+            "trick": "Keep G–B; drop D–F# to Db–F",
+            "beats": 3
+          },
+          {
+            "bar": "19",
+            "orig": "C",
+            "reharm": "Dm9",
+            "bass": "D2",
+            "rh": [
+              "F3",
+              "A3",
+              "C4",
+              "E4"
+            ],
+            "int": [
+              "b3",
+              "5",
+              "b7",
+              "9"
+            ],
+            "trick": "Fmaj7 shape",
+            "beats": 3
+          },
+          {
+            "bar": "20",
+            "orig": "C",
+            "reharm": "Db9(#11)",
+            "bass": "Db2",
+            "rh": [
+              "F3",
+              "G3",
+              "B3",
+              "Eb4"
+            ],
+            "int": [
+              "3",
+              "#11",
+              "b7",
+              "9"
+            ],
+            "trick": "Keep F; tritone sub for G7",
+            "beats": 3
+          },
+          {
+            "bar": "21",
+            "orig": "C",
+            "reharm": "Cmaj9(#11)",
+            "bass": "C2",
+            "rh": [
+              "E3",
+              "F#3",
+              "B3",
+              "D4"
+            ],
+            "int": [
+              "3",
+              "#11",
+              "7",
+              "9"
+            ],
+            "trick": "Bright Lydian arrival",
+            "beats": 3
+          },
+          {
+            "bar": "22",
+            "orig": "G7",
+            "reharm": "Fm9",
+            "bass": "F2",
+            "rh": [
+              "Eb3",
+              "G3",
+              "Ab3",
+              "C4"
+            ],
+            "int": [
+              "b7",
+              "9",
+              "b3",
+              "5"
+            ],
+            "trick": "Backdoor iv",
+            "beats": 3
+          },
+          {
+            "bar": "23",
+            "orig": "G7",
+            "reharm": "Bb13",
+            "bass": "Bb2",
+            "rh": [
+              "D3",
+              "G3",
+              "Ab3",
+              "C4"
+            ],
+            "int": [
+              "3",
+              "13",
+              "b7",
+              "9"
+            ],
+            "trick": "1-finger move: drop Eb to D",
+            "beats": 3
+          },
+          {
+            "bar": "24",
+            "orig": "C",
+            "reharm": "Cmaj9(#11)",
+            "bass": "C2",
+            "rh": [
+              "E3",
+              "F#3",
+              "B3",
+              "D4"
+            ],
+            "int": [
+              "3",
+              "#11",
+              "7",
+              "9"
+            ],
+            "trick": "Open Lydian finish",
+            "beats": 3
+          }
+        ]
+      }
+    ]
+  }
+]

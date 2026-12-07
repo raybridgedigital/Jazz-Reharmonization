@@ -1,0 +1,417 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Jazz Reharm Songbook</title>
+  <style>
+    :root {
+      --bg: #0f1117;
+      --panel: #171a23;
+      --card: #1e2230;
+      --border: #2c3246;
+      --text: #eef1f7;
+      --muted: #98a2b8;
+      --accent: #f59e0b;
+      --bass: #38bdf8;
+      --rh: #f59e0b;
+    }
+    * { box-sizing: border-box; margin: 0; padding: 0; }
+    body {
+      font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif;
+      background: var(--bg);
+      color: var(--text);
+      display: flex;
+      min-height: 100vh;
+    }
+    aside {
+      width: 260px;
+      background: var(--panel);
+      border-right: 1px solid var(--border);
+      padding: 20px 16px;
+      display: flex;
+      flex-direction: column;
+      gap: 12px;
+      flex-shrink: 0;
+    }
+    aside h1 { font-size: 1.1rem; color: var(--accent); letter-spacing: 0.3px; }
+    .song-list { display: flex; flex-direction: column; gap: 8px; }
+    .song-btn {
+      text-align: left;
+      background: var(--card);
+      border: 1px solid var(--border);
+      color: var(--text);
+      padding: 12px;
+      border-radius: 10px;
+      cursor: pointer;
+      transition: 0.15s;
+    }
+    .song-btn:hover { border-color: var(--accent); }
+    .song-btn.active { border-color: var(--accent); background: #26231d; }
+    .song-btn .title { font-weight: 600; font-size: 0.95rem; display: block; }
+    .song-btn .meta { font-size: 0.78rem; color: var(--muted); margin-top: 3px; display: block; }
+
+    main {
+      flex: 1;
+      padding: 24px 28px;
+      display: flex;
+      flex-direction: column;
+      gap: 18px;
+      overflow-x: hidden;
+    }
+    .header-row {
+      display: flex;
+      flex-wrap: wrap;
+      justify-content: space-between;
+      align-items: center;
+      gap: 12px;
+    }
+    .header-row h2 { font-size: 1.5rem; }
+    .controls { display: flex; align-items: center; gap: 10px; flex-wrap: wrap; }
+    button.ctrl {
+      background: var(--card);
+      color: var(--text);
+      border: 1px solid var(--border);
+      padding: 8px 14px;
+      border-radius: 8px;
+      cursor: pointer;
+      font-weight: 600;
+      font-size: 0.85rem;
+    }
+    button.ctrl.primary { background: var(--accent); color: #111; border-color: var(--accent); }
+    .bpm-wrap { display: flex; align-items: center; gap: 6px; font-size: 0.85rem; color: var(--muted); }
+
+    .tabs { display: flex; gap: 8px; flex-wrap: wrap; }
+    .tab-btn {
+      background: var(--panel);
+      color: var(--muted);
+      border: 1px solid var(--border);
+      padding: 8px 14px;
+      border-radius: 8px;
+      cursor: pointer;
+      font-weight: 600;
+      font-size: 0.85rem;
+    }
+    .tab-btn.active { background: var(--accent); color: #111; border-color: var(--accent); }
+
+    .banner {
+      background: var(--panel);
+      border: 1px solid var(--border);
+      border-radius: 12px;
+      padding: 16px 20px;
+      display: flex;
+      flex-wrap: wrap;
+      justify-content: space-between;
+      align-items: center;
+      gap: 12px;
+    }
+    .banner .chord-big { font-size: 1.8rem; font-weight: 800; color: var(--accent); }
+    .banner .orig { font-size: 0.9rem; color: var(--muted); margin-left: 10px; }
+    .banner .trick { font-size: 0.95rem; color: #dbeafe; margin-top: 4px; }
+    .banner .notes-readout { font-family: monospace; font-size: 0.95rem; color: var(--muted); }
+
+    .chord-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fill, minmax(185px, 1fr));
+      gap: 10px;
+    }
+    .chord-card {
+      background: var(--card);
+      border: 1px solid var(--border);
+      border-radius: 10px;
+      padding: 12px 14px;
+      cursor: pointer;
+      transition: 0.15s;
+    }
+    .chord-card:hover { border-color: var(--accent); }
+    .chord-card.active {
+      border-color: var(--accent);
+      background: #272219;
+      box-shadow: 0 0 0 1px var(--accent);
+    }
+    .chord-card .top { display: flex; justify-content: space-between; font-size: 0.75rem; color: var(--muted); }
+    .chord-card .name { font-size: 1.15rem; font-weight: 700; margin-top: 6px; white-space: normal; word-break: break-word; }
+    .chord-card .sub { font-size: 0.78rem; color: var(--muted); margin-top: 4px; }
+
+    .piano-wrap {
+      background: var(--panel);
+      border: 1px solid var(--border);
+      border-radius: 12px;
+      padding: 18px;
+      overflow-x: auto;
+    }
+    .piano {
+      position: relative;
+      display: flex;
+      height: 175px;
+      width: max-content;
+      margin: 0 auto;
+      user-select: none;
+    }
+    .key-white {
+      width: 42px;
+      height: 175px;
+      background: #f8fafc;
+      border: 1px solid #cbd5e1;
+      border-radius: 0 0 6px 6px;
+      position: relative;
+      cursor: pointer;
+      display: flex;
+      flex-direction: column;
+      justify-content: flex-end;
+      align-items: center;
+      padding-bottom: 8px;
+      color: #475569;
+      font-size: 0.72rem;
+      font-weight: 700;
+    }
+    .key-black {
+      width: 28px;
+      height: 110px;
+      background: #1e293b;
+      border: 1px solid #0f172a;
+      border-radius: 0 0 5px 5px;
+      position: absolute;
+      top: 0;
+      z-index: 2;
+      cursor: pointer;
+      display: flex;
+      flex-direction: column;
+      justify-content: flex-end;
+      align-items: center;
+      padding-bottom: 6px;
+      color: #e2e8f0;
+      font-size: 0.65rem;
+      font-weight: 700;
+    }
+    .key-white.lh, .key-black.lh { background: var(--bass); color: #082f49; }
+    .key-white.rh, .key-black.rh { background: var(--rh); color: #1c1917; }
+    .badge {
+      font-size: 0.65rem;
+      background: rgba(0,0,0,0.22);
+      padding: 1px 4px;
+      border-radius: 4px;
+      margin-bottom: 2px;
+    }
+    @media (max-width: 780px) {
+      body { flex-direction: column; }
+      aside { width: 100%; border-right: none; border-bottom: 1px solid var(--border); }
+    }
+  </style>
+</head>
+<body>
+  <aside>
+    <h1>Jazz Reharm Songbook</h1>
+    <div id="songList" class="song-list">Loading songs...</div>
+  </aside>
+
+  <main>
+    <div class="header-row">
+      <div>
+        <h2 id="songTitle">—</h2>
+        <div id="songMeta" style="color: var(--muted); font-size: 0.88rem; margin-top: 2px;"></div>
+      </div>
+      <div class="controls">
+        <button class="ctrl" id="prevBtn">← Prev</button>
+        <button class="ctrl" id="nextBtn">Next →</button>
+        <button class="ctrl" id="playChordBtn">Play Chord</button>
+        <button class="ctrl primary" id="playSecBtn">▶ Play Section</button>
+        <div class="bpm-wrap">
+          <span>BPM</span>
+          <input id="bpmSlider" type="range" min="55" max="150" value="95" />
+          <span id="bpmVal">95</span>
+        </div>
+      </div>
+    </div>
+
+    <div id="sectionTabs" class="tabs"></div>
+
+    <div class="banner">
+      <div>
+        <div>
+          <span id="activeChord" class="chord-big">—</span>
+          <span id="activeOrig" class="orig"></span>
+        </div>
+        <div id="activeTrick" class="trick"></div>
+      </div>
+      <div id="activeNotes" class="notes-readout"></div>
+    </div>
+
+    <div class="piano-wrap">
+      <div id="piano" class="piano"></div>
+    </div>
+
+    <div id="chordGrid" class="chord-grid"></div>
+  </main>
+
+  <script>
+    const NOTE_MAP = { C:0, "C#":1, Db:1, D:2, "D#":3, Eb:3, E:4, F:5, "F#":6, Gb:6, G:7, "G#":8, Ab:8, A:9, "A#":10, Bb:10, B:11 };
+    let songs = [], songIdx = 0, secIdx = 0, chordIdx = 0;
+    let audioCtx = null, isPlaying = false, playTimer = null;
+
+    function noteToMidi(n) {
+      const m = n.match(/^([A-G][#b]?)(-?\d)$/);
+      return m ? (parseInt(m[2], 10) + 1) * 12 + NOTE_MAP[m[1]] : 60;
+    }
+    function midiToFreq(m) { return 440 * Math.pow(2, (m - 69) / 12); }
+
+    function playNotes(notes, durSec = 1.4) {
+      if (!audioCtx) audioCtx = new (window.AudioContext || window.webkitAudioContext)();
+      if (audioCtx.state === "suspended") audioCtx.resume();
+      const now = audioCtx.currentTime;
+      notes.forEach((n) => {
+        const osc = audioCtx.createOscillator();
+        const gain = audioCtx.createGain();
+        osc.type = "triangle";
+        osc.frequency.value = midiToFreq(typeof n === "number" ? n : noteToMidi(n));
+        gain.gain.setValueAtTime(0.001, now);
+        gain.gain.exponentialRampToValueAtTime(0.14, now + 0.02);
+        gain.gain.exponentialRampToValueAtTime(0.0008, now + durSec);
+        osc.connect(gain);
+        gain.connect(audioCtx.destination);
+        osc.start(now);
+        osc.stop(now + durSec + 0.05);
+      });
+    }
+
+    function buildPiano(bassNote, rhNotes, intervals) {
+      const piano = document.getElementById("piano");
+      piano.innerHTML = "";
+      const bassMidi = noteToMidi(bassNote);
+      const rhMap = new Map();
+      rhNotes.forEach((n, i) => rhMap.set(noteToMidi(n), { label: n.replace(/\d/, ""), int: intervals[i] || "" }));
+
+      let whiteIndex = 0;
+      for (let midi = 36; midi <= 79; midi++) {
+        const pc = midi % 12;
+        const isBlack = [1,3,6,8,10].includes(pc);
+        const key = document.createElement("div");
+        key.className = isBlack ? "key-black" : "key-white";
+        if (isBlack) key.style.left = (whiteIndex * 42 - 14) + "px";
+        else whiteIndex++;
+
+        if (midi === bassMidi) {
+          key.classList.add("lh");
+          key.innerHTML = `<span class="badge">LH</span><span>${bassNote.replace(/\d/,"")}</span>`;
+        } else if (rhMap.has(midi)) {
+          const info = rhMap.get(midi);
+          key.classList.add("rh");
+          key.innerHTML = `<span class="badge">${info.int}</span><span>${info.label}</span>`;
+        }
+        key.onclick = () => playNotes([midi], 0.9);
+        piano.appendChild(key);
+      }
+    }
+
+    function stopLoop() {
+      isPlaying = false;
+      clearTimeout(playTimer);
+      document.getElementById("playSecBtn").textContent = "▶ Play Section";
+    }
+
+    function render() {
+      const song = songs[songIdx];
+      const sec = song.sections[secIdx];
+      const ch = sec.chords[chordIdx];
+
+      document.getElementById("songTitle").textContent = song.title;
+      document.getElementById("songMeta").textContent = `Key: ${song.key} • Time: ${song.timeSig}`;
+
+      document.getElementById("songList").innerHTML = songs.map((s, i) => `
+        <button class="song-btn ${i === songIdx ? "active" : ""}" onclick="selectSong(${i})">
+          <span class="title">${s.title}</span>
+          <span class="meta">${s.key} • ${s.timeSig}</span>
+        </button>
+      `).join("");
+
+      document.getElementById("sectionTabs").innerHTML = song.sections.map((s, i) => `
+        <button class="tab-btn ${i === secIdx ? "active" : ""}" onclick="selectSection(${i})">${s.name}</button>
+      `).join("");
+
+      document.getElementById("activeChord").textContent = ch.reharm;
+      document.getElementById("activeOrig").textContent = `(orig: ${ch.orig} • Bar ${ch.bar})`;
+      document.getElementById("activeTrick").textContent = ch.trick;
+      document.getElementById("activeNotes").textContent = `LH: ${ch.bass}  |  RH: ${ch.rh.join(" – ")}`;
+
+      document.getElementById("chordGrid").innerHTML = sec.chords.map((c, i) => `
+        <div class="chord-card ${i === chordIdx ? "active" : ""}" onclick="selectChord(${i}, true)">
+          <div class="top"><span>Bar ${c.bar}</span><span>orig: ${c.orig}</span></div>
+          <div class="name">${c.reharm}</div>
+          <div class="sub">${c.rh.map(n => n.replace(/\d/,"")).join(" – ")}</div>
+        </div>
+      `).join("");
+
+      buildPiano(ch.bass, ch.rh, ch.int);
+    }
+
+    window.selectSong = (i) => {
+      stopLoop();
+      songIdx = i; secIdx = 0; chordIdx = 0;
+      const bpm = songs[songIdx].defaultBpm || 95;
+      document.getElementById("bpmSlider").value = bpm;
+      document.getElementById("bpmVal").textContent = bpm;
+      render();
+    };
+    window.selectSection = (i) => { stopLoop(); secIdx = i; chordIdx = 0; render(); };
+    window.selectChord = (i, sound = false) => {
+      stopLoop();
+      chordIdx = i;
+      render();
+      if (sound) {
+        const ch = songs[songIdx].sections[secIdx].chords[chordIdx];
+        playNotes([ch.bass, ...ch.rh]);
+      }
+    };
+
+    function playCurrentSection() {
+      if (isPlaying) { stopLoop(); return; }
+      isPlaying = true;
+      document.getElementById("playSecBtn").textContent = "■ Stop";
+      const step = () => {
+        if (!isPlaying) return;
+        const sec = songs[songIdx].sections[secIdx];
+        const ch = sec.chords[chordIdx];
+        render();
+        const bpm = parseInt(document.getElementById("bpmSlider").value, 10);
+        const ms = (60000 / bpm) * (ch.beats || 4);
+        playNotes([ch.bass, ...ch.rh], ms / 1000);
+        playTimer = setTimeout(() => {
+          chordIdx = (chordIdx + 1) % sec.chords.length;
+          step();
+        }, ms);
+      };
+      step();
+    }
+
+    document.getElementById("prevBtn").onclick = () => {
+      const len = songs[songIdx].sections[secIdx].chords.length;
+      selectChord((chordIdx - 1 + len) % len, true);
+    };
+    document.getElementById("nextBtn").onclick = () => {
+      const len = songs[songIdx].sections[secIdx].chords.length;
+      selectChord((chordIdx + 1) % len, true);
+    };
+    document.getElementById("playChordBtn").onclick = () => {
+      const ch = songs[songIdx].sections[secIdx].chords[chordIdx];
+      playNotes([ch.bass, ...ch.rh]);
+    };
+    document.getElementById("playSecBtn").onclick = playCurrentSection;
+    document.getElementById("bpmSlider").oninput = (e) => {
+      document.getElementById("bpmVal").textContent = e.target.value;
+    };
+    window.addEventListener("keydown", (e) => {
+      if (e.code === "ArrowRight") document.getElementById("nextBtn").click();
+      if (e.code === "ArrowLeft") document.getElementById("prevBtn").click();
+      if (e.code === "Space") { e.preventDefault(); playCurrentSection(); }
+    });
+
+    fetch("./songs.json")
+      .then((r) => r.json())
+      .then((data) => { songs = data; selectSong(0); })
+      .catch(() => {
+        document.getElementById("songList").innerHTML =
+          `<div style="color:#f87171;font-size:0.85rem;">Could not load songs.json. Open via GitHub Pages or a local server.</div>`;
+      });
+  </script>
+</body>
+</html>
