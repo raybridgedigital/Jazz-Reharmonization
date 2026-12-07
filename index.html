@@ -86,7 +86,7 @@
     }
     .header-row h2 { font-size: 1.5rem; }
     .controls { display: flex; align-items: center; gap: 10px; flex-wrap: wrap; }
-    button.ctrl, select.ctrl {
+    button.ctrl, select.ctrl, a.ctrl {
       background: var(--card);
       color: var(--text);
       border: 1px solid var(--border);
@@ -97,7 +97,7 @@
       font-size: 0.85rem;
     }
     select.ctrl { padding-right: 10px; }
-    select.ctrl:hover, button.ctrl:hover { border-color: var(--accent); }
+    select.ctrl:hover, button.ctrl:hover, a.ctrl:hover { border-color: var(--accent); }
     button.ctrl.primary { background: var(--accent); color: #111; border-color: var(--accent); }
     .bpm-wrap { display: flex; align-items: center; gap: 6px; font-size: 0.85rem; color: var(--muted); }
     .sound-status { font-size: 0.75rem; color: var(--accent); }
@@ -257,6 +257,7 @@
         <div id="songMeta" style="color: var(--muted); font-size: 0.88rem; margin-top: 2px;"></div>
       </div>
       <div class="controls">
+        <a class="ctrl" href="./midi-to-sheet.html" style="text-decoration:none;display:inline-flex;align-items:center;">🎼 MIDI → Sheet</a>
         <button class="ctrl" id="toggleSidebarBtn" title="Hide or show song list">☰ Hide Songs</button>
         <button class="ctrl" id="toggleScoreBtn" title="Show or hide music score">🎼 Hide Score</button>
         <button class="ctrl" id="fullscreenBtn" title="Toggle fullscreen mode">⛶ Fullscreen</button>
