@@ -85,18 +85,21 @@
     }
     .header-row h2 { font-size: 1.5rem; }
     .controls { display: flex; align-items: center; gap: 10px; flex-wrap: wrap; }
-    button.ctrl {
+    button.ctrl, select.ctrl {
       background: var(--card);
       color: var(--text);
       border: 1px solid var(--border);
-      padding: 8px 14px;
+      padding: 8px 12px;
       border-radius: 8px;
       cursor: pointer;
       font-weight: 600;
       font-size: 0.85rem;
     }
+    select.ctrl { padding-right: 10px; }
+    select.ctrl:hover, button.ctrl:hover { border-color: var(--accent); }
     button.ctrl.primary { background: var(--accent); color: #111; border-color: var(--accent); }
     .bpm-wrap { display: flex; align-items: center; gap: 6px; font-size: 0.85rem; color: var(--muted); }
+    .sound-status { font-size: 0.75rem; color: var(--accent); }
 
     .tabs { display: flex; gap: 8px; flex-wrap: wrap; }
     .tab-btn {
@@ -238,6 +241,15 @@
         <button class="ctrl" id="nextBtn">Next →</button>
         <button class="ctrl" id="playChordBtn">Play Chord</button>
         <button class="ctrl primary" id="playSecBtn">▶ Play Section</button>
+        <select id="keySelect" class="ctrl" title="Transpose key / scale"></select>
+        <select id="soundSelect" class="ctrl" title="Instrument sound">
+          <option value="rhodes">Rhodes EP</option>
+          <option value="wurli">Wurlitzer EP</option>
+          <option value="piano">Soft Jazz Piano</option>
+          <option value="organ">Warm Organ</option>
+          <option value="grand">Grand Piano (Real)</option>
+        </select>
+        <span id="soundStatus" class="sound-status"></span>
         <div class="bpm-wrap">
           <span>BPM</span>
           <input id="bpmSlider" type="range" min="55" max="150" value="95" />
@@ -268,8 +280,82 @@
 
   <script>
     const NOTE_MAP = { C:0, "C#":1, Db:1, D:2, "D#":3, Eb:3, E:4, F:5, "F#":6, Gb:6, G:7, "G#":8, Ab:8, A:9, "A#":10, Bb:10, B:11 };
-    let songs = [], songIdx = 0, secIdx = 0, chordIdx = 0, activeFilter = "all";
-    let audioCtx = null, isPlaying = false, playTimer = null;
+    const PC_FLAT = ["C", "Db", "D", "Eb", "E", "F", "Gb", "G", "Ab", "A", "Bb", "B"];
+    const PC_SHARP = ["C", "C#", "D", "D#", "E", "F", "F#", "G", "G#", "A", "A#", "B"];
+    const SHARP_MAJOR_PCS = new Set([7, 2, 9, 4, 11]); // G, D, A, E, B
+    const SHARP_MINOR_PCS = new Set([4, 11, 6, 1, 8]); // Em, Bm, F#m, C#m, G#m
+    let songs = [], songIdx = 0, secIdx = 0, chordIdx = 0, activeFilter = "all", transposeSemi = 0;
+
+    function parseKeyInfo(keyStr) {
+      const m = (keyStr || "C Major").match(/^([A-G][#b]?)\s*(.*)$/);
+      const rootName = m ? m[1] : "C";
+      const mode = m && m[2] ? m[2] : "Major";
+      return { pc: NOTE_MAP[rootName] ?? 0, mode, isMinor: /minor/i.test(mode) };
+    }
+    function targetKeyUsesSharps(pc, isMinor) {
+      return isMinor ? SHARP_MINOR_PCS.has(pc) : SHARP_MAJOR_PCS.has(pc);
+    }
+    function midiToNoteName(midi, useSharps) {
+      const names = useSharps ? PC_SHARP : PC_FLAT;
+      const oct = Math.floor(midi / 12) - 1;
+      return names[((midi % 12) + 12) % 12] + oct;
+    }
+    function transposeSymbol(sym, semi, useSharps) {
+      if (!semi || !sym) return sym;
+      const names = useSharps ? PC_SHARP : PC_FLAT;
+      return sym.replace(/(^|\/)([A-G][#b]?)/g, (_, prefix, root) => {
+        const pc = NOTE_MAP[root];
+        if (pc === undefined) return prefix + root;
+        return prefix + names[((pc + semi) % 12 + 12) % 12];
+      });
+    }
+    function getTransposedChord(ch, song) {
+      if (!transposeSemi) return ch;
+      const info = parseKeyInfo(song.key);
+      const targetPc = ((info.pc + transposeSemi) % 12 + 12) % 12;
+      const useSharps = targetKeyUsesSharps(targetPc, info.isMinor);
+
+      let bassM = noteToMidi(ch.bass) + transposeSemi;
+      let rhMs = ch.rh.map((n) => noteToMidi(n) + transposeSemi);
+
+      // Keep voicings inside the C2-G5 (36-79) keyboard range
+      while (Math.max(...rhMs) > 79) { rhMs = rhMs.map((m) => m - 12); bassM -= 12; }
+      while (bassM < 36) { bassM += 12; if (Math.min(...rhMs) <= bassM) rhMs = rhMs.map((m) => m + 12); }
+      while (bassM > 55 && Math.min(...rhMs) - bassM >= 12) { bassM -= 12; }
+      while (Math.max(...rhMs) > 79) { rhMs = rhMs.map((m) => m - 12); }
+
+      return {
+        ...ch,
+        orig: transposeSymbol(ch.orig, transposeSemi, useSharps),
+        reharm: transposeSymbol(ch.reharm, transposeSemi, useSharps),
+        bass: midiToNoteName(bassM, useSharps),
+        rh: rhMs.map((m) => midiToNoteName(m, useSharps)),
+      };
+    }
+    function populateKeySelect(song) {
+      const sel = document.getElementById("keySelect");
+      const info = parseKeyInfo(song.key);
+      const targetPc = ((info.pc + transposeSemi) % 12 + 12) % 12;
+      sel.innerHTML = Array.from({ length: 12 }, (_, pc) => {
+        const label = (targetKeyUsesSharps(pc, info.isMinor) ? PC_SHARP[pc] : PC_FLAT[pc]) + " " + info.mode;
+        const suffix = pc === info.pc ? " (orig)" : "";
+        return `<option value="${pc}" ${pc === targetPc ? "selected" : ""}>Key: ${label}${suffix}</option>`;
+      }).join("");
+    }
+    let audioCtx = null, masterBus = null, noiseBuf = null;
+    let isPlaying = false, playTimer = null;
+    let currentSound = "rhodes";
+    let activeVoices = [];
+    const grandSamples = new Map();
+    let grandState = "idle"; // idle | loading | ready | error
+
+    const SALAMANDER_URL = "https://tonejs.github.io/audio/salamander/";
+    const SALAMANDER_NOTES = [
+      ["C2", 36], ["Ds2", 39], ["Fs2", 42], ["A2", 45],
+      ["C3", 48], ["Ds3", 51], ["Fs3", 54], ["A3", 57],
+      ["C4", 60], ["Ds4", 63], ["Fs4", 66], ["A4", 69],
+      ["C5", 72], ["Ds5", 75], ["Fs5", 78], ["A5", 81],
+    ];
 
     function noteToMidi(n) {
       const m = n.match(/^([A-G][#b]?)(-?\d)$/);
@@ -277,22 +363,300 @@
     }
     function midiToFreq(m) { return 440 * Math.pow(2, (m - 69) / 12); }
 
-    function playNotes(notes, durSec = 1.4) {
-      if (!audioCtx) audioCtx = new (window.AudioContext || window.webkitAudioContext)();
+    function createReverbImpulse(ctx, seconds = 1.6, decay = 2.8) {
+      const rate = ctx.sampleRate;
+      const len = Math.floor(rate * seconds);
+      const buf = ctx.createBuffer(2, len, rate);
+      for (let ch = 0; ch < 2; ch++) {
+        const data = buf.getChannelData(ch);
+        let lp = 0;
+        for (let i = 0; i < len; i++) {
+          const env = Math.pow(1 - i / len, decay);
+          const white = (Math.random() * 2 - 1) * env;
+          lp = lp * 0.65 + white * 0.35;
+          data[i] = lp;
+        }
+      }
+      return buf;
+    }
+
+    function ensureAudio() {
+      if (!audioCtx) {
+        audioCtx = new (window.AudioContext || window.webkitAudioContext)();
+        const comp = audioCtx.createDynamicsCompressor();
+        comp.threshold.value = -14;
+        comp.knee.value = 18;
+        comp.ratio.value = 4;
+        comp.attack.value = 0.005;
+        comp.release.value = 0.15;
+
+        const dry = audioCtx.createGain();
+        dry.gain.value = 0.82;
+        const wet = audioCtx.createGain();
+        wet.gain.value = 0.24;
+        const convolver = audioCtx.createConvolver();
+        convolver.buffer = createReverbImpulse(audioCtx);
+
+        const out = audioCtx.createGain();
+        out.gain.value = 0.9;
+
+        masterBus = audioCtx.createGain();
+        masterBus.connect(dry);
+        masterBus.connect(convolver);
+        convolver.connect(wet);
+        dry.connect(comp);
+        wet.connect(comp);
+        comp.connect(out);
+        out.connect(audioCtx.destination);
+
+        // Short noise buffer for soft piano hammer transient
+        const nLen = Math.floor(audioCtx.sampleRate * 0.04);
+        noiseBuf = audioCtx.createBuffer(1, nLen, audioCtx.sampleRate);
+        const nd = noiseBuf.getChannelData(0);
+        for (let i = 0; i < nLen; i++) nd[i] = (Math.random() * 2 - 1) * (1 - i / nLen);
+      }
       if (audioCtx.state === "suspended") audioCtx.resume();
+    }
+
+    function releaseActiveVoices(fadeSec = 0.12) {
+      if (!audioCtx || !activeVoices.length) return;
       const now = audioCtx.currentTime;
-      notes.forEach((n) => {
-        const osc = audioCtx.createOscillator();
-        const gain = audioCtx.createGain();
-        osc.type = "triangle";
-        osc.frequency.value = midiToFreq(typeof n === "number" ? n : noteToMidi(n));
-        gain.gain.setValueAtTime(0.001, now);
-        gain.gain.exponentialRampToValueAtTime(0.14, now + 0.02);
-        gain.gain.exponentialRampToValueAtTime(0.0008, now + durSec);
-        osc.connect(gain);
-        gain.connect(audioCtx.destination);
-        osc.start(now);
-        osc.stop(now + durSec + 0.05);
+      activeVoices.forEach(({ gain, stop }) => {
+        try {
+          gain.gain.cancelScheduledValues(now);
+          gain.gain.setValueAtTime(Math.max(gain.gain.value, 0.0001), now);
+          gain.gain.exponentialRampToValueAtTime(0.0001, now + fadeSec);
+          stop(now + fadeSec + 0.03);
+        } catch (_) {}
+      });
+      activeVoices = [];
+    }
+
+    async function loadGrandPiano() {
+      if (grandState === "ready" || grandState === "loading") return;
+      ensureAudio();
+      grandState = "loading";
+      const status = document.getElementById("soundStatus");
+      status.textContent = "Loading piano...";
+      let loaded = 0;
+      try {
+        await Promise.all(SALAMANDER_NOTES.map(async ([name, midi]) => {
+          const res = await fetch(`${SALAMANDER_URL}${name}.mp3`);
+          if (!res.ok) throw new Error("HTTP " + res.status);
+          const arr = await res.arrayBuffer();
+          const decoded = await audioCtx.decodeAudioData(arr);
+          grandSamples.set(midi, decoded);
+          loaded++;
+          status.textContent = `Loading piano (${loaded}/${SALAMANDER_NOTES.length})...`;
+        }));
+        grandState = "ready";
+        status.textContent = "";
+      } catch (err) {
+        grandState = "error";
+        status.textContent = "Offline — using Soft Piano";
+        setTimeout(() => { if (status.textContent.startsWith("Offline")) status.textContent = ""; }, 3500);
+      }
+    }
+
+    function playSingleVoice(midi, startTime, durSec, vel, preset) {
+      const freq = midiToFreq(midi);
+      const voiceGain = audioCtx.createGain();
+      voiceGain.connect(masterBus);
+      const stopNodes = [];
+
+      if (preset === "grand" && grandState === "ready" && grandSamples.size) {
+        let bestMidi = 60, bestDist = 999;
+        grandSamples.forEach((_, m) => {
+          const d = Math.abs(m - midi);
+          if (d < bestDist) { bestDist = d; bestMidi = m; }
+        });
+        const src = audioCtx.createBufferSource();
+        src.buffer = grandSamples.get(bestMidi);
+        src.playbackRate.value = Math.pow(2, (midi - bestMidi) / 12);
+        voiceGain.gain.setValueAtTime(vel * 0.65, startTime);
+        voiceGain.gain.setValueAtTime(vel * 0.65, startTime + Math.max(0.1, durSec - 0.15));
+        voiceGain.gain.exponentialRampToValueAtTime(0.0005, startTime + durSec + 0.35);
+        src.connect(voiceGain);
+        src.start(startTime);
+        src.stop(startTime + durSec + 0.4);
+        stopNodes.push(src);
+      } else if (preset === "rhodes") {
+        // Warm FM Rhodes: sine body + subtle 2nd harmonic + decaying bell tine + gentle tremolo
+        const lpf = audioCtx.createBiquadFilter();
+        lpf.type = "lowpass";
+        lpf.frequency.setValueAtTime(Math.min(3400, freq * 6.5), startTime);
+        lpf.frequency.exponentialRampToValueAtTime(Math.max(650, freq * 2.2), startTime + Math.min(durSec, 1.2));
+        lpf.connect(voiceGain);
+
+        const body = audioCtx.createOscillator();
+        body.type = "sine";
+        body.frequency.value = freq;
+
+        const mod = audioCtx.createOscillator();
+        mod.type = "sine";
+        mod.frequency.value = freq * 7;
+        const modGain = audioCtx.createGain();
+        modGain.gain.setValueAtTime(freq * 0.38, startTime);
+        modGain.gain.exponentialRampToValueAtTime(0.5, startTime + 0.22);
+        mod.connect(modGain);
+        modGain.connect(body.frequency);
+
+        const over = audioCtx.createOscillator();
+        over.type = "sine";
+        over.frequency.value = freq * 2;
+        const overGain = audioCtx.createGain();
+        overGain.gain.setValueAtTime(0.16, startTime);
+        overGain.gain.exponentialRampToValueAtTime(0.02, startTime + 0.7);
+        over.connect(overGain);
+        overGain.connect(lpf);
+        body.connect(lpf);
+
+        // Subtle tremolo
+        const trem = audioCtx.createOscillator();
+        trem.frequency.value = 4.2;
+        const tremDepth = audioCtx.createGain();
+        tremDepth.gain.value = vel * 0.022;
+        trem.connect(tremDepth);
+        tremDepth.connect(voiceGain.gain);
+
+        voiceGain.gain.setValueAtTime(0.0008, startTime);
+        voiceGain.gain.linearRampToValueAtTime(vel * 0.22, startTime + 0.012);
+        voiceGain.gain.exponentialRampToValueAtTime(vel * 0.11, startTime + Math.min(durSec * 0.6, 0.9));
+        voiceGain.gain.exponentialRampToValueAtTime(0.0005, startTime + durSec + 0.28);
+
+        [body, mod, over, trem].forEach((o) => {
+          o.start(startTime);
+          o.stop(startTime + durSec + 0.32);
+          stopNodes.push(o);
+        });
+      } else if (preset === "wurli") {
+        // Punchy Wurlitzer EP: warm reed FM + resonant lowpass
+        const lpf = audioCtx.createBiquadFilter();
+        lpf.type = "lowpass";
+        lpf.Q.value = 1.6;
+        lpf.frequency.setValueAtTime(Math.min(3000, freq * 5.5), startTime);
+        lpf.frequency.exponentialRampToValueAtTime(Math.max(550, freq * 2), startTime + 0.55);
+        lpf.connect(voiceGain);
+
+        const carrier = audioCtx.createOscillator();
+        carrier.type = "triangle";
+        carrier.frequency.value = freq;
+
+        const mod = audioCtx.createOscillator();
+        mod.type = "sine";
+        mod.frequency.value = freq * 3;
+        const modGain = audioCtx.createGain();
+        modGain.gain.setValueAtTime(freq * 0.55, startTime);
+        modGain.gain.exponentialRampToValueAtTime(1, startTime + 0.18);
+        mod.connect(modGain);
+        modGain.connect(carrier.frequency);
+        carrier.connect(lpf);
+
+        voiceGain.gain.setValueAtTime(0.0008, startTime);
+        voiceGain.gain.linearRampToValueAtTime(vel * 0.23, startTime + 0.008);
+        voiceGain.gain.exponentialRampToValueAtTime(vel * 0.09, startTime + Math.min(durSec * 0.5, 0.65));
+        voiceGain.gain.exponentialRampToValueAtTime(0.0005, startTime + durSec + 0.22);
+
+        [carrier, mod].forEach((o) => {
+          o.start(startTime);
+          o.stop(startTime + durSec + 0.25);
+          stopNodes.push(o);
+        });
+      } else if (preset === "organ") {
+        // Warm Jazz Organ: drawbar harmonics + smooth sustain
+        const lpf = audioCtx.createBiquadFilter();
+        lpf.type = "lowpass";
+        lpf.frequency.value = 1750;
+        lpf.connect(voiceGain);
+
+        const partials = [[1, 0.55], [2, 0.24], [3, 0.11], [4, 0.05]];
+        partials.forEach(([mult, amp]) => {
+          const osc = audioCtx.createOscillator();
+          osc.type = "sine";
+          osc.frequency.value = freq * mult;
+          const g = audioCtx.createGain();
+          g.gain.value = amp;
+          osc.connect(g);
+          g.connect(lpf);
+          osc.start(startTime);
+          osc.stop(startTime + durSec + 0.22);
+          stopNodes.push(osc);
+        });
+
+        voiceGain.gain.setValueAtTime(0.0008, startTime);
+        voiceGain.gain.linearRampToValueAtTime(vel * 0.2, startTime + 0.035);
+        voiceGain.gain.setValueAtTime(vel * 0.18, startTime + Math.max(0.08, durSec - 0.1));
+        voiceGain.gain.exponentialRampToValueAtTime(0.0005, startTime + durSec + 0.18);
+      } else {
+        // Soft Jazz Piano (also fallback while Grand Piano samples load)
+        const lpf = audioCtx.createBiquadFilter();
+        lpf.type = "lowpass";
+        lpf.frequency.setValueAtTime(Math.min(4200, freq * 8), startTime);
+        lpf.frequency.exponentialRampToValueAtTime(Math.max(520, freq * 1.8), startTime + Math.min(durSec, 1.3));
+        lpf.connect(voiceGain);
+
+        const osc1 = audioCtx.createOscillator();
+        osc1.type = "triangle";
+        osc1.frequency.value = freq;
+        const osc2 = audioCtx.createOscillator();
+        osc2.type = "sine";
+        osc2.frequency.value = freq * 2;
+        osc2.detune.value = 2.5;
+        const g2 = audioCtx.createGain();
+        g2.gain.setValueAtTime(0.28, startTime);
+        g2.gain.exponentialRampToValueAtTime(0.03, startTime + 0.55);
+
+        osc1.connect(lpf);
+        osc2.connect(g2);
+        g2.connect(lpf);
+
+        // Soft felt hammer attack
+        if (noiseBuf) {
+          const ns = audioCtx.createBufferSource();
+          ns.buffer = noiseBuf;
+          const nf = audioCtx.createBiquadFilter();
+          nf.type = "bandpass";
+          nf.frequency.value = Math.min(2400, freq * 3);
+          const ng = audioCtx.createGain();
+          ng.gain.value = 0.09 * vel;
+          ns.connect(nf);
+          nf.connect(ng);
+          ng.connect(voiceGain);
+          ns.start(startTime);
+          stopNodes.push(ns);
+        }
+
+        voiceGain.gain.setValueAtTime(0.0008, startTime);
+        voiceGain.gain.linearRampToValueAtTime(vel * 0.24, startTime + 0.007);
+        voiceGain.gain.exponentialRampToValueAtTime(vel * 0.1, startTime + Math.min(durSec * 0.55, 0.85));
+        voiceGain.gain.exponentialRampToValueAtTime(0.0005, startTime + durSec + 0.3);
+
+        [osc1, osc2].forEach((o) => {
+          o.start(startTime);
+          o.stop(startTime + durSec + 0.34);
+          stopNodes.push(o);
+        });
+      }
+
+      activeVoices.push({
+        gain: voiceGain,
+        stop: (t) => stopNodes.forEach((n) => { try { n.stop(t); } catch (_) {} }),
+      });
+    }
+
+    function playNotes(notes, durSec = 1.6, isSingleKey = false) {
+      ensureAudio();
+      if (!isSingleKey) releaseActiveVoices(0.11);
+      const now = audioCtx.currentTime;
+      const midis = notes
+        .map((n) => (typeof n === "number" ? n : noteToMidi(n)))
+        .sort((a, b) => a - b);
+      const roll = midis.length > 1 ? 0.016 : 0;
+      const preset = currentSound;
+
+      midis.forEach((m, i) => {
+        const vel = i === 0 && midis.length > 1 ? 0.95 : 0.78;
+        playSingleVoice(m, now + i * roll, durSec, vel, preset);
       });
     }
 
@@ -320,7 +684,7 @@
           key.classList.add("rh");
           key.innerHTML = `<span class="badge">${info.int}</span><span>${info.label}</span>`;
         }
-        key.onclick = () => playNotes([midi], 0.9);
+        key.onclick = () => playNotes([midi], 1.1, true);
         piano.appendChild(key);
       }
     }
@@ -328,16 +692,23 @@
     function stopLoop() {
       isPlaying = false;
       clearTimeout(playTimer);
+      releaseActiveVoices(0.18);
       document.getElementById("playSecBtn").textContent = "▶ Play Section";
     }
 
     function render() {
       const song = songs[songIdx];
       const sec = song.sections[secIdx];
-      const ch = sec.chords[chordIdx];
+      const ch = getTransposedChord(sec.chords[chordIdx], song);
+      const keyInfo = parseKeyInfo(song.key);
+      const targetPc = ((keyInfo.pc + transposeSemi) % 12 + 12) % 12;
+      const curKeyLabel = (targetKeyUsesSharps(targetPc, keyInfo.isMinor) ? PC_SHARP[targetPc] : PC_FLAT[targetPc]) + " " + keyInfo.mode;
 
       document.getElementById("songTitle").textContent = song.title;
-      document.getElementById("songMeta").textContent = `Key: ${song.key} • Time: ${song.timeSig}`;
+      document.getElementById("songMeta").textContent = transposeSemi
+        ? `Key: ${curKeyLabel} (orig: ${song.key}) • Time: ${song.timeSig}`
+        : `Key: ${song.key} • Time: ${song.timeSig}`;
+      populateKeySelect(song);
 
       const filtered = songs
         .map((s, i) => ({ s, i }))
@@ -364,13 +735,16 @@
       document.getElementById("activeTrick").textContent = ch.trick;
       document.getElementById("activeNotes").textContent = `LH: ${ch.bass}  |  RH: ${ch.rh.join(" – ")}`;
 
-      document.getElementById("chordGrid").innerHTML = sec.chords.map((c, i) => `
+      document.getElementById("chordGrid").innerHTML = sec.chords.map((raw, i) => {
+        const c = getTransposedChord(raw, song);
+        return `
         <div class="chord-card ${i === chordIdx ? "active" : ""}" onclick="selectChord(${i}, true)">
           <div class="top"><span>Bar ${c.bar}</span><span>orig: ${c.orig}</span></div>
           <div class="name">${c.reharm}</div>
           <div class="sub">${c.rh.map(n => n.replace(/\d/,"")).join(" – ")}</div>
         </div>
-      `).join("");
+      `;
+      }).join("");
 
       buildPiano(ch.bass, ch.rh, ch.int);
     }
@@ -386,7 +760,7 @@
     };
     window.selectSong = (i) => {
       stopLoop();
-      songIdx = i; secIdx = 0; chordIdx = 0;
+      songIdx = i; secIdx = 0; chordIdx = 0; transposeSemi = 0;
       const bpm = songs[songIdx].defaultBpm || 95;
       document.getElementById("bpmSlider").value = bpm;
       document.getElementById("bpmVal").textContent = bpm;
@@ -398,7 +772,8 @@
       chordIdx = i;
       render();
       if (sound) {
-        const ch = songs[songIdx].sections[secIdx].chords[chordIdx];
+        const song = songs[songIdx];
+        const ch = getTransposedChord(song.sections[secIdx].chords[chordIdx], song);
         playNotes([ch.bass, ...ch.rh]);
       }
     };
@@ -409,8 +784,9 @@
       document.getElementById("playSecBtn").textContent = "■ Stop";
       const step = () => {
         if (!isPlaying) return;
-        const sec = songs[songIdx].sections[secIdx];
-        const ch = sec.chords[chordIdx];
+        const song = songs[songIdx];
+        const sec = song.sections[secIdx];
+        const ch = getTransposedChord(sec.chords[chordIdx], song);
         render();
         const bpm = parseInt(document.getElementById("bpmSlider").value, 10);
         const ms = (60000 / bpm) * (ch.beats || 4);
@@ -432,10 +808,37 @@
       selectChord((chordIdx + 1) % len, true);
     };
     document.getElementById("playChordBtn").onclick = () => {
-      const ch = songs[songIdx].sections[secIdx].chords[chordIdx];
+      const song = songs[songIdx];
+      const ch = getTransposedChord(song.sections[secIdx].chords[chordIdx], song);
       playNotes([ch.bass, ...ch.rh]);
     };
     document.getElementById("playSecBtn").onclick = playCurrentSection;
+    document.getElementById("keySelect").onchange = (e) => {
+      const song = songs[songIdx];
+      const origPc = parseKeyInfo(song.key).pc;
+      const targetPc = parseInt(e.target.value, 10);
+      let diff = (targetPc - origPc + 12) % 12;
+      if (diff > 6) diff -= 12; // shortest shift (-5 to +6 semitones)
+      transposeSemi = diff;
+      render();
+      if (!isPlaying) {
+        const ch = getTransposedChord(song.sections[secIdx].chords[chordIdx], song);
+        playNotes([ch.bass, ...ch.rh]);
+      }
+    };
+    document.getElementById("soundSelect").onchange = async (e) => {
+      currentSound = e.target.value;
+      if (currentSound === "grand") {
+        await loadGrandPiano();
+      } else {
+        document.getElementById("soundStatus").textContent = "";
+      }
+      if (!isPlaying && songs.length) {
+        const song = songs[songIdx];
+        const ch = getTransposedChord(song.sections[secIdx].chords[chordIdx], song);
+        playNotes([ch.bass, ...ch.rh]);
+      }
+    };
     document.getElementById("bpmSlider").oninput = (e) => {
       document.getElementById("bpmVal").textContent = e.target.value;
     };
