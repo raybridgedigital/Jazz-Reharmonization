@@ -30,50 +30,49 @@
     header {
       background: var(--panel);
       border-bottom: 1px solid var(--border);
-      padding: 14px 22px;
+      padding: 12px 20px;
       display: flex;
       flex-wrap: wrap;
       align-items: center;
       justify-content: space-between;
-      gap: 12px;
+      gap: 10px;
       position: sticky;
       top: 0;
-      z-index: 20;
+      z-index: 30;
     }
     .brand { display: flex; align-items: center; gap: 10px; }
-    .brand h1 { font-size: 1.15rem; font-weight: 800; color: var(--accent); letter-spacing: 0.2px; }
-    .brand span { font-size: 0.78rem; color: var(--muted); }
+    .brand h1 { font-size: 1.1rem; font-weight: 800; color: var(--accent); letter-spacing: 0.2px; }
+    .brand span { font-size: 0.76rem; color: var(--muted); }
 
-    .toolbar {
-      display: flex;
-      flex-wrap: wrap;
-      align-items: center;
-      gap: 8px;
-    }
+    .toolbar { display: flex; flex-wrap: wrap; align-items: center; gap: 7px; }
     button.btn, select.btn, a.btn {
       background: var(--card);
       color: var(--text);
       border: 1px solid var(--border);
-      padding: 7px 12px;
+      padding: 7px 11px;
       border-radius: 8px;
-      font-size: 0.82rem;
+      font-size: 0.8rem;
       font-weight: 600;
       cursor: pointer;
       transition: 0.15s;
+      text-decoration: none;
+      display: inline-flex;
+      align-items: center;
+      gap: 4px;
     }
     button.btn:hover, select.btn:hover, a.btn:hover { border-color: var(--accent); }
     button.btn.primary { background: var(--accent); color: #111; border-color: var(--accent); }
     button.btn.primary:hover { filter: brightness(1.06); }
-    button.btn:disabled { opacity: 0.45; cursor: not-allowed; }
+    button.btn:disabled { opacity: 0.42; cursor: not-allowed; }
     label.toggle {
       display: inline-flex;
       align-items: center;
-      gap: 6px;
-      font-size: 0.8rem;
+      gap: 5px;
+      font-size: 0.78rem;
       color: var(--muted);
       background: var(--card);
       border: 1px solid var(--border);
-      padding: 6px 10px;
+      padding: 5px 9px;
       border-radius: 8px;
       cursor: pointer;
       user-select: none;
@@ -83,79 +82,130 @@
     .subbar {
       background: #121722;
       border-bottom: 1px solid var(--border);
-      padding: 10px 22px;
+      padding: 9px 20px;
       display: flex;
       flex-wrap: wrap;
       align-items: center;
-      gap: 12px;
-      font-size: 0.8rem;
+      gap: 10px;
+      font-size: 0.78rem;
       color: var(--muted);
     }
-    .subbar .group { display: flex; align-items: center; gap: 6px; }
-    .subbar input[type="range"] { width: 90px; accent-color: var(--accent); }
+    .subbar .group { display: flex; align-items: center; gap: 5px; }
+    .subbar input[type="range"] { width: 84px; accent-color: var(--accent); }
+    .subbar input[type="number"] {
+      width: 48px;
+      background: var(--card);
+      color: var(--text);
+      border: 1px solid var(--border);
+      border-radius: 6px;
+      padding: 3px 5px;
+      font-size: 0.78rem;
+      text-align: center;
+    }
     .pill {
       background: var(--accent-soft);
       color: var(--accent);
       padding: 3px 9px;
       border-radius: 999px;
       font-weight: 700;
-      font-size: 0.75rem;
+      font-size: 0.74rem;
+    }
+
+    /* Sticky Transport / Progress Bar */
+    .transport-bar {
+      background: #141925;
+      border-bottom: 1px solid var(--border);
+      padding: 10px 20px;
+      display: none;
+      align-items: center;
+      gap: 12px;
+      flex-wrap: wrap;
+      position: sticky;
+      top: 56px;
+      z-index: 25;
+    }
+    .transport-bar.visible { display: flex; }
+    .progress-wrap {
+      flex: 1;
+      min-width: 200px;
+      display: flex;
+      align-items: center;
+      gap: 10px;
+    }
+    #progressSlider {
+      flex: 1;
+      height: 6px;
+      accent-color: var(--accent);
+      cursor: pointer;
+    }
+    .time-readout {
+      font-family: ui-monospace, SFMono-Regular, Menlo, monospace;
+      font-size: 0.8rem;
+      color: var(--text);
+      white-space: nowrap;
+    }
+    .bar-readout {
+      font-size: 0.8rem;
+      font-weight: 700;
+      color: var(--accent);
+      white-space: nowrap;
+      min-width: 74px;
     }
 
     main {
       flex: 1;
-      padding: 22px;
+      padding: 18px 20px 36px;
       display: flex;
       flex-direction: column;
       align-items: center;
-      gap: 18px;
+      gap: 16px;
     }
 
     .dropzone {
       width: 100%;
-      max-width: 1060px;
+      max-width: 1120px;
       border: 2px dashed var(--border);
       background: var(--panel);
       border-radius: 14px;
-      padding: 28px 20px;
+      padding: 24px 18px;
       text-align: center;
       transition: 0.15s;
       cursor: pointer;
     }
-    .dropzone.dragover {
-      border-color: var(--accent);
-      background: var(--accent-soft);
-    }
+    .dropzone.compact { padding: 12px 18px; }
+    .dropzone.compact p { display: none; }
+    .dropzone.compact h2 { font-size: 0.9rem; margin-bottom: 8px; }
+    .dropzone.dragover { border-color: var(--accent); background: var(--accent-soft); }
     .dropzone h2 { font-size: 1.05rem; margin-bottom: 6px; color: var(--text); }
-    .dropzone p { font-size: 0.84rem; color: var(--muted); margin-bottom: 14px; }
+    .dropzone p { font-size: 0.83rem; color: var(--muted); margin-bottom: 12px; }
     .demo-row { display: flex; justify-content: center; flex-wrap: wrap; gap: 8px; }
 
     .paper-shell {
       width: 100%;
-      max-width: 1060px;
+      max-width: 1120px;
       background: var(--paper);
       color: var(--paper-ink);
       border-radius: 12px;
       box-shadow: 0 18px 50px rgba(0, 0, 0, 0.45);
-      padding: 28px 26px 34px;
+      padding: 26px 24px 32px;
       display: none;
     }
     .paper-shell.visible { display: block; }
     .score-title-block {
       text-align: center;
-      margin-bottom: 18px;
+      margin-bottom: 14px;
       border-bottom: 1px solid #e5e7eb;
-      padding-bottom: 12px;
+      padding-bottom: 10px;
     }
     .score-title-block h2 {
       font-family: Georgia, "Times New Roman", serif;
-      font-size: 1.7rem;
+      font-size: 1.65rem;
       font-weight: 700;
       color: #111827;
     }
     .score-title-block .meta {
       font-family: Georgia, "Times New Roman", serif;
-      font-size: 0.9rem;
+      font-size: 0.88rem;
       color: #4b5563;
       margin-top: 4px;
     }
@@ -166,25 +216,18 @@
     #sheetOutput svg {
       display: block;
       margin: 0 auto;
-      max-width: 100%;
       height: auto;
     }
-    .status-msg {
-      font-size: 0.82rem;
-      color: var(--accent);
-      min-height: 1.1em;
-    }
+    .bar-hit { cursor: pointer; }
+    .bar-hit:hover { fill: rgba(245, 158, 11, 0.08); }
+    .status-msg { font-size: 0.8rem; color: var(--accent); min-height: 1em; }
 
     @media print {
       body { background: #fff; }
-      header, .subbar, .dropzone, .status-msg { display: none !important; }
+      header, .subbar, .transport-bar, .dropzone, .status-msg { display: none !important; }
       main { padding: 0; }
-      .paper-shell {
-        box-shadow: none;
-        border-radius: 0;
-        max-width: 100%;
-        padding: 10px 0;
-      }
+      .paper-shell { box-shadow: none; border-radius: 0; max-width: 100%; padding: 8px 0; }
+      #playheadRect, #beatCursor { display: none !important; }
     }
   </style>
 </head>
@@ -192,13 +235,23 @@
   <header>
     <div class="brand">
       <h1>🎼 MIDI → Sheet Music</h1>
-      <span>VexFlow Publication Engraver</span>
+      <span>VexFlow Studio</span>
     </div>
     <div class="toolbar">
-      <a class="btn" href="./index.html" style="text-decoration:none;display:inline-flex;align-items:center;">← Songbook</a>
-      <button class="btn primary" id="openMidiBtn">📂 Open MIDI</button>
-      <input type="file" id="midiInput" accept=".mid,.midi,audio/midi,audio/x-midi" style="display:none" />
-      <button class="btn" id="playBtn" disabled>▶ Play</button>
+      <a class="btn" href="./index.html">← Songbook</a>
+      <button class="btn primary" id="openMidiBtn">📂 Add MIDI</button>
+      <input type="file" id="midiInput" accept=".mid,.midi,audio/midi,audio/x-midi" multiple style="display:none" />
+      <select id="librarySelect" class="btn" title="Saved MIDI library on this device" style="display:none;max-width:210px;"></select>
+      <button class="btn" id="deleteLibBtn" title="Remove selected MIDI from saved library" style="display:none;">🗑</button>
+      <select id="soundSelect" class="btn" title="Instrument sound">
+        <option value="rhodes">Rhodes EP</option>
+        <option value="grand">Grand Piano (Real)</option>
+        <option value="piano">Soft Jazz Piano</option>
+        <option value="organ">Warm Organ</option>
+      </select>
+      <span id="soundStatus" class="status-msg"></span>
+      <button class="btn" id="zoomOutBtn" title="Zoom out">−</button>
+      <button class="btn" id="zoomInBtn" title="Zoom in">+</button>
       <button class="btn" id="printBtn" disabled>🖨 Print / PDF</button>
       <button class="btn" id="exportSvgBtn" disabled>⬇ SVG</button>
       <button class="btn" id="fsBtn">⛶ Fullscreen</button>
@@ -208,64 +261,81 @@
   <div class="subbar">
     <div class="group">
       <span>Track:</span>
-      <select id="trackSelect" class="btn" style="padding:4px 8px;font-size:0.78rem;">
+      <select id="trackSelect" class="btn" style="padding:4px 8px;font-size:0.76rem;">
         <option value="all">All (Grand Staff)</option>
       </select>
     </div>
     <div class="group">
       <span>View:</span>
-      <select id="staffMode" class="btn" style="padding:4px 8px;font-size:0.78rem;">
+      <select id="staffMode" class="btn" style="padding:4px 8px;font-size:0.76rem;">
         <option value="grand">Grand Staff (RH + LH)</option>
-        <option value="treble">Treble Only (Lead Sheet)</option>
+        <option value="treble">Treble Only</option>
       </select>
     </div>
     <div class="group">
       <span>Quantize:</span>
-      <select id="quantSelect" class="btn" style="padding:4px 8px;font-size:0.78rem;">
-        <option value="4">1/4 Note</option>
-        <option value="8" selected>1/8 Note</option>
-        <option value="16">1/16 Note</option>
+      <select id="quantSelect" class="btn" style="padding:4px 8px;font-size:0.76rem;">
+        <option value="4">1/4</option>
+        <option value="8" selected>1/8</option>
+        <option value="16">1/16</option>
       </select>
     </div>
     <div class="group">
       <span>Key:</span>
-      <select id="transposeSelect" class="btn" style="padding:4px 8px;font-size:0.78rem;"></select>
+      <select id="transposeSelect" class="btn" style="padding:4px 8px;font-size:0.76rem;"></select>
     </div>
     <div class="group">
       <span>Split:</span>
-      <select id="splitSelect" class="btn" style="padding:4px 8px;font-size:0.78rem;">
+      <select id="splitSelect" class="btn" style="padding:4px 8px;font-size:0.76rem;">
         <option value="55">G3</option>
-        <option value="60" selected>C4 (Middle C)</option>
+        <option value="60" selected>C4</option>
         <option value="64">E4</option>
       </select>
     </div>
     <div class="group">
       <span>Bars/Row:</span>
-      <select id="barsPerRow" class="btn" style="padding:4px 8px;font-size:0.78rem;">
+      <select id="barsPerRow" class="btn" style="padding:4px 8px;font-size:0.76rem;">
         <option value="2">2</option>
         <option value="3">3</option>
         <option value="4" selected>4</option>
       </select>
     </div>
-    <label class="toggle">
-      <input type="checkbox" id="chordsToggle" checked />
-      Auto Chords
-    </label>
+    <label class="toggle"><input type="checkbox" id="chordsToggle" checked />Chords</label>
+    <label class="toggle"><input type="checkbox" id="rhToggle" checked />RH</label>
+    <label class="toggle"><input type="checkbox" id="lhToggle" checked />LH</label>
+    <label class="toggle"><input type="checkbox" id="metroToggle" />Click</label>
+    <div class="group">
+      <label class="toggle"><input type="checkbox" id="loopToggle" />Loop</label>
+      <input type="number" id="loopStart" min="1" value="1" title="Loop start bar" />
+      <span>–</span>
+      <input type="number" id="loopEnd" min="1" value="4" title="Loop end bar" />
+    </div>
     <div class="group">
       <span>BPM</span>
-      <input type="range" id="bpmSlider" min="45" max="180" value="100" />
+      <input type="range" id="bpmSlider" min="40" max="180" value="100" />
       <span id="bpmVal">100</span>
     </div>
     <span id="fileInfo" class="pill" style="display:none"></span>
   </div>
 
+  <div id="transportBar" class="transport-bar">
+    <button class="btn" id="restartBtn" title="Jump to start">⏮</button>
+    <button class="btn primary" id="playBtn">▶ Play</button>
+    <button class="btn" id="stopBtn">■ Stop</button>
+    <span id="barReadout" class="bar-readout">Bar 1 / 1</span>
+    <div class="progress-wrap">
+      <input type="range" id="progressSlider" min="0" max="100" step="0.05" value="0" />
+      <span id="timeReadout" class="time-readout">0:00 / 0:00</span>
+    </div>
+  </div>
+
   <main>
     <div id="dropzone" class="dropzone">
       <h2>Drop any .mid / .midi file here — or click to browse</h2>
-      <p>Automatically parses tempo, time signature, key signature, splits piano RH/LH onto a Grand Staff, detects chord symbols, and renders crisp printable sheet music.</p>
+      <p>Parses tempo, time & key signatures, splits RH/LH onto a Grand Staff, detects chord symbols, highlights live playback bar-by-bar, and prints clean PDFs.</p>
       <div class="demo-row">
-        <button class="btn" id="demoJazzBtn" type="button">🎹 Load Demo: Jazz ii–V–I Etude</button>
-        <button class="btn" id="demoWaltzBtn" type="button">🎻 Load Demo: C Minor Waltz (3/4)</button>
+        <button class="btn" id="demoJazzBtn" type="button">🎹 Demo: Jazz ii–V–I Etude</button>
+        <button class="btn" id="demoWaltzBtn" type="button">🎻 Demo: C Minor Waltz (3/4)</button>
       </div>
     </div>
 
@@ -283,16 +353,32 @@
   <script>
     const VF = Vex.Flow;
 
-    // =================== MUSIC CONSTANTS ===================
+    // =================== CONSTANTS & STATE ===================
     const PC_FLAT  = ["C", "Db", "D", "Eb", "E", "F", "Gb", "G", "Ab", "A", "Bb", "B"];
     const PC_SHARP = ["C", "C#", "D", "D#", "E", "F", "F#", "G", "G#", "A", "A#", "B"];
     const VEX_KEYS_MAJOR = ["C", "Db", "D", "Eb", "E", "F", "Gb", "G", "Ab", "A", "Bb", "B"];
-    const SHARP_MAJOR_PCS = new Set([7, 2, 9, 4, 11]); // G, D, A, E, B
+    const SHARP_MAJOR_PCS = new Set([7, 2, 9, 4, 11]);
     const KEY_FIFTHS_TO_PC = { "-7":11, "-6":6, "-5":1, "-4":8, "-3":3, "-2":10, "-1":5, "0":0, "1":7, "2":2, "3":9, "4":4, "5":11, "6":6, "7":1 };
 
     let parsedMidi = null;
     let currentTitle = "Untitled";
     let transposeSemi = 0;
+    let zoomPct = 100;
+    let totalBars = 1;
+    let totalBeats = 4;
+    let beatsPerBar = 4;
+    let barRects = []; // [{ x, y, w, h, row }]
+    let lastScrolledRow = -1;
+
+    // Playback state (rolling lookahead scheduler — zero lag & instant scrub)
+    let isPlaying = false;
+    let currentBeat = 0;
+    let lastTickPerf = 0;
+    let scheduledUpToBeat = 0;
+    let lastMetroBeat = -1;
+    let schedulerTimer = null;
+    let rafId = null;
+    let isScrubbing = false;
 
     // =================== MIDI PARSER (SMF 0 & 1) ===================
     function parseMidiFile(arrayBuffer) {
@@ -305,9 +391,7 @@
       const tpq = dv.getUint16(12) || 480;
       let off = 8 + headerLen;
 
-      let bpm = 100;
-      let timeSigNum = 4, timeSigDen = 4;
-      let keyPc = 0, isMinor = false;
+      let bpm = 100, timeSigNum = 4, timeSigDen = 4, keyPc = 0, isMinor = false;
       const tracks = [];
 
       for (let t = 0; t < nTracks && off + 8 <= dv.byteLength; t++) {
@@ -335,7 +419,7 @@
           if (type === 0x90 || type === 0x80) {
             const pitch = dv.getUint8(p++);
             const vel = dv.getUint8(p++);
-            if (ch === 9) continue; // skip percussion channel
+            if (ch === 9) continue; // skip percussion
             const key = `${ch}:${pitch}`;
             if (type === 0x90 && vel > 0) {
               if (active.has(key)) {
@@ -361,8 +445,8 @@
               for (let i = 0; i < mlen; i++) str += String.fromCharCode(dv.getUint8(p + i));
               if (str.trim()) trackName = str.trim();
             } else if (metaType === 0x51 && mlen === 3 && p + 3 <= end) {
-              const usPerQuarter = (dv.getUint8(p) << 16) | (dv.getUint8(p + 1) << 8) | dv.getUint8(p + 2);
-              if (usPerQuarter > 0) bpm = Math.round(60000000 / usPerQuarter);
+              const us = (dv.getUint8(p) << 16) | (dv.getUint8(p + 1) << 8) | dv.getUint8(p + 2);
+              if (us > 0) bpm = Math.round(60000000 / us);
             } else if (metaType === 0x58 && mlen >= 2 && p + 2 <= end) {
               timeSigNum = dv.getUint8(p) || 4;
               timeSigDen = Math.pow(2, dv.getUint8(p + 1)) || 4;
@@ -381,7 +465,6 @@
             break;
           }
         }
-        // Flush any unclosed notes
         active.forEach((prev, k) => {
           const pitch = parseInt(k.split(":")[1], 10);
           notes.push({ midi: pitch, startBeat: prev.tick / tpq, durBeats: 1, vel: prev.vel });
@@ -392,9 +475,8 @@
         }
         off = end;
       }
-
       if (!tracks.length) throw new Error("No pitched notes found in this MIDI file.");
-      return { bpm: Math.max(45, Math.min(180, bpm)), timeSigNum, timeSigDen, keyPc, isMinor, tracks };
+      return { bpm: Math.max(40, Math.min(180, bpm)), timeSigNum, timeSigDen, keyPc, isMinor, tracks };
     }
 
     // =================== CHORD DETECTOR ===================
@@ -411,14 +493,13 @@
       const bassPc = ((Math.min(...midis) % 12) + 12) % 12;
       const names = useSharps ? PC_SHARP : PC_FLAT;
       let best = null, bestScore = -999;
-
       for (let root = 0; root < 12; root++) {
         const ivs = new Set(pcs.map((pc) => (pc - root + 12) % 12));
         for (const [qual, tmpl] of CHORD_TEMPLATES) {
           let hits = 0, misses = 0;
           tmpl.forEach((t) => { if (ivs.has(t)) hits++; else misses++; });
           const extras = ivs.size - hits;
-          let score = hits * 3 - misses * 4 - extras * 1.5 + (root === bassPc ? 2.5 : 0);
+          const score = hits * 3 - misses * 4 - extras * 1.5 + (root === bassPc ? 2.5 : 0);
           if (score > bestScore && hits >= Math.min(3, tmpl.length)) {
             bestScore = score;
             best = names[root] + qual;
@@ -428,28 +509,21 @@
       return bestScore >= 6 ? best : "";
     }
 
-    // =================== QUANTIZE & ENGRAVE (VEXFLOW 4) ===================
+    // =================== VEXFLOW 4 ENGRAVER ===================
     function midiToVexKey(midi, useSharps) {
       const names = useSharps ? PC_SHARP : PC_FLAT;
-      const pc = ((midi % 12) + 12) % 12;
-      const oct = Math.floor(midi / 12) - 1;
-      return names[pc].toLowerCase() + "/" + oct;
+      return names[((midi % 12) + 12) % 12].toLowerCase() + "/" + (Math.floor(midi / 12) - 1);
     }
 
-    // Convert a duration in quarter-note beats into clean VexFlow duration token(s)
     const DUR_TABLE = [
-      { beats: 4,    dur: "w",  dot: false },
-      { beats: 3,    dur: "hd", dot: true  },
-      { beats: 2,    dur: "h",  dot: false },
-      { beats: 1.5,  dur: "qd", dot: true  },
-      { beats: 1,    dur: "q",  dot: false },
-      { beats: 0.75, dur: "8d", dot: true  },
-      { beats: 0.5,  dur: "8",  dot: false },
-      { beats: 0.25, dur: "16", dot: false },
+      { beats: 4, dur: "w", dot: false }, { beats: 3, dur: "hd", dot: true },
+      { beats: 2, dur: "h", dot: false }, { beats: 1.5, dur: "qd", dot: true },
+      { beats: 1, dur: "q", dot: false }, { beats: 0.75, dur: "8d", dot: true },
+      { beats: 0.5, dur: "8", dot: false }, { beats: 0.25, dur: "16", dot: false },
     ];
-    function splitBeats(totalBeats) {
+    function splitBeats(total) {
       const out = [];
-      let rem = Math.round(totalBeats * 4) / 4;
+      let rem = Math.round(total * 4) / 4;
       while (rem >= 0.25) {
         const pick = DUR_TABLE.find((d) => d.beats <= rem + 0.001) || DUR_TABLE[DUR_TABLE.length - 1];
         out.push(pick);
@@ -458,24 +532,21 @@
       return out;
     }
 
-    function buildMeasureEvents(notesInBar, barStart, barBeats, stepBeats, clef, useSharps) {
-      // Group notes quantized to stepBeats
+    function buildMeasureEvents(notesInBar, barStart, bPerBar, stepBeats, clef, useSharps) {
       const slots = new Map();
       notesInBar.forEach((n) => {
         const rel = Math.max(0, Math.round((n.startBeat - barStart) / stepBeats) * stepBeats);
-        if (rel >= barBeats - 0.01) return;
+        if (rel >= bPerBar - 0.01) return;
         if (!slots.has(rel)) slots.set(rel, []);
         slots.get(rel).push(n);
       });
-
       const times = Array.from(slots.keys()).sort((a, b) => a - b);
       const vfNotes = [];
       let cursor = 0;
+      const restKey = clef === "bass" ? "d/3" : "b/4";
 
       if (!times.length) {
-        // Whole-bar rest
-        const restKey = clef === "bass" ? "d/3" : "b/4";
-        splitBeats(barBeats).forEach((d) => {
+        splitBeats(bPerBar).forEach((d) => {
           const r = new VF.StaveNote({ clef, keys: [restKey], duration: d.dur + "r" });
           if (d.dot) VF.Dot.buildAndAttach([r]);
           vfNotes.push(r);
@@ -485,7 +556,6 @@
 
       times.forEach((t, idx) => {
         if (t > cursor + 0.05) {
-          const restKey = clef === "bass" ? "d/3" : "b/4";
           splitBeats(t - cursor).forEach((d) => {
             const r = new VF.StaveNote({ clef, keys: [restKey], duration: d.dur + "r" });
             if (d.dot) VF.Dot.buildAndAttach([r]);
@@ -493,26 +563,21 @@
           });
           cursor = t;
         }
-        const nextT = idx + 1 < times.length ? times[idx + 1] : barBeats;
+        const nextT = idx + 1 < times.length ? times[idx + 1] : bPerBar;
         const group = slots.get(t);
         const avgDur = Math.max(...group.map((g) => g.durBeats));
         const maxDur = Math.max(stepBeats, nextT - t);
         const targetDur = Math.min(maxDur, Math.max(stepBeats, Math.round(avgDur / stepBeats) * stepBeats));
-        const pieces = splitBeats(targetDur);
+        const mainPiece = splitBeats(targetDur)[0] || { beats: stepBeats, dur: "q", dot: false };
         const uniqueMidis = Array.from(new Set(group.map((g) => g.midi))).sort((a, b) => a - b);
-        const keys = uniqueMidis.map((m) => midiToVexKey(m, useSharps));
-
-        // Use first piece for the chord note, fill any trailing gap before nextT with rest
-        const mainPiece = pieces[0] || { beats: stepBeats, dur: "q", dot: false };
-        const sn = new VF.StaveNote({ clef, keys, duration: mainPiece.dur, auto_stem: true });
+        const sn = new VF.StaveNote({ clef, keys: uniqueMidis.map((m) => midiToVexKey(m, useSharps)), duration: mainPiece.dur, auto_stem: true });
         if (mainPiece.dot) VF.Dot.buildAndAttach([sn]);
         vfNotes.push(sn);
         cursor = Math.round((cursor + mainPiece.beats) * 4) / 4;
       });
 
-      if (cursor < barBeats - 0.05) {
-        const restKey = clef === "bass" ? "d/3" : "b/4";
-        splitBeats(barBeats - cursor).forEach((d) => {
+      if (cursor < bPerBar - 0.05) {
+        splitBeats(bPerBar - cursor).forEach((d) => {
           const r = new VF.StaveNote({ clef, keys: [restKey], duration: d.dur + "r" });
           if (d.dot) VF.Dot.buildAndAttach([r]);
           vfNotes.push(r);
@@ -535,6 +600,8 @@
       const out = document.getElementById("sheetOutput");
       out.innerHTML = "";
       document.getElementById("paperShell").classList.add("visible");
+      document.getElementById("transportBar").classList.add("visible");
+      document.getElementById("dropzone").classList.add("compact");
 
       const notes = getActiveNotes();
       if (!notes.length) return;
@@ -546,30 +613,39 @@
       const perRow = parseInt(document.getElementById("barsPerRow").value, 10);
       const showChords = document.getElementById("chordsToggle").checked;
 
-      const beatsPerBar = parsedMidi.timeSigNum * (4 / parsedMidi.timeSigDen);
+      beatsPerBar = parsedMidi.timeSigNum * (4 / parsedMidi.timeSigDen);
       const timeSigStr = `${parsedMidi.timeSigNum}/${parsedMidi.timeSigDen}`;
       const targetPc = ((parsedMidi.keyPc + transposeSemi) % 12 + 12) % 12;
       const useSharps = SHARP_MAJOR_PCS.has(targetPc);
       const vexKeySig = VEX_KEYS_MAJOR[targetPc];
 
       const maxBeat = Math.max(...notes.map((n) => n.startBeat + n.durBeats));
-      const totalBars = Math.max(1, Math.min(64, Math.ceil(maxBeat / beatsPerBar)));
+      totalBars = Math.max(1, Math.min(128, Math.ceil(maxBeat / beatsPerBar)));
+      totalBeats = totalBars * beatsPerBar;
+
+      document.getElementById("progressSlider").max = totalBeats;
+      document.getElementById("loopStart").max = totalBars;
+      document.getElementById("loopEnd").max = totalBars;
+      if (parseInt(document.getElementById("loopEnd").value, 10) > totalBars) {
+        document.getElementById("loopEnd").value = totalBars;
+      }
 
       document.getElementById("scoreTitle").textContent = currentTitle;
       document.getElementById("scoreMeta").textContent =
-        `Key: ${vexKeySig}${parsedMidi.isMinor ? "m" : ""}  •  Time: ${timeSigStr}  •  ♩ = ${document.getElementById("bpmSlider").value}  •  ${totalBars} Bars`;
+        `Key: ${vexKeySig}${parsedMidi.isMinor ? "m" : ""}  •  Time: ${timeSigStr}  •  ♩ = ${document.getElementById("bpmSlider").value}  •  ${totalBars} Bars  •  Tap any bar to jump`;
 
       const rows = Math.ceil(totalBars / perRow);
-      const pageW = 1000;
+      const pageW = 1040;
       const leftMargin = 20;
       const firstBarExtra = 78;
       const normalBarW = Math.floor((pageW - leftMargin * 2 - firstBarExtra) / perRow);
-      const rowH = staffMode === "grand" ? 235 : 135;
+      const rowH = staffMode === "grand" ? 235 : 138;
       const totalH = rows * rowH + 30;
 
       const renderer = new VF.Renderer(out, VF.Renderer.Backends.SVG);
       renderer.resize(pageW, totalH);
       const ctx = renderer.getContext();
+      barRects = [];
 
       for (let r = 0; r < rows; r++) {
         const yTreble = 28 + r * rowH;
@@ -582,6 +658,18 @@
           const isFirstInRow = c === 0;
           const isFirstBar = barIdx === 0;
           const w = isFirstInRow ? normalBarW + firstBarExtra : normalBarW;
+          const noteStartX = x + (isFirstInRow ? firstBarExtra : 10);
+          const noteSpanW = w - (isFirstInRow ? firstBarExtra + 10 : 18);
+
+          barRects.push({
+            x,
+            y: yTreble - 18,
+            w,
+            h: staffMode === "grand" ? 210 : 112,
+            noteStartX,
+            noteSpanW,
+            row: r,
+          });
 
           const treble = new VF.Stave(x, yTreble, w);
           if (isFirstInRow) {
@@ -615,22 +703,21 @@
           const barEnd = barStart + beatsPerBar;
           const barNotes = notes.filter((n) => n.startBeat >= barStart - 0.05 && n.startBeat < barEnd - 0.05);
 
-          // Auto chord symbol above measure
           if (showChords && barNotes.length) {
             const sym = detectChord(barNotes.map((n) => n.midi), useSharps);
             if (sym) {
               ctx.save();
               ctx.setFont("sans-serif", 13, "bold");
               ctx.fillStyle = "#b45309";
-              ctx.fillText(sym, x + (isFirstInRow ? firstBarExtra : 10), yTreble - 4);
+              ctx.fillText(sym, noteStartX, yTreble - 4);
               ctx.restore();
             }
           }
 
           const rhNotes = staffMode === "grand" ? barNotes.filter((n) => n.midi >= splitMidi) : barNotes;
           const lhNotes = staffMode === "grand" ? barNotes.filter((n) => n.midi < splitMidi) : [];
-
           const formatW = Math.max(60, w - (isFirstInRow ? firstBarExtra + 18 : 22));
+
           try {
             const tVF = buildMeasureEvents(rhNotes, barStart, beatsPerBar, stepBeats, "treble", useSharps);
             const tVoice = new VF.Voice({ num_beats: parsedMidi.timeSigNum, beat_value: parsedMidi.timeSigDen }).setMode(VF.Voice.Mode.SOFT);
@@ -661,98 +748,410 @@
           x += w;
         }
       }
+
+      // Inject highlight layer + beat playhead cursor + clickable bar hitboxes into SVG
+      const svg = out.querySelector("svg");
+      if (svg) {
+        svg.style.width = `${zoomPct}%`;
+        const ns = "http://www.w3.org/2000/svg";
+        const hl = document.createElementNS(ns, "rect");
+        hl.setAttribute("id", "playheadRect");
+        hl.setAttribute("rx", "6");
+        hl.setAttribute("fill", "rgba(245, 158, 11, 0.16)");
+        hl.setAttribute("stroke", "#f59e0b");
+        hl.setAttribute("stroke-width", "1.5");
+        hl.setAttribute("visibility", "hidden");
+        svg.insertBefore(hl, svg.firstChild);
+
+        const cursor = document.createElementNS(ns, "line");
+        cursor.setAttribute("id", "beatCursor");
+        cursor.setAttribute("stroke", "#ea580c");
+        cursor.setAttribute("stroke-width", "2.2");
+        cursor.setAttribute("stroke-opacity", "0.75");
+        cursor.setAttribute("visibility", "hidden");
+        svg.appendChild(cursor);
+
+        barRects.forEach((br, idx) => {
+          const hit = document.createElementNS(ns, "rect");
+          hit.setAttribute("class", "bar-hit");
+          hit.setAttribute("x", br.x);
+          hit.setAttribute("y", br.y);
+          hit.setAttribute("width", br.w);
+          hit.setAttribute("height", br.h);
+          hit.setAttribute("fill", "transparent");
+          hit.onclick = () => seekToBeat(idx * beatsPerBar);
+          svg.appendChild(hit);
+        });
+      }
+      updatePlayheadUI(currentBeat, false);
     }
 
-    // =================== LIGHTWEIGHT ZERO-CRACKLE PLAYBACK ===================
-    let audioCtx = null, masterGain = null, isPlaying = false, stopTimers = [], liveVoices = [];
+    // =================== ANDROID-OPTIMIZED AUDIO ENGINE ===================
+    let audioCtx = null, masterBus = null;
+    let currentSound = "rhodes";
+    let liveVoices = [];
+    const grandSamples = new Map();
+    let grandState = "idle";
+    const SALAMANDER_URL = "https://tonejs.github.io/audio/salamander/";
+    const SALAMANDER_NOTES = [
+      ["C2", 36], ["Ds2", 39], ["Fs2", 42], ["A2", 45],
+      ["C3", 48], ["Ds3", 51], ["Fs3", 54], ["A3", 57],
+      ["C4", 60], ["Ds4", 63], ["Fs4", 66], ["A4", 69],
+      ["C5", 72], ["Ds5", 75], ["Fs5", 78], ["A5", 81],
+    ];
+
     function ensureAudio() {
       if (!audioCtx) {
         const AC = window.AudioContext || window.webkitAudioContext;
         try { audioCtx = new AC({ latencyHint: "playback" }); } catch (_) { audioCtx = new AC(); }
-        masterGain = audioCtx.createGain();
-        masterGain.gain.value = 0.78;
-        const lpf = audioCtx.createBiquadFilter();
-        lpf.type = "lowpass";
-        lpf.frequency.value = 2800;
-        masterGain.connect(lpf);
-        lpf.connect(audioCtx.destination);
+        masterBus = audioCtx.createGain();
+        masterBus.gain.value = 0.85;
+
+        const warmFilter = audioCtx.createBiquadFilter();
+        warmFilter.type = "lowpass";
+        warmFilter.frequency.value = 3000;
+
+        const dry = audioCtx.createGain();
+        dry.gain.value = 0.88;
+        const delay = audioCtx.createDelay(0.3);
+        delay.delayTime.value = 0.105;
+        const fb = audioCtx.createGain();
+        fb.gain.value = 0.16;
+        const wet = audioCtx.createGain();
+        wet.gain.value = 0.13;
+
+        masterBus.connect(warmFilter);
+        warmFilter.connect(dry);
+        dry.connect(audioCtx.destination);
+        warmFilter.connect(delay);
+        delay.connect(fb);
+        fb.connect(delay);
+        delay.connect(wet);
+        wet.connect(audioCtx.destination);
       }
       if (audioCtx.state === "suspended") audioCtx.resume();
     }
-    function stopPlayback() {
-      isPlaying = false;
-      stopTimers.forEach(clearTimeout);
-      stopTimers = [];
-      if (audioCtx) {
-        const now = audioCtx.currentTime;
-        liveVoices.forEach(({ g, o }) => {
-          try {
-            if (g.gain.cancelAndHoldAtTime) g.gain.cancelAndHoldAtTime(now);
-            else g.gain.cancelScheduledValues(now);
-            g.gain.linearRampToValueAtTime(0, now + 0.06);
-            o.stop(now + 0.08);
-          } catch (_) {}
-        });
-      }
-      liveVoices = [];
-      document.getElementById("playBtn").textContent = "▶ Play";
-    }
-    function startPlayback() {
-      if (isPlaying) { stopPlayback(); return; }
-      const notes = getActiveNotes();
-      if (!notes.length) return;
+
+    async function loadGrandPiano() {
+      if (grandState === "ready" || grandState === "loading") return;
       ensureAudio();
-      isPlaying = true;
-      document.getElementById("playBtn").textContent = "■ Stop";
+      grandState = "loading";
+      const st = document.getElementById("soundStatus");
+      st.textContent = "Loading Grand Piano...";
+      let loaded = 0;
+      try {
+        await Promise.all(SALAMANDER_NOTES.map(async ([name, midi]) => {
+          const res = await fetch(`${SALAMANDER_URL}${name}.mp3`);
+          if (!res.ok) throw new Error("HTTP " + res.status);
+          const decoded = await audioCtx.decodeAudioData(await res.arrayBuffer());
+          grandSamples.set(midi, decoded);
+          loaded++;
+          st.textContent = `Loading piano (${loaded}/${SALAMANDER_NOTES.length})...`;
+        }));
+        grandState = "ready";
+        st.textContent = "";
+      } catch (_) {
+        grandState = "error";
+        st.textContent = "Offline — using Soft Piano";
+        setTimeout(() => { if (st.textContent.startsWith("Offline")) st.textContent = ""; }, 3000);
+      }
+    }
+
+    function scheduleVoice(midi, startTime, durSec, velNorm) {
+      const freq = 440 * Math.pow(2, (midi - 69) / 12);
+      const vg = audioCtx.createGain();
+      vg.connect(masterBus);
+      const nodes = [];
+      const endTime = startTime + durSec + 0.18;
+
+      if (currentSound === "grand" && grandState === "ready" && grandSamples.size) {
+        let bestM = 60, bestD = 999;
+        grandSamples.forEach((_, m) => { const d = Math.abs(m - midi); if (d < bestD) { bestD = d; bestM = m; } });
+        const src = audioCtx.createBufferSource();
+        src.buffer = grandSamples.get(bestM);
+        src.playbackRate.value = Math.pow(2, (midi - bestM) / 12);
+        vg.gain.setValueAtTime(0, startTime);
+        vg.gain.linearRampToValueAtTime(velNorm * 0.42, startTime + 0.008);
+        vg.gain.setValueAtTime(velNorm * 0.42, startTime + Math.max(0.05, durSec - 0.08));
+        vg.gain.linearRampToValueAtTime(0, endTime);
+        src.connect(vg);
+        src.start(startTime);
+        src.stop(endTime + 0.03);
+        nodes.push(src);
+      } else if (currentSound === "rhodes") {
+        const body = audioCtx.createOscillator();
+        body.type = "sine";
+        body.frequency.value = freq;
+        body.connect(vg);
+
+        const bell = audioCtx.createOscillator();
+        bell.type = "sine";
+        bell.frequency.value = freq * 2;
+        const bg = audioCtx.createGain();
+        bg.gain.setValueAtTime(0.18, startTime);
+        bg.gain.exponentialRampToValueAtTime(0.01, startTime + 0.3);
+        bell.connect(bg);
+        bg.connect(vg);
+
+        vg.gain.setValueAtTime(0, startTime);
+        vg.gain.linearRampToValueAtTime(velNorm * 0.15, startTime + 0.012);
+        vg.gain.exponentialRampToValueAtTime(velNorm * 0.075, startTime + Math.min(durSec * 0.65, 0.85));
+        vg.gain.linearRampToValueAtTime(0, endTime);
+        [body, bell].forEach((o) => { o.start(startTime); o.stop(endTime + 0.03); nodes.push(o); });
+      } else if (currentSound === "organ") {
+        const o1 = audioCtx.createOscillator();
+        o1.type = "sine";
+        o1.frequency.value = freq;
+        o1.connect(vg);
+        const o2 = audioCtx.createOscillator();
+        o2.type = "sine";
+        o2.frequency.value = freq * 2;
+        const g2 = audioCtx.createGain();
+        g2.gain.value = 0.26;
+        o2.connect(g2);
+        g2.connect(vg);
+
+        vg.gain.setValueAtTime(0, startTime);
+        vg.gain.linearRampToValueAtTime(velNorm * 0.12, startTime + 0.025);
+        vg.gain.setValueAtTime(velNorm * 0.11, startTime + Math.max(0.05, durSec - 0.06));
+        vg.gain.linearRampToValueAtTime(0, endTime);
+        [o1, o2].forEach((o) => { o.start(startTime); o.stop(endTime + 0.03); nodes.push(o); });
+      } else {
+        // Soft Jazz Piano
+        const o1 = audioCtx.createOscillator();
+        o1.type = "triangle";
+        o1.frequency.value = freq;
+        o1.connect(vg);
+        const o2 = audioCtx.createOscillator();
+        o2.type = "sine";
+        o2.frequency.value = freq * 2;
+        const g2 = audioCtx.createGain();
+        g2.gain.setValueAtTime(0.22, startTime);
+        g2.gain.exponentialRampToValueAtTime(0.015, startTime + 0.45);
+        o2.connect(g2);
+        g2.connect(vg);
+
+        vg.gain.setValueAtTime(0, startTime);
+        vg.gain.linearRampToValueAtTime(velNorm * 0.14, startTime + 0.01);
+        vg.gain.exponentialRampToValueAtTime(velNorm * 0.065, startTime + Math.min(durSec * 0.55, 0.8));
+        vg.gain.linearRampToValueAtTime(0, endTime);
+        [o1, o2].forEach((o) => { o.start(startTime); o.stop(endTime + 0.03); nodes.push(o); });
+      }
+
+      liveVoices.push({ vg, nodes, endTime });
+    }
+
+    function scheduleMetronomeClick(startTime, isDownbeat) {
+      const o = audioCtx.createOscillator();
+      const g = audioCtx.createGain();
+      o.type = "sine";
+      o.frequency.value = isDownbeat ? 1150 : 820;
+      g.gain.setValueAtTime(0, startTime);
+      g.gain.linearRampToValueAtTime(isDownbeat ? 0.14 : 0.08, startTime + 0.004);
+      g.gain.exponentialRampToValueAtTime(0.001, startTime + 0.045);
+      o.connect(g);
+      g.connect(audioCtx.destination);
+      o.start(startTime);
+      o.stop(startTime + 0.05);
+    }
+
+    function silenceVoices() {
+      if (!audioCtx || !liveVoices.length) return;
+      const now = audioCtx.currentTime;
+      liveVoices.forEach(({ vg, nodes }) => {
+        try {
+          if (vg.gain.cancelAndHoldAtTime) vg.gain.cancelAndHoldAtTime(now);
+          else vg.gain.cancelScheduledValues(now);
+          vg.gain.linearRampToValueAtTime(0, now + 0.05);
+          nodes.forEach((n) => { try { n.stop(now + 0.07); } catch (_) {} });
+        } catch (_) {}
+      });
+      liveVoices = [];
+    }
+
+    // =================== ROLLING LOOKAHEAD SCHEDULER + PLAYHEAD ===================
+    function formatTime(sec) {
+      const s = Math.max(0, Math.floor(sec));
+      return `${Math.floor(s / 60)}:${String(s % 60).padStart(2, "0")}`;
+    }
+
+    function updatePlayheadUI(beat, autoScroll = true) {
       const bpm = parseInt(document.getElementById("bpmSlider").value, 10);
       const secPerBeat = 60 / bpm;
-      const baseTime = audioCtx.currentTime + 0.06;
+      const clamped = Math.max(0, Math.min(totalBeats, beat));
+      if (!isScrubbing) document.getElementById("progressSlider").value = clamped;
 
-      notes.forEach((n) => {
-        const st = baseTime + n.startBeat * secPerBeat;
-        const dur = Math.max(0.12, Math.min(3.5, n.durBeats * secPerBeat));
-        const freq = 440 * Math.pow(2, (n.midi - 69) / 12);
-        const o = audioCtx.createOscillator();
-        const g = audioCtx.createGain();
-        o.type = "triangle";
-        o.frequency.value = freq;
-        g.gain.setValueAtTime(0, st);
-        g.gain.linearRampToValueAtTime(0.11, st + 0.012);
-        g.gain.exponentialRampToValueAtTime(0.05, st + dur * 0.65);
-        g.gain.linearRampToValueAtTime(0, st + dur + 0.12);
-        o.connect(g);
-        g.connect(masterGain);
-        o.start(st);
-        o.stop(st + dur + 0.16);
-        liveVoices.push({ g, o });
-      });
+      const barIdx = Math.min(totalBars - 1, Math.floor(clamped / beatsPerBar));
+      document.getElementById("barReadout").textContent = `Bar ${barIdx + 1} / ${totalBars}`;
+      document.getElementById("timeReadout").textContent = `${formatTime(clamped * secPerBeat)} / ${formatTime(totalBeats * secPerBeat)}`;
 
-      const endMs = (Math.max(...notes.map((n) => n.startBeat + n.durBeats)) * secPerBeat + 0.3) * 1000;
-      stopTimers.push(setTimeout(stopPlayback, endMs));
+      const hl = document.getElementById("playheadRect");
+      const cursor = document.getElementById("beatCursor");
+      const br = barRects[barIdx];
+      if (hl && cursor && br) {
+        hl.setAttribute("x", br.x + 1);
+        hl.setAttribute("y", br.y);
+        hl.setAttribute("width", br.w - 2);
+        hl.setAttribute("height", br.h);
+        hl.setAttribute("visibility", "visible");
+
+        const beatInBar = clamped - barIdx * beatsPerBar;
+        const cx = br.noteStartX + (beatInBar / beatsPerBar) * br.noteSpanW;
+        cursor.setAttribute("x1", cx);
+        cursor.setAttribute("x2", cx);
+        cursor.setAttribute("y1", br.y + 8);
+        cursor.setAttribute("y2", br.y + br.h - 8);
+        cursor.setAttribute("visibility", "visible");
+
+        if (autoScroll && isPlaying && br.row !== lastScrolledRow) {
+          lastScrolledRow = br.row;
+          hl.scrollIntoView({ behavior: "smooth", block: "nearest" });
+        }
+      }
     }
 
-    // =================== LOAD MIDI & DEMO GENERATORS ===================
+    function getLoopBounds() {
+      if (!document.getElementById("loopToggle").checked) return { start: 0, end: totalBeats, enabled: false };
+      let sBar = Math.max(1, Math.min(totalBars, parseInt(document.getElementById("loopStart").value, 10) || 1));
+      let eBar = Math.max(sBar, Math.min(totalBars, parseInt(document.getElementById("loopEnd").value, 10) || totalBars));
+      return { start: (sBar - 1) * beatsPerBar, end: eBar * beatsPerBar, enabled: true };
+    }
+
+    function schedulerTick() {
+      if (!isPlaying || !parsedMidi) return;
+      const nowPerf = performance.now();
+      const bpm = parseInt(document.getElementById("bpmSlider").value, 10);
+      const secPerBeat = 60 / bpm;
+      const dtBeats = ((nowPerf - lastTickPerf) / 1000) / secPerBeat;
+      lastTickPerf = nowPerf;
+      currentBeat += dtBeats;
+
+      const loop = getLoopBounds();
+      if (currentBeat >= loop.end) {
+        if (loop.enabled) {
+          currentBeat = loop.start;
+          scheduledUpToBeat = loop.start;
+          lastMetroBeat = Math.floor(loop.start) - 1;
+          silenceVoices();
+        } else {
+          stopPlayback(true);
+          return;
+        }
+      }
+
+      // Prune finished voices
+      const nowAudio = audioCtx.currentTime;
+      if (liveVoices.length > 60) {
+        liveVoices = liveVoices.filter((v) => v.endTime > nowAudio);
+      }
+
+      const lookaheadBeats = 0.22 / secPerBeat; // 220ms lookahead
+      const windowEnd = Math.min(loop.end, currentBeat + lookaheadBeats);
+      const notes = getActiveNotes();
+      const splitMidi = parseInt(document.getElementById("splitSelect").value, 10);
+      const playRH = document.getElementById("rhToggle").checked;
+      const playLH = document.getElementById("lhToggle").checked;
+
+      for (const n of notes) {
+        if (n.startBeat >= scheduledUpToBeat && n.startBeat < windowEnd) {
+          if (n.midi >= splitMidi && !playRH) continue;
+          if (n.midi < splitMidi && !playLH) continue;
+          const offsetSec = Math.max(0.02, (n.startBeat - currentBeat) * secPerBeat + 0.04);
+          const durSec = Math.max(0.1, Math.min(3.5, n.durBeats * secPerBeat));
+          const velNorm = n.vel ? Math.max(0.45, Math.min(1, n.vel / 110)) : 0.8;
+          scheduleVoice(n.midi, nowAudio + offsetSec, durSec, velNorm);
+        }
+      }
+
+      // Optional metronome click
+      if (document.getElementById("metroToggle").checked) {
+        const nextWhole = Math.floor(currentBeat);
+        for (let b = Math.max(lastMetroBeat + 1, nextWhole); b < windowEnd; b++) {
+          if (b >= scheduledUpToBeat) {
+            const offsetSec = Math.max(0.02, (b - currentBeat) * secPerBeat + 0.04);
+            scheduleMetronomeClick(nowAudio + offsetSec, b % Math.round(beatsPerBar) === 0);
+            lastMetroBeat = b;
+          }
+        }
+      }
+
+      scheduledUpToBeat = windowEnd;
+    }
+
+    function uiLoop() {
+      if (!isPlaying) return;
+      const bpm = parseInt(document.getElementById("bpmSlider").value, 10);
+      const estBeat = currentBeat + ((performance.now() - lastTickPerf) / 1000) * (bpm / 60);
+      updatePlayheadUI(estBeat, true);
+      rafId = requestAnimationFrame(uiLoop);
+    }
+
+    function startPlayback() {
+      if (!parsedMidi) return;
+      if (isPlaying) { pausePlayback(); return; }
+      ensureAudio();
+      const loop = getLoopBounds();
+      if (currentBeat >= loop.end - 0.05 || currentBeat < loop.start) currentBeat = loop.start;
+      isPlaying = true;
+      lastTickPerf = performance.now();
+      scheduledUpToBeat = currentBeat;
+      lastMetroBeat = Math.floor(currentBeat) - 1;
+      lastScrolledRow = -1;
+      document.getElementById("playBtn").textContent = "⏸ Pause";
+      schedulerTick();
+      schedulerTimer = setInterval(schedulerTick, 55);
+      rafId = requestAnimationFrame(uiLoop);
+    }
+
+    function pausePlayback() {
+      isPlaying = false;
+      clearInterval(schedulerTimer);
+      cancelAnimationFrame(rafId);
+      silenceVoices();
+      document.getElementById("playBtn").textContent = "▶ Play";
+    }
+
+    function stopPlayback(resetToStart = true) {
+      pausePlayback();
+      if (resetToStart) {
+        const loop = getLoopBounds();
+        currentBeat = loop.enabled ? loop.start : 0;
+        updatePlayheadUI(currentBeat, false);
+      }
+    }
+
+    function seekToBeat(targetBeat) {
+      currentBeat = Math.max(0, Math.min(totalBeats - 0.05, targetBeat));
+      scheduledUpToBeat = currentBeat;
+      lastMetroBeat = Math.floor(currentBeat) - 1;
+      lastTickPerf = performance.now();
+      lastScrolledRow = -1;
+      if (isPlaying) silenceVoices();
+      updatePlayheadUI(currentBeat, false);
+    }
+
+    // =================== LOAD MIDI & DEMOS ===================
     function loadParsed(midi, title) {
-      stopPlayback();
+      stopPlayback(true);
       parsedMidi = midi;
       currentTitle = title;
       transposeSemi = 0;
+      currentBeat = 0;
 
       document.getElementById("bpmSlider").value = midi.bpm;
       document.getElementById("bpmVal").textContent = midi.bpm;
 
       const tSel = document.getElementById("trackSelect");
       tSel.innerHTML = `<option value="all">All Tracks (${midi.tracks.length})</option>` +
-        midi.tracks.map((tr, i) => `<option value="${i}">${tr.name} (${tr.notes.length} notes)</option>`).join("");
+        midi.tracks.map((tr, i) => `<option value="${i}">${tr.name} (${tr.notes.length})</option>`).join("");
 
       const kSel = document.getElementById("transposeSelect");
       kSel.innerHTML = Array.from({ length: 12 }, (_, pc) => {
         const name = VEX_KEYS_MAJOR[pc] + (midi.isMinor ? "m" : "");
-        const orig = pc === midi.keyPc ? " (orig)" : "";
-        return `<option value="${pc}" ${pc === midi.keyPc ? "selected" : ""}>${name}${orig}</option>`;
+        return `<option value="${pc}" ${pc === midi.keyPc ? "selected" : ""}>${name}${pc === midi.keyPc ? " (orig)" : ""}</option>`;
       }).join("");
 
-      ["playBtn", "printBtn", "exportSvgBtn"].forEach((id) => (document.getElementById(id).disabled = false));
+      ["printBtn", "exportSvgBtn"].forEach((id) => (document.getElementById(id).disabled = false));
       const totalNotes = midi.tracks.reduce((s, t) => s + t.notes.length, 0);
       const info = document.getElementById("fileInfo");
       info.style.display = "";
@@ -761,69 +1160,157 @@
       renderSheet();
     }
 
-    function handleFile(file) {
-      if (!file) return;
-      const reader = new FileReader();
-      reader.onload = () => {
-        try {
-          const midi = parseMidiFile(reader.result);
-          loadParsed(midi, file.name.replace(/\.midi?$/i, ""));
-        } catch (err) {
-          document.getElementById("statusMsg").textContent = "Error: " + err.message;
-        }
-      };
-      reader.readAsArrayBuffer(file);
+    // =================== SAVED MIDI LIBRARY (IndexedDB) ===================
+    const DB_NAME = "midi_sheet_studio_db", STORE_NAME = "midis", LAST_ID_KEY = "midi_sheet_last_id";
+    let savedLibrary = [];
+    let currentLibId = null;
+
+    function openMidiDb() {
+      return new Promise((resolve, reject) => {
+        const req = indexedDB.open(DB_NAME, 1);
+        req.onupgradeneeded = () => {
+          const db = req.result;
+          if (!db.objectStoreNames.contains(STORE_NAME)) {
+            db.createObjectStore(STORE_NAME, { keyPath: "id" });
+          }
+        };
+        req.onsuccess = () => resolve(req.result);
+        req.onerror = () => reject(req.error);
+      });
+    }
+    async function dbPutMidi(record) {
+      const db = await openMidiDb();
+      return new Promise((res, rej) => {
+        const tx = db.transaction(STORE_NAME, "readwrite");
+        tx.objectStore(STORE_NAME).put(record);
+        tx.oncomplete = () => res();
+        tx.onerror = () => rej(tx.error);
+      });
+    }
+    async function dbGetAllMidis() {
+      const db = await openMidiDb();
+      return new Promise((res, rej) => {
+        const tx = db.transaction(STORE_NAME, "readonly");
+        const req = tx.objectStore(STORE_NAME).getAll();
+        req.onsuccess = () => res(req.result || []);
+        req.onerror = () => rej(req.error);
+      });
+    }
+    async function dbDeleteMidi(id) {
+      const db = await openMidiDb();
+      return new Promise((res, rej) => {
+        const tx = db.transaction(STORE_NAME, "readwrite");
+        tx.objectStore(STORE_NAME).delete(id);
+        tx.oncomplete = () => res();
+        tx.onerror = () => rej(tx.error);
+      });
     }
 
-    // Built-in Demo 1: Jazz ii–V–I Etude in C Major
+    function renderLibraryDropdown() {
+      const sel = document.getElementById("librarySelect");
+      const del = document.getElementById("deleteLibBtn");
+      if (!savedLibrary.length) {
+        sel.style.display = "none";
+        del.style.display = "none";
+        return;
+      }
+      sel.style.display = "";
+      del.style.display = currentLibId ? "" : "none";
+      sel.innerHTML = `<option value="">📚 Saved (${savedLibrary.length})</option>` +
+        savedLibrary
+          .slice()
+          .sort((a, b) => a.title.localeCompare(b.title))
+          .map((item) => `<option value="${item.id}" ${item.id === currentLibId ? "selected" : ""}>${item.title}</option>`)
+          .join("");
+    }
+
+    async function refreshLibrary(autoOpenId = null) {
+      try {
+        savedLibrary = await dbGetAllMidis();
+        renderLibraryDropdown();
+        const targetId = autoOpenId || localStorage.getItem(LAST_ID_KEY);
+        if (targetId) {
+          const found = savedLibrary.find((x) => x.id === targetId);
+          if (found) openLibraryItem(found);
+        }
+      } catch (err) {
+        console.warn("IndexedDB unavailable:", err);
+      }
+    }
+
+    function openLibraryItem(item) {
+      try {
+        currentLibId = item.id;
+        localStorage.setItem(LAST_ID_KEY, item.id);
+        loadParsed(parseMidiFile(item.data), item.title);
+        renderLibraryDropdown();
+      } catch (err) {
+        document.getElementById("statusMsg").textContent = "Error reading saved MIDI: " + err.message;
+      }
+    }
+
+    async function handleFiles(fileList) {
+      const files = Array.from(fileList || []).filter((f) => /\.midi?$/i.test(f.name));
+      if (!files.length) return;
+      let lastAdded = null;
+      for (const file of files) {
+        try {
+          const buf = await file.arrayBuffer();
+          parseMidiFile(buf); // validate before saving
+          const title = file.name.replace(/\.midi?$/i, "");
+          const id = title.toLowerCase().replace(/[^a-z0-9]+/g, "-") + "-" + buf.byteLength;
+          const record = { id, title, data: buf, addedAt: Date.now() };
+          await dbPutMidi(record);
+          lastAdded = record;
+        } catch (err) {
+          document.getElementById("statusMsg").textContent = `Skipped ${file.name}: ${err.message}`;
+        }
+      }
+      if (lastAdded) {
+        savedLibrary = await dbGetAllMidis();
+        openLibraryItem(lastAdded);
+        document.getElementById("statusMsg").textContent =
+          files.length > 1
+            ? `Saved ${files.length} MIDI files to your device library!`
+            : `Saved "${lastAdded.title}" to your device library!`;
+        setTimeout(() => { document.getElementById("statusMsg").textContent = ""; }, 3500);
+      }
+    }
+
     function loadDemoJazz() {
       const notes = [
-        // Bar 1: Dm9
         { midi: 50, startBeat: 0, durBeats: 4 }, { midi: 60, startBeat: 0, durBeats: 2 }, { midi: 64, startBeat: 0, durBeats: 2 },
         { midi: 69, startBeat: 0, durBeats: 1 }, { midi: 72, startBeat: 1, durBeats: 1 }, { midi: 71, startBeat: 2, durBeats: 1 }, { midi: 69, startBeat: 3, durBeats: 1 },
-        // Bar 2: G13
         { midi: 43, startBeat: 4, durBeats: 4 }, { midi: 59, startBeat: 4, durBeats: 2 }, { midi: 65, startBeat: 4, durBeats: 2 },
         { midi: 67, startBeat: 4, durBeats: 1.5 }, { midi: 69, startBeat: 5.5, durBeats: 0.5 }, { midi: 71, startBeat: 6, durBeats: 1 }, { midi: 74, startBeat: 7, durBeats: 1 },
-        // Bar 3: Cmaj9
         { midi: 48, startBeat: 8, durBeats: 4 }, { midi: 59, startBeat: 8, durBeats: 2 }, { midi: 64, startBeat: 8, durBeats: 2 },
         { midi: 76, startBeat: 8, durBeats: 2 }, { midi: 74, startBeat: 10, durBeats: 1 }, { midi: 72, startBeat: 11, durBeats: 1 },
-        // Bar 4: A7alt
         { midi: 45, startBeat: 12, durBeats: 4 }, { midi: 55, startBeat: 12, durBeats: 2 }, { midi: 61, startBeat: 12, durBeats: 2 },
         { midi: 71, startBeat: 12, durBeats: 1.5 }, { midi: 69, startBeat: 13.5, durBeats: 0.5 }, { midi: 67, startBeat: 14, durBeats: 2 },
-        // Bar 5: Dm11
         { midi: 50, startBeat: 16, durBeats: 4 }, { midi: 60, startBeat: 16, durBeats: 4 }, { midi: 65, startBeat: 16, durBeats: 2 },
         { midi: 69, startBeat: 16, durBeats: 1 }, { midi: 72, startBeat: 17, durBeats: 1 }, { midi: 74, startBeat: 18, durBeats: 2 },
-        // Bar 6: Db9#11 (tritone sub)
         { midi: 49, startBeat: 20, durBeats: 4 }, { midi: 59, startBeat: 20, durBeats: 4 }, { midi: 65, startBeat: 20, durBeats: 2 },
         { midi: 75, startBeat: 20, durBeats: 1 }, { midi: 73, startBeat: 21, durBeats: 1 }, { midi: 71, startBeat: 22, durBeats: 1 }, { midi: 69, startBeat: 23, durBeats: 1 },
-        // Bar 7-8: Cmaj13
-        { midi: 48, startBeat: 24, durBeats: 4 }, { midi: 59, startBeat: 24, durBeats: 4 }, { midi: 64, startBeat: 24, durBeats: 4 }, { midi: 69, startBeat: 24, durBeats: 4 },
-        { midi: 74, startBeat: 24, durBeats: 4 },
+        { midi: 48, startBeat: 24, durBeats: 4 }, { midi: 59, startBeat: 24, durBeats: 4 }, { midi: 64, startBeat: 24, durBeats: 4 }, { midi: 69, startBeat: 24, durBeats: 4 }, { midi: 74, startBeat: 24, durBeats: 4 },
         { midi: 48, startBeat: 28, durBeats: 4 }, { midi: 64, startBeat: 28, durBeats: 4 }, { midi: 67, startBeat: 28, durBeats: 4 }, { midi: 71, startBeat: 28, durBeats: 4 },
       ];
-      loadParsed({ bpm: 108, timeSigNum: 4, timeSigDen: 4, keyPc: 0, isMinor: false, tracks: [{ name: "Jazz Piano", notes }] }, "Jazz ii–V–I Etude (Demo)");
+      loadParsed({ bpm: 104, timeSigNum: 4, timeSigDen: 4, keyPc: 0, isMinor: false, tracks: [{ name: "Jazz Piano", notes }] }, "Jazz ii–V–I Etude (Demo)");
     }
 
-    // Built-in Demo 2: C Minor Jazz Waltz (3/4)
     function loadDemoWaltz() {
       const notes = [
-        // Bar 1: Cm9
         { midi: 48, startBeat: 0, durBeats: 3 }, { midi: 58, startBeat: 1, durBeats: 2 }, { midi: 63, startBeat: 1, durBeats: 2 },
         { midi: 67, startBeat: 0, durBeats: 1.5 }, { midi: 70, startBeat: 1.5, durBeats: 0.5 }, { midi: 74, startBeat: 2, durBeats: 1 },
-        // Bar 2: Fm9
         { midi: 41, startBeat: 3, durBeats: 3 }, { midi: 56, startBeat: 4, durBeats: 2 }, { midi: 60, startBeat: 4, durBeats: 2 },
         { midi: 72, startBeat: 3, durBeats: 2 }, { midi: 70, startBeat: 5, durBeats: 1 },
-        // Bar 3: Dm7b5
         { midi: 50, startBeat: 6, durBeats: 3 }, { midi: 56, startBeat: 7, durBeats: 2 }, { midi: 60, startBeat: 7, durBeats: 2 },
         { midi: 68, startBeat: 6, durBeats: 1 }, { midi: 70, startBeat: 7, durBeats: 1 }, { midi: 72, startBeat: 8, durBeats: 1 },
-        // Bar 4: G7b9
         { midi: 43, startBeat: 9, durBeats: 3 }, { midi: 53, startBeat: 10, durBeats: 2 }, { midi: 59, startBeat: 10, durBeats: 2 },
         { midi: 71, startBeat: 9, durBeats: 2 }, { midi: 67, startBeat: 11, durBeats: 1 },
-        // Bar 5-6: Cm9 resolution
         { midi: 48, startBeat: 12, durBeats: 3 }, { midi: 58, startBeat: 12, durBeats: 3 }, { midi: 63, startBeat: 12, durBeats: 3 }, { midi: 74, startBeat: 12, durBeats: 3 },
         { midi: 48, startBeat: 15, durBeats: 3 }, { midi: 62, startBeat: 15, durBeats: 3 }, { midi: 67, startBeat: 15, durBeats: 3 }, { midi: 72, startBeat: 15, durBeats: 3 },
       ];
-      loadParsed({ bpm: 104, timeSigNum: 3, timeSigDen: 4, keyPc: 0, isMinor: true, tracks: [{ name: "Jazz Waltz", notes }] }, "C Minor Jazz Waltz (Demo)");
+      loadParsed({ bpm: 100, timeSigNum: 3, timeSigDen: 4, keyPc: 0, isMinor: true, tracks: [{ name: "Jazz Waltz", notes }] }, "C Minor Jazz Waltz (Demo)");
     }
 
     // =================== UI EVENTS ===================
@@ -831,19 +1318,67 @@
     const dropzone = document.getElementById("dropzone");
     document.getElementById("openMidiBtn").onclick = () => midiInput.click();
     dropzone.onclick = (e) => { if (e.target.tagName !== "BUTTON") midiInput.click(); };
-    midiInput.onchange = (e) => { handleFile(e.target.files[0]); e.target.value = ""; };
+    midiInput.onchange = (e) => { handleFiles(e.target.files); e.target.value = ""; };
     dropzone.ondragover = (e) => { e.preventDefault(); dropzone.classList.add("dragover"); };
     dropzone.ondragleave = () => dropzone.classList.remove("dragover");
-    dropzone.ondrop = (e) => { e.preventDefault(); dropzone.classList.remove("dragover"); handleFile(e.dataTransfer.files[0]); };
+    dropzone.ondrop = (e) => { e.preventDefault(); dropzone.classList.remove("dragover"); handleFiles(e.dataTransfer.files); };
 
-    document.getElementById("demoJazzBtn").onclick = loadDemoJazz;
-    document.getElementById("demoWaltzBtn").onclick = loadDemoWaltz;
+    document.getElementById("librarySelect").onchange = (e) => {
+      const id = e.target.value;
+      if (!id) return;
+      const found = savedLibrary.find((x) => x.id === id);
+      if (found) openLibraryItem(found);
+    };
+    document.getElementById("deleteLibBtn").onclick = async () => {
+      if (!currentLibId) return;
+      await dbDeleteMidi(currentLibId);
+      if (localStorage.getItem(LAST_ID_KEY) === currentLibId) localStorage.removeItem(LAST_ID_KEY);
+      currentLibId = null;
+      savedLibrary = await dbGetAllMidis();
+      renderLibraryDropdown();
+      document.getElementById("statusMsg").textContent = "Removed from device library.";
+      setTimeout(() => { document.getElementById("statusMsg").textContent = ""; }, 2500);
+    };
+
+    document.getElementById("demoJazzBtn").onclick = () => { currentLibId = null; renderLibraryDropdown(); loadDemoJazz(); };
+    document.getElementById("demoWaltzBtn").onclick = () => { currentLibId = null; renderLibraryDropdown(); loadDemoWaltz(); };
     document.getElementById("playBtn").onclick = startPlayback;
+    document.getElementById("stopBtn").onclick = () => stopPlayback(true);
+    document.getElementById("restartBtn").onclick = () => seekToBeat(getLoopBounds().enabled ? getLoopBounds().start : 0);
+
+    const slider = document.getElementById("progressSlider");
+    slider.oninput = (e) => {
+      isScrubbing = true;
+      seekToBeat(parseFloat(e.target.value));
+    };
+    slider.onchange = () => { isScrubbing = false; };
+
+    document.getElementById("soundSelect").onchange = async (e) => {
+      currentSound = e.target.value;
+      if (currentSound === "grand") await loadGrandPiano();
+      else document.getElementById("soundStatus").textContent = "";
+    };
+
+    document.getElementById("zoomInBtn").onclick = () => {
+      zoomPct = Math.min(160, zoomPct + 15);
+      const svg = document.querySelector("#sheetOutput svg");
+      if (svg) svg.style.width = `${zoomPct}%`;
+    };
+    document.getElementById("zoomOutBtn").onclick = () => {
+      zoomPct = Math.max(60, zoomPct - 15);
+      const svg = document.querySelector("#sheetOutput svg");
+      if (svg) svg.style.width = `${zoomPct}%`;
+    };
+
     document.getElementById("printBtn").onclick = () => window.print();
     document.getElementById("exportSvgBtn").onclick = () => {
       const svg = document.querySelector("#sheetOutput svg");
       if (!svg) return;
-      const blob = new Blob([svg.outerHTML], { type: "image/svg+xml" });
+      const clone = svg.cloneNode(true);
+      clone.querySelector("#playheadRect")?.remove();
+      clone.querySelector("#beatCursor")?.remove();
+      clone.querySelectorAll(".bar-hit").forEach((el) => el.remove());
+      const blob = new Blob([clone.outerHTML], { type: "image/svg+xml" });
       const url = URL.createObjectURL(blob);
       const a = document.createElement("a");
       a.href = url;
@@ -863,11 +1398,11 @@
     });
 
     ["trackSelect", "staffMode", "quantSelect", "splitSelect", "barsPerRow", "chordsToggle"].forEach((id) => {
-      document.getElementById(id).onchange = () => { stopPlayback(); renderSheet(); };
+      document.getElementById(id).onchange = () => { pausePlayback(); renderSheet(); };
     });
     document.getElementById("transposeSelect").onchange = (e) => {
       if (!parsedMidi) return;
-      stopPlayback();
+      pausePlayback();
       let diff = (parseInt(e.target.value, 10) - parsedMidi.keyPc + 12) % 12;
       if (diff > 6) diff -= 12;
       transposeSemi = diff;
@@ -875,8 +1410,17 @@
     };
     document.getElementById("bpmSlider").oninput = (e) => {
       document.getElementById("bpmVal").textContent = e.target.value;
-      if (parsedMidi) renderSheet();
+      updatePlayheadUI(currentBeat, false);
     };
+    window.addEventListener("keydown", (e) => {
+      if (e.code === "Space" && e.target.tagName !== "INPUT" && e.target.tagName !== "SELECT") {
+        e.preventDefault();
+        startPlayback();
+      }
+    });
+
+    // Auto-restore saved MIDI library & last opened song on startup
+    refreshLibrary();
   </script>
 </body>
 </html>
