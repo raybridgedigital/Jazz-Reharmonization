@@ -36,9 +36,6 @@
       align-items: center;
       justify-content: space-between;
       gap: 10px;
-      position: sticky;
-      top: 0;
-      z-index: 30;
     }
     .brand { display: flex; align-items: center; gap: 10px; }
     .brand h1 { font-size: 1.1rem; font-weight: 800; color: var(--accent); letter-spacing: 0.2px; }
@@ -111,18 +108,21 @@
       font-size: 0.74rem;
     }
 
-    /* Sticky Transport / Progress Bar */
+    /* Locked Sticky Transport / Progress Bar at very top */
     .transport-bar {
-      background: #141925;
+      background: rgba(20, 25, 37, 0.96);
+      backdrop-filter: blur(8px);
+      -webkit-backdrop-filter: blur(8px);
       border-bottom: 1px solid var(--border);
+      box-shadow: 0 4px 16px rgba(0, 0, 0, 0.35);
       padding: 10px 20px;
       display: none;
       align-items: center;
       gap: 12px;
       flex-wrap: wrap;
       position: sticky;
-      top: 56px;
-      z-index: 25;
+      top: 0;
+      z-index: 50;
     }
     .transport-bar.visible { display: flex; }
     .progress-wrap {
@@ -1005,7 +1005,10 @@
 
         if (autoScroll && isPlaying && br.row !== lastScrolledRow) {
           lastScrolledRow = br.row;
-          hl.scrollIntoView({ behavior: "smooth", block: "nearest" });
+          const barH = document.getElementById("transportBar").offsetHeight || 56;
+          const rect = hl.getBoundingClientRect();
+          const targetY = window.scrollY + rect.top - barH - 18;
+          window.scrollTo({ top: Math.max(0, targetY), behavior: "smooth" });
         }
       }
     }
