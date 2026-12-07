@@ -161,6 +161,25 @@
       padding: 18px;
       overflow-x: auto;
     }
+    .score-wrap {
+      background: var(--panel);
+      border: 1px solid var(--border);
+      border-radius: 12px;
+      padding: 14px 18px;
+      overflow-x: auto;
+    }
+    .score-wrap.hidden { display: none; }
+    .score-header {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      margin-bottom: 8px;
+      font-size: 0.8rem;
+      color: var(--muted);
+    }
+    .score-svg { display: block; width: 100%; height: auto; }
+    .score-bar { cursor: pointer; }
+    .score-bar:hover .bar-bg { fill: rgba(245, 158, 11, 0.12); }
     .piano {
       position: relative;
       display: flex;
@@ -239,6 +258,7 @@
       </div>
       <div class="controls">
         <button class="ctrl" id="toggleSidebarBtn" title="Hide or show song list">☰ Hide Songs</button>
+        <button class="ctrl" id="toggleScoreBtn" title="Show or hide music score">🎼 Hide Score</button>
         <button class="ctrl" id="fullscreenBtn" title="Toggle fullscreen mode">⛶ Fullscreen</button>
         <button class="ctrl" id="prevBtn">← Prev</button>
         <button class="ctrl" id="nextBtn">Next →</button>
@@ -267,6 +287,14 @@
 
     <div class="piano-wrap">
       <div id="piano" class="piano"></div>
+    </div>
+
+    <div id="scoreWrap" class="score-wrap">
+      <div class="score-header">
+        <span id="scoreLabel">Grand Staff Score — click any bar to play</span>
+        <span>Amber: RH Voicing • Blue: LH Bass • White: Melody</span>
+      </div>
+      <div id="scoreContainer"></div>
     </div>
 
     <div class="banner">
@@ -327,12 +355,22 @@
       while (bassM > 55 && Math.min(...rhMs) - bassM >= 12) { bassM -= 12; }
       while (Math.max(...rhMs) > 79) { rhMs = rhMs.map((m) => m - 12); }
 
+      const melody = ch.melody
+        ? ch.melody.map((n) => {
+            let mm = noteToMidi(n) + transposeSemi;
+            while (mm > 84) mm -= 12;
+            while (mm < 55) mm += 12;
+            return midiToNoteName(mm, useSharps);
+          })
+        : undefined;
+
       return {
         ...ch,
         orig: transposeSymbol(ch.orig, transposeSemi, useSharps),
         reharm: transposeSymbol(ch.reharm, transposeSemi, useSharps),
         bass: midiToNoteName(bassM, useSharps),
         rh: rhMs.map((m) => midiToNoteName(m, useSharps)),
+        melody,
       };
     }
     function populateKeySelect(song) {
@@ -673,6 +711,160 @@
       }).join("");
 
       buildPiano(ch.bass, ch.rh, ch.int);
+      buildScore(song, sec);
+    }
+
+    const LETTER_STEP = { C: 0, D: 1, E: 2, F: 3, G: 4, A: 5, B: 6 };
+    function parseStaffNote(noteName) {
+      const m = noteName.match(/^([A-G])([#b]?)(-?\d)$/);
+      if (!m) return { step: 30, acc: "" };
+      return {
+        step: parseInt(m[3], 10) * 7 + LETTER_STEP[m[1]],
+        acc: m[2] === "#" ? "♯" : m[2] === "b" ? "♭" : "",
+      };
+    }
+
+    function buildScore(song, sec) {
+      const container = document.getElementById("scoreContainer");
+      const chords = sec.chords.map((raw) => getTransposedChord(raw, song));
+      const perRow = 4;
+      const rows = Math.ceil(chords.length / perRow);
+      const clefW = 72;
+      const barW = 205;
+      const rowW = clefW + perRow * barW + 16;
+      const rowH = 178;
+      const totalH = rows * rowH + 8;
+      const trebleTopY = 48; // F5 (step 38) -> E4 (step 30) at +40
+      const trebleBotY = trebleTopY + 40;
+      const bassTopY = 114;  // A3 (step 26) -> G2 (step 18) at +40
+      const bassBotY = bassTopY + 40;
+      const [tsTop, tsBot] = (song.timeSig || "4/4").split("/");
+      const hasMelody = chords.some((c) => c.melody && c.melody.length);
+
+      document.getElementById("scoreLabel").textContent = hasMelody
+        ? "Lead Sheet & Grand Staff Score (Melody + Reharm Voicings) — click any bar to play"
+        : "Grand Staff Reharm Score (RH Voicings + LH Bass) — click any bar to play";
+
+      const parts = [`<svg class="score-svg" viewBox="0 0 ${rowW} ${totalH}" xmlns="http://www.w3.org/2000/svg">`];
+
+      for (let r = 0; r < rows; r++) {
+        const y0 = r * rowH;
+        const rowChords = chords.slice(r * perRow, (r + 1) * perRow);
+        const endX = clefW + rowChords.length * barW;
+
+        // Staff lines (5 treble, 5 bass)
+        for (let l = 0; l < 5; l++) {
+          const ty = y0 + trebleTopY + l * 10;
+          const by = y0 + bassTopY + l * 10;
+          parts.push(`<line x1="12" y1="${ty}" x2="${endX}" y2="${ty}" stroke="#475569" stroke-width="1"/>`);
+          parts.push(`<line x1="12" y1="${by}" x2="${endX}" y2="${by}" stroke="#475569" stroke-width="1"/>`);
+        }
+        // Left brace line
+        parts.push(`<line x1="12" y1="${y0 + trebleTopY}" x2="12" y2="${y0 + bassBotY}" stroke="#94a3b8" stroke-width="2.5"/>`);
+
+        // Clefs & Time Sig
+        parts.push(`<text x="18" y="${y0 + trebleTopY + 36}" fill="#cbd5e1" font-size="42" font-family="serif">𝄞</text>`);
+        parts.push(`<text x="20" y="${y0 + bassTopY + 30}" fill="#cbd5e1" font-size="32" font-family="serif">𝄢</text>`);
+        if (r === 0) {
+          parts.push(`<text x="52" y="${y0 + trebleTopY + 18}" fill="#94a3b8" font-size="16" font-weight="700" font-family="sans-serif">${tsTop}</text>`);
+          parts.push(`<text x="52" y="${y0 + trebleTopY + 36}" fill="#94a3b8" font-size="16" font-weight="700" font-family="sans-serif">${tsBot}</text>`);
+          parts.push(`<text x="52" y="${y0 + bassTopY + 18}" fill="#94a3b8" font-size="16" font-weight="700" font-family="sans-serif">${tsTop}</text>`);
+          parts.push(`<text x="52" y="${y0 + bassTopY + 36}" fill="#94a3b8" font-size="16" font-weight="700" font-family="sans-serif">${tsBot}</text>`);
+        }
+
+        // Draw each chord bar
+        rowChords.forEach((c, idxInRow) => {
+          const globalIdx = r * perRow + idxInRow;
+          const bx = clefW + idxInRow * barW;
+          const isActive = globalIdx === chordIdx;
+
+          parts.push(`<g class="score-bar" onclick="selectChord(${globalIdx}, true)">`);
+          parts.push(`<rect class="bar-bg" x="${bx + 2}" y="${y0 + 6}" width="${barW - 4}" height="${rowH - 14}" rx="8" fill="${isActive ? "rgba(245, 158, 11, 0.16)" : "transparent"}" stroke="${isActive ? "#f59e0b" : "none"}" stroke-width="1.2"/>`);
+
+          // Barline on right
+          parts.push(`<line x1="${bx + barW}" y1="${y0 + trebleTopY}" x2="${bx + barW}" y2="${y0 + bassBotY}" stroke="#475569" stroke-width="1.2"/>`);
+
+          // Chord symbol & bar number on top
+          parts.push(`<text x="${bx + 10}" y="${y0 + 22}" fill="${isActive ? "#fbbf24" : "#f8fafc"}" font-size="15" font-weight="800" font-family="-apple-system, sans-serif">${c.reharm}</text>`);
+          parts.push(`<text x="${bx + barW - 8}" y="${y0 + 21}" text-anchor="end" fill="#64748b" font-size="11" font-family="sans-serif">Bar ${c.bar}</text>`);
+
+          // LH Bass note on bass staff
+          const bassPos = parseStaffNote(c.bass);
+          const bassY = y0 + bassBotY - (bassPos.step - 18) * 5;
+          const bassX = bx + 36;
+          for (let ls = 16; ls >= bassPos.step; ls -= 2) {
+            const ly = y0 + bassBotY - (ls - 18) * 5;
+            parts.push(`<line x1="${bassX - 10}" y1="${ly}" x2="${bassX + 10}" y2="${ly}" stroke="#64748b" stroke-width="1"/>`);
+          }
+          for (let ls = 28; ls <= bassPos.step; ls += 2) {
+            const ly = y0 + bassBotY - (ls - 18) * 5;
+            parts.push(`<line x1="${bassX - 10}" y1="${ly}" x2="${bassX + 10}" y2="${ly}" stroke="#64748b" stroke-width="1"/>`);
+          }
+          if (bassPos.acc) {
+            parts.push(`<text x="${bassX - 16}" y="${bassY + 4}" fill="#38bdf8" font-size="13" font-family="serif">${bassPos.acc}</text>`);
+          }
+          parts.push(`<ellipse cx="${bassX}" cy="${bassY}" rx="6.2" ry="4.4" transform="rotate(-18 ${bassX} ${bassY})" fill="#38bdf8"/>`);
+
+          // RH Voicing chord on treble staff
+          const rhParsed = c.rh.map(parseStaffNote).sort((a, b) => a.step - b.step);
+          const rhBaseX = bx + 36;
+          let prevStep = -999, prevShifted = false;
+          rhParsed.forEach((p) => {
+            const shifted = (p.step - prevStep <= 1) && !prevShifted;
+            const nx = rhBaseX + (shifted ? 10 : 0);
+            const ny = y0 + trebleBotY - (p.step - 30) * 5;
+            for (let ls = 28; ls >= p.step; ls -= 2) {
+              const ly = y0 + trebleBotY - (ls - 30) * 5;
+              parts.push(`<line x1="${nx - 10}" y1="${ly}" x2="${nx + 10}" y2="${ly}" stroke="#64748b" stroke-width="1"/>`);
+            }
+            for (let ls = 40; ls <= p.step; ls += 2) {
+              const ly = y0 + trebleBotY - (ls - 30) * 5;
+              parts.push(`<line x1="${nx - 10}" y1="${ly}" x2="${nx + 10}" y2="${ly}" stroke="#64748b" stroke-width="1"/>`);
+            }
+            if (p.acc) {
+              parts.push(`<text x="${rhBaseX - 16}" y="${ny + 4}" fill="#fbbf24" font-size="12" font-family="serif">${p.acc}</text>`);
+            }
+            parts.push(`<ellipse cx="${nx}" cy="${ny}" rx="5.8" ry="4.1" transform="rotate(-18 ${nx} ${ny})" fill="#f59e0b" fill-opacity="${hasMelody ? "0.78" : "0.95"}"/>`);
+            prevStep = p.step;
+            prevShifted = shifted;
+          });
+
+          // Melody notes (for public-domain songs that include melody)
+          if (c.melody && c.melody.length) {
+            const count = c.melody.length;
+            const startX = bx + 78;
+            const availW = barW - 92;
+            c.melody.forEach((mn, mi) => {
+              const mp = parseStaffNote(mn);
+              const mx = startX + (count === 1 ? availW * 0.35 : (mi / (count - 1)) * availW);
+              const my = y0 + trebleBotY - (mp.step - 30) * 5;
+              for (let ls = 28; ls >= mp.step; ls -= 2) {
+                const ly = y0 + trebleBotY - (ls - 30) * 5;
+                parts.push(`<line x1="${mx - 9}" y1="${ly}" x2="${mx + 9}" y2="${ly}" stroke="#94a3b8" stroke-width="1"/>`);
+              }
+              for (let ls = 40; ls <= mp.step; ls += 2) {
+                const ly = y0 + trebleBotY - (ls - 30) * 5;
+                parts.push(`<line x1="${mx - 9}" y1="${ly}" x2="${mx + 9}" y2="${ly}" stroke="#94a3b8" stroke-width="1"/>`);
+              }
+              if (mp.acc) {
+                parts.push(`<text x="${mx - 14}" y="${my + 4}" fill="#ffffff" font-size="12" font-family="serif">${mp.acc}</text>`);
+              }
+              parts.push(`<ellipse cx="${mx}" cy="${my}" rx="5.2" ry="3.8" transform="rotate(-18 ${mx} ${my})" fill="#ffffff"/>`);
+              // Stem (up if below B4, down if B4 or above)
+              if (mp.step < 34) {
+                parts.push(`<line x1="${mx + 4.8}" y1="${my}" x2="${mx + 4.8}" y2="${my - 24}" stroke="#ffffff" stroke-width="1.3"/>`);
+              } else {
+                parts.push(`<line x1="${mx - 4.8}" y1="${my}" x2="${mx - 4.8}" y2="${my + 24}" stroke="#ffffff" stroke-width="1.3"/>`);
+              }
+            });
+          }
+
+          parts.push(`</g>`);
+        });
+      }
+
+      parts.push(`</svg>`);
+      container.innerHTML = parts.join("");
     }
 
     window.setFilter = (cat) => {
@@ -777,6 +969,10 @@
     document.getElementById("toggleSidebarBtn").onclick = () => {
       const hidden = document.body.classList.toggle("sidebar-hidden");
       document.getElementById("toggleSidebarBtn").textContent = hidden ? "☰ Show Songs" : "☰ Hide Songs";
+    };
+    document.getElementById("toggleScoreBtn").onclick = () => {
+      const hidden = document.getElementById("scoreWrap").classList.toggle("hidden");
+      document.getElementById("toggleScoreBtn").textContent = hidden ? "🎼 Show Score" : "🎼 Hide Score";
     };
     const fsBtn = document.getElementById("fullscreenBtn");
     function updateFsBtn() {
