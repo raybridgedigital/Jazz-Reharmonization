@@ -36,6 +36,7 @@
       max-height: 100vh;
       overflow-y: auto;
     }
+    body.sidebar-hidden aside { display: none; }
     aside h1 { font-size: 1.1rem; color: var(--accent); letter-spacing: 0.3px; }
     .filter-bar { display: flex; gap: 6px; }
     .filter-btn {
@@ -237,6 +238,8 @@
         <div id="songMeta" style="color: var(--muted); font-size: 0.88rem; margin-top: 2px;"></div>
       </div>
       <div class="controls">
+        <button class="ctrl" id="toggleSidebarBtn" title="Hide or show song list">☰ Hide Songs</button>
+        <button class="ctrl" id="fullscreenBtn" title="Toggle fullscreen mode">⛶ Fullscreen</button>
         <button class="ctrl" id="prevBtn">← Prev</button>
         <button class="ctrl" id="nextBtn">Next →</button>
         <button class="ctrl" id="playChordBtn">Play Chord</button>
@@ -770,6 +773,29 @@
       if (e.code === "ArrowLeft") document.getElementById("prevBtn").click();
       if (e.code === "Space") { e.preventDefault(); playCurrentSection(); }
     });
+
+    document.getElementById("toggleSidebarBtn").onclick = () => {
+      const hidden = document.body.classList.toggle("sidebar-hidden");
+      document.getElementById("toggleSidebarBtn").textContent = hidden ? "☰ Show Songs" : "☰ Hide Songs";
+    };
+    const fsBtn = document.getElementById("fullscreenBtn");
+    function updateFsBtn() {
+      const isFs = !!(document.fullscreenElement || document.webkitFullscreenElement);
+      fsBtn.textContent = isFs ? "✕ Exit Full" : "⛶ Fullscreen";
+    }
+    fsBtn.onclick = () => {
+      const isFs = !!(document.fullscreenElement || document.webkitFullscreenElement);
+      if (!isFs) {
+        const el = document.documentElement;
+        if (el.requestFullscreen) el.requestFullscreen();
+        else if (el.webkitRequestFullscreen) el.webkitRequestFullscreen();
+      } else {
+        if (document.exitFullscreen) document.exitFullscreen();
+        else if (document.webkitExitFullscreen) document.webkitExitFullscreen();
+      }
+    };
+    document.addEventListener("fullscreenchange", updateFsBtn);
+    document.addEventListener("webkitfullscreenchange", updateFsBtn);
 
     fetch("./songs.json?v=" + Date.now(), { cache: "no-store" })
       .then((r) => r.json())
