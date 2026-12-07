@@ -1,0 +1,1232 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Jazz Standards Theory Lab — Forms, Blueprints & Idioms</title>
+  <style>
+    :root {
+      --bg: #0f1117;
+      --panel: #161b26;
+      --card: #1e2433;
+      --border: #2c3448;
+      --text: #eef2f9;
+      --muted: #94a3b8;
+      --accent: #f59e0b;
+      --accent-soft: rgba(245, 158, 11, 0.14);
+      --bass: #38bdf8;
+      --rh: #f59e0b;
+      --done: #34d399;
+      --scale: #a78bfa;
+    }
+    * { box-sizing: border-box; margin: 0; padding: 0; }
+    body {
+      font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif;
+      background: var(--bg);
+      color: var(--text);
+      min-height: 100vh;
+      display: flex;
+      flex-direction: column;
+    }
+
+    /* Unified 4-App Top Navigation Bar */
+    .app-nav {
+      background: #0b0e14;
+      border-bottom: 1px solid var(--border);
+      padding: 10px 20px;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 12px;
+      flex-wrap: wrap;
+    }
+    .app-brand {
+      font-weight: 800;
+      font-size: 0.98rem;
+      color: var(--accent);
+      letter-spacing: 0.3px;
+      display: flex;
+      align-items: center;
+      gap: 8px;
+    }
+    .nav-pills {
+      display: flex;
+      gap: 6px;
+      background: var(--panel);
+      padding: 4px;
+      border-radius: 10px;
+      border: 1px solid var(--border);
+      flex-wrap: wrap;
+    }
+    .nav-pill {
+      text-decoration: none;
+      color: var(--muted);
+      font-size: 0.8rem;
+      font-weight: 700;
+      padding: 6px 12px;
+      border-radius: 7px;
+      transition: 0.15s;
+      white-space: nowrap;
+    }
+    .nav-pill:hover { color: var(--text); background: rgba(255,255,255,0.05); }
+    .nav-pill.active { background: var(--accent); color: #111; }
+
+    .layout { flex: 1; display: flex; min-height: calc(100vh - 54px); }
+
+    aside {
+      width: 305px;
+      background: var(--panel);
+      border-right: 1px solid var(--border);
+      padding: 16px 14px;
+      display: flex;
+      flex-direction: column;
+      gap: 14px;
+      flex-shrink: 0;
+      max-height: calc(100vh - 54px);
+      overflow-y: auto;
+    }
+    body.sidebar-hidden aside { display: none; }
+
+    .progress-box {
+      background: var(--card);
+      border: 1px solid var(--border);
+      border-radius: 10px;
+      padding: 11px 12px;
+    }
+    .progress-top { display: flex; justify-content: space-between; font-size: 0.78rem; color: var(--muted); margin-bottom: 6px; }
+    .progress-top strong { color: var(--done); }
+    .progress-track { height: 7px; background: #0f131d; border-radius: 99px; overflow: hidden; }
+    .progress-fill { height: 100%; background: var(--done); width: 0%; transition: 0.25s; }
+
+    .mod-group { display: flex; flex-direction: column; gap: 6px; }
+    .mod-title {
+      font-size: 0.72rem;
+      text-transform: uppercase;
+      letter-spacing: 0.7px;
+      color: var(--accent);
+      font-weight: 800;
+      padding: 4px 4px 2px;
+    }
+    .topic-btn {
+      text-align: left;
+      background: var(--card);
+      border: 1px solid var(--border);
+      color: var(--text);
+      padding: 9px 11px;
+      border-radius: 9px;
+      cursor: pointer;
+      transition: 0.15s;
+      display: flex;
+      flex-direction: column;
+      gap: 3px;
+    }
+    .topic-btn:hover { border-color: var(--accent); }
+    .topic-btn.active { border-color: var(--accent); background: #26221b; }
+    .topic-btn .t-top { display: flex; justify-content: space-between; align-items: center; gap: 6px; }
+    .topic-btn .t-name { font-weight: 600; font-size: 0.85rem; }
+    .topic-btn .t-meta { font-size: 0.72rem; color: var(--muted); }
+    .check-dot { color: var(--done); font-weight: 800; font-size: 0.82rem; }
+
+    main {
+      flex: 1;
+      padding: 22px 26px 36px;
+      display: flex;
+      flex-direction: column;
+      gap: 16px;
+      overflow-x: hidden;
+    }
+    .header-row {
+      display: flex;
+      flex-wrap: wrap;
+      justify-content: space-between;
+      align-items: flex-start;
+      gap: 12px;
+    }
+    .header-row h2 { font-size: 1.45rem; }
+    .badges { display: flex; gap: 6px; flex-wrap: wrap; margin-top: 6px; }
+    .badge-pill {
+      font-size: 0.72rem;
+      font-weight: 700;
+      padding: 3px 9px;
+      border-radius: 999px;
+      background: var(--card);
+      border: 1px solid var(--border);
+      color: var(--muted);
+    }
+    .badge-pill.inter { color: #38bdf8; border-color: rgba(56,189,248,0.35); }
+    .badge-pill.adv { color: #f59e0b; border-color: rgba(245,158,11,0.35); }
+    .badge-pill.tunes { color: #34d399; border-color: rgba(52,211,153,0.35); }
+
+    .controls { display: flex; align-items: center; gap: 8px; flex-wrap: wrap; }
+    button.ctrl, select.ctrl {
+      background: var(--card);
+      color: var(--text);
+      border: 1px solid var(--border);
+      padding: 7px 12px;
+      border-radius: 8px;
+      cursor: pointer;
+      font-weight: 600;
+      font-size: 0.82rem;
+    }
+    button.ctrl:hover, select.ctrl:hover { border-color: var(--accent); }
+    button.ctrl.primary { background: var(--accent); color: #111; border-color: var(--accent); }
+    button.ctrl.done-btn.completed { background: rgba(52,211,153,0.16); color: var(--done); border-color: var(--done); }
+
+    .info-grid {
+      display: grid;
+      grid-template-columns: 1.35fr 1fr;
+      gap: 14px;
+    }
+    .deep-grid {
+      display: grid;
+      grid-template-columns: repeat(3, 1fr);
+      gap: 12px;
+    }
+    .deep-card {
+      background: var(--panel);
+      border: 1px solid var(--border);
+      border-radius: 12px;
+      padding: 14px 16px;
+    }
+    .deep-card h4 {
+      font-size: 0.76rem;
+      text-transform: uppercase;
+      letter-spacing: 0.6px;
+      margin-bottom: 7px;
+      font-weight: 800;
+    }
+    .deep-card.why h4 { color: #38bdf8; }
+    .deep-card.solo h4 { color: #a78bfa; }
+    .deep-card.pro h4 { color: #34d399; }
+    .deep-card p { font-size: 0.85rem; line-height: 1.55; color: #cbd5e1; }
+    .box {
+      background: var(--panel);
+      border: 1px solid var(--border);
+      border-radius: 12px;
+      padding: 16px 18px;
+    }
+    .box h3 {
+      font-size: 0.8rem;
+      text-transform: uppercase;
+      letter-spacing: 0.6px;
+      color: var(--accent);
+      margin-bottom: 8px;
+    }
+    .box p { font-size: 0.91rem; line-height: 1.55; color: #dbe3f0; }
+    .roman-bar {
+      margin-top: 10px;
+      background: var(--card);
+      border-left: 3px solid var(--accent);
+      padding: 9px 12px;
+      border-radius: 6px;
+      font-family: ui-monospace, SFMono-Regular, Menlo, monospace;
+      font-size: 0.84rem;
+      color: #fde68a;
+    }
+    .standards-list {
+      margin-top: 10px;
+      font-size: 0.8rem;
+      color: #a7f3d0;
+    }
+    .tips-list { list-style: none; display: flex; flex-direction: column; gap: 7px; }
+    .tips-list li { font-size: 0.85rem; color: #cbd5e1; line-height: 1.45; padding-left: 16px; position: relative; }
+    .tips-list li::before { content: "▸"; position: absolute; left: 0; color: var(--accent); }
+
+    .drill-bar {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      flex-wrap: wrap;
+      gap: 10px;
+    }
+    .drill-bar h3 { font-size: 0.92rem; color: var(--text); }
+    .chord-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fill, minmax(170px, 1fr));
+      gap: 10px;
+    }
+    .chord-card {
+      background: var(--card);
+      border: 1px solid var(--border);
+      border-radius: 10px;
+      padding: 11px 13px;
+      cursor: pointer;
+      transition: 0.15s;
+    }
+    .chord-card:hover { border-color: var(--accent); }
+    .chord-card.active { border-color: var(--accent); background: #272219; box-shadow: 0 0 0 1px var(--accent); }
+    .chord-card .top { display: flex; justify-content: space-between; font-size: 0.72rem; color: var(--muted); }
+    .chord-card .roman { color: #93c5fd; font-weight: 700; }
+    .chord-card .name { font-size: 1.15rem; font-weight: 700; margin-top: 5px; }
+    .chord-card .scale { font-size: 0.73rem; color: var(--scale); margin-top: 4px; font-weight: 600; }
+
+    .piano-wrap {
+      background: var(--panel);
+      border: 1px solid var(--border);
+      border-radius: 12px;
+      padding: 16px;
+      overflow-x: auto;
+    }
+    .piano {
+      position: relative;
+      display: flex;
+      height: 168px;
+      width: max-content;
+      margin: 0 auto;
+      user-select: none;
+    }
+    .key-white {
+      width: 42px; height: 168px; background: #f8fafc; border: 1px solid #cbd5e1;
+      border-radius: 0 0 6px 6px; position: relative; cursor: pointer;
+      display: flex; flex-direction: column; justify-content: flex-end; align-items: center;
+      padding-bottom: 8px; color: #475569; font-size: 0.7rem; font-weight: 700;
+    }
+    .key-black {
+      width: 28px; height: 106px; background: #1e293b; border: 1px solid #0f172a;
+      border-radius: 0 0 5px 5px; position: absolute; top: 0; z-index: 2; cursor: pointer;
+      display: flex; flex-direction: column; justify-content: flex-end; align-items: center;
+      padding-bottom: 6px; color: #e2e8f0; font-size: 0.64rem; font-weight: 700;
+    }
+    .key-white.lh, .key-black.lh { background: var(--bass); color: #082f49; }
+    .key-white.rh, .key-black.rh { background: var(--rh); color: #1c1917; }
+    .badge { font-size: 0.63rem; background: rgba(0,0,0,0.22); padding: 1px 4px; border-radius: 4px; margin-bottom: 2px; }
+
+    .active-detail {
+      background: var(--panel);
+      border: 1px solid var(--border);
+      border-radius: 12px;
+      padding: 13px 18px;
+      display: flex;
+      flex-wrap: wrap;
+      justify-content: space-between;
+      align-items: center;
+      gap: 10px;
+    }
+    .active-detail .note-line { font-family: ui-monospace, SFMono-Regular, Menlo, monospace; font-size: 0.86rem; color: var(--muted); }
+    .active-detail .tip-line { font-size: 0.9rem; color: #dbeafe; }
+
+    @media (max-width: 900px) {
+      .info-grid, .deep-grid { grid-template-columns: 1fr; }
+      .layout { flex-direction: column; }
+      aside { width: 100%; max-height: 250px; border-right: none; border-bottom: 1px solid var(--border); }
+    }
+  </style>
+</head>
+<body>
+  <nav class="app-nav">
+    <div class="app-brand">🎹 Jazz Piano Studio</div>
+    <div class="nav-pills">
+      <a class="nav-pill" href="./index.html">🎵 Reharm Songbook</a>
+      <a class="nav-pill" href="./jazz-theory.html">🎓 Jazz Theory Course</a>
+      <a class="nav-pill active" href="./jazz-standards.html">🏛️ Standards Lab</a>
+      <a class="nav-pill" href="./midi-to-sheet.html">🎼 MIDI → Sheet</a>
+    </div>
+  </nav>
+
+  <div class="layout">
+    <aside>
+      <div class="progress-box">
+        <div class="progress-top">
+          <span>Standards Mastery</span>
+          <strong id="progressText">0 / 14</strong>
+        </div>
+        <div class="progress-track"><div id="progressFill" class="progress-fill"></div></div>
+      </div>
+      <div id="topicList"></div>
+    </aside>
+
+    <main>
+      <div class="header-row">
+        <div>
+          <h2 id="topicTitle">—</h2>
+          <div id="topicBadges" class="badges"></div>
+        </div>
+        <div class="controls">
+          <button class="ctrl" id="toggleSidebarBtn">☰ Hide Topics</button>
+          <button class="ctrl" id="prevTopicBtn">← Prev</button>
+          <button class="ctrl" id="nextTopicBtn">Next →</button>
+          <button class="ctrl done-btn" id="completeBtn">✓ Mastered</button>
+          <button class="ctrl" id="fsBtn">⛶ Fullscreen</button>
+        </div>
+      </div>
+
+      <div class="info-grid">
+        <div class="box">
+          <h3>Harmonic Architecture</h3>
+          <p id="topicExplain"></p>
+          <div id="topicRoman" class="roman-bar"></div>
+          <div id="topicStandards" class="standards-list"></div>
+        </div>
+        <div class="box">
+          <h3>Session Pianist Checklist</h3>
+          <ul id="topicTips" class="tips-list"></ul>
+        </div>
+      </div>
+
+      <div class="deep-grid">
+        <div class="deep-card why">
+          <h4>⚙ Why It Works (Harmony & Voice Leading)</h4>
+          <p id="deepWhy"></p>
+        </div>
+        <div class="deep-card solo">
+          <h4>🎷 Soloing & Scale Strategy</h4>
+          <p id="deepSolo"></p>
+        </div>
+        <div class="deep-card pro">
+          <h4>🚀 Pro Upgrades & Common Pitfalls</h4>
+          <p id="deepPro"></p>
+        </div>
+      </div>
+
+      <div class="drill-bar">
+        <h3 id="drillTitle">Playable Blueprint</h3>
+        <div class="controls">
+          <select id="soundSelect" class="ctrl" title="Instrument sound">
+            <option value="grand" selected>Grand Piano (Real)</option>
+            <option value="piano">Soft Jazz Piano</option>
+            <option value="rhodes">Rhodes EP</option>
+          </select>
+          <span id="soundStatus" style="font-size:0.74rem;color:var(--accent);"></span>
+          <select id="keySelect" class="ctrl" title="Transpose blueprint to any key"></select>
+          <button class="ctrl" id="circleBtn" title="Advance around Circle of 4ths">↻ Next Key (4ths)</button>
+          <button class="ctrl" id="playChordBtn">Play Bar</button>
+          <button class="ctrl primary" id="playLoopBtn">▶ Play Blueprint</button>
+        </div>
+      </div>
+
+      <div id="chordGrid" class="chord-grid"></div>
+
+      <div class="piano-wrap">
+        <div id="piano" class="piano"></div>
+      </div>
+
+      <div class="active-detail">
+        <div id="activeTip" class="tip-line"></div>
+        <div id="activeNotes" class="note-line"></div>
+      </div>
+    </main>
+  </div>
+
+  <script>
+    const NOTE_MAP = { C:0,"C#":1,Db:1,D:2,"D#":3,Eb:3,E:4,F:5,"F#":6,Gb:6,G:7,"G#":8,Ab:8,A:9,"A#":10,Bb:10,B:11 };
+    const PC_FLAT  = ["C","Db","D","Eb","E","F","Gb","G","Ab","A","Bb","B"];
+    const PC_SHARP = ["C","C#","D","D#","E","F","F#","G","G#","A","A#","B"];
+    const SHARP_PCS = new Set([7, 2, 9, 4, 11]);
+
+    // =================== 5-MODULE JAZZ STANDARDS THEORY LAB (14 BLUEPRINTS) ===================
+    const MODULES = [
+      {
+        title: "Module 1 • Core Standard Forms & Blues",
+        topics: [
+          {
+            id: "std-jazz-blues",
+            title: "1. 12-Bar Jazz Blues (Bebop Blueprint)",
+            level: "Intermediate",
+            standards: "Billie's Bounce • Now's the Time • Tenor Madness • Au Privave • Straight, No Chaser",
+            explain: "The #1 jam-session form in jazz. Unlike a 3-chord rock blues, the Jazz Blues adds a Quick-IV in bar 2, a passing #IV°7 in bar 6, a VI7 turnaround into ii–V in bars 8–10, and a I–VI–ii–V turnaround in bars 11–12.",
+            roman: "I7 | IV7 | I7 | v7–I7 | IV7 | #IV°7 | I7 | VI7alt | ii7 | V7 | I7–VI7 | ii7–V7",
+            tips: [
+              "Learn this in F and Bb FIRST — 80% of live jazz blues calls happen in F or Bb.",
+              "Bar 4 turns I7 into a ii–V leading to IV (Cm7 → F7 into Bb7 in key of F).",
+              "In bar 6, #IV°7 (B°7 in F) simply raises the bass of IV7 by a half-step while keeping the upper guide tones!"
+            ],
+            drillName: "12-Bar Jazz Blues (Key of F)",
+            baseKeyPc: 5,
+            bpm: 120,
+            steps: [
+              { bar: "Bar 1", roman: "I13", name: "F13", scale: "F Mixolydian / Blues", bass: "F2", rh: ["A3","D4","Eb4","G4"], int: ["3","13","b7","9"], tip: "Rootless F13 — bright bluesy opener", beats: 4 },
+              { bar: "Bar 2", roman: "IV9", name: "Bb9", scale: "Bb Mixolydian", bass: "Bb2", rh: ["Ab3","C4","D4","F4"], int: ["b7","9","3","5"], tip: "Quick-IV change in bar 2", beats: 4 },
+              { bar: "Bar 3", roman: "I13", name: "F13", scale: "F Mixolydian", bass: "F2", rh: ["A3","D4","Eb4","G4"], int: ["3","13","b7","9"], tip: "Return to tonic F13", beats: 4 },
+              { bar: "Bar 4", roman: "v9 → I7alt", name: "Cm9 → F7alt", scale: "C Dorian / F Altered", bass: "C3", rh: ["Bb3","D4","Eb4","G4"], int: ["b7","9","b3","5"], tip: "Secondary ii–V launching into IV", beats: 4 },
+              { bar: "Bar 5", roman: "IV13", name: "Bb13", scale: "Bb Mixolydian", bass: "Bb2", rh: ["Ab3","C4","D4","G4"], int: ["b7","9","3","13"], tip: "Main IV chord arrival", beats: 4 },
+              { bar: "Bar 6", roman: "#IV°7", name: "Bdim7", scale: "B Whole-Half Dim", bass: "B2", rh: ["Ab3","B3","D4","F4"], int: ["bb7","1","b3","b5"], tip: "Half-step bass climb Bb→B→C!", beats: 4 },
+              { bar: "Bar 7", roman: "I13/5", name: "F13 / C", scale: "F Mixolydian", bass: "C3", rh: ["A3","D4","Eb4","G4"], int: ["3","13","b7","9"], tip: "Bass walks smoothly onto C", beats: 4 },
+              { bar: "Bar 8", roman: "VI7alt", name: "D7(b9, b13)", scale: "D Altered", bass: "D2", rh: ["F#3","Bb3","C4","Eb4"], int: ["3","b13","b7","b9"], tip: "Altered VI7 pulls strongly to Gm7", beats: 4 },
+              { bar: "Bar 9", roman: "ii9", name: "Gm9", scale: "G Dorian", bass: "G2", rh: ["F3","A3","Bb3","D4"], int: ["b7","9","b3","5"], tip: "Classic ii–V cadence starts", beats: 4 },
+              { bar: "Bar 10", roman: "V13(b9)", name: "C13(b9)", scale: "C Half-Whole Dim", bass: "C3", rh: ["E3","A3","Bb3","Db4"], int: ["3","13","b7","b9"], tip: "A major triad over C–Bb!", beats: 4 },
+              { bar: "Bar 11–12", roman: "I–VI–ii–V", name: "F13 → C7alt", scale: "Turnaround", bass: "C3", rh: ["E3","Ab3","Bb3","Eb4"], int: ["3","b13","b7","#9"], tip: "Punchy altered V7 loops back to Bar 1", beats: 4 }
+            ]
+          },
+          {
+            id: "std-minor-blues",
+            title: "2. 12-Bar Minor Jazz Blues",
+            level: "Intermediate",
+            standards: "Mr. P.C. • Equinox • Footprints • Stolen Moments • Blue Train",
+            explain: "Dark, soulful, and deeply modern. The Minor Blues sits on a minor tonic (i) for 4 bars, moves to minor iv in bar 5, and uses the signature bVI7 → V7alt turnaround in bars 9–10 instead of a major ii–V.",
+            roman: "im9 (4 bars) | ivm9 (2 bars) | im9 (2 bars) | bVI13 | V7alt | im9 | iiø7–V7alt",
+            tips: [
+              "Over bVI13 (Ab13 in C minor), play Ab Lydian Dominant — it shares the exact notes of Eb melodic minor!",
+              "Keep a dark quartal or m11 voicing on Cm and Fm to avoid sounding too 'classical'."
+            ],
+            drillName: "Minor Jazz Blues (Key of C Minor)",
+            baseKeyPc: 0,
+            bpm: 112,
+            steps: [
+              { bar: "Bars 1–4", roman: "im11", name: "Cm11", scale: "C Dorian / C Blues", bass: "C2", rh: ["Bb3","D4","Eb4","F4"], int: ["b7","9","b3","11"], tip: "Dark minor tonic vamp", beats: 4 },
+              { bar: "Bars 5–6", roman: "ivm11", name: "Fm11", scale: "F Dorian", bass: "F2", rh: ["Eb3","G3","Ab3","Bb3"], int: ["b7","9","b3","11"], tip: "Minor subdominant shift", beats: 4 },
+              { bar: "Bars 7–8", roman: "im9", name: "Cm9", scale: "C Dorian", bass: "C2", rh: ["Bb3","D4","Eb4","G4"], int: ["b7","9","b3","5"], tip: "Return home before climax", beats: 4 },
+              { bar: "Bar 9", roman: "bVI13#11", name: "Ab13(#11)", scale: "Ab Lydian Dominant", bass: "Ab2", rh: ["Gb3","Bb3","C4","D4"], int: ["b7","9","3","#11"], tip: "Signature Minor Blues bVI7!", beats: 4 },
+              { bar: "Bar 10", roman: "V7alt", name: "G7(b9, b13)", scale: "G Altered", bass: "G2", rh: ["F3","Ab3","B3","Eb4"], int: ["b7","b9","3","b13"], tip: "Half-step drop Ab→G in bass", beats: 4 },
+              { bar: "Bar 11", roman: "im9", name: "Cm9", scale: "C Dorian", bass: "C2", rh: ["Eb3","G3","Bb3","D4"], int: ["b3","5","b7","9"], tip: "Home resolution", beats: 4 },
+              { bar: "Bar 12", roman: "iiø7–V7alt", name: "Dm7b5 → G7alt", scale: "D Locrian ♮2 / G Alt", bass: "D2", rh: ["C3","F3","G3","Ab3"], int: ["b7","b3","11","b5"], tip: "Minor ii–V turnaround to Bar 1", beats: 4 }
+            ]
+          },
+          {
+            id: "std-rhythm-a",
+            title: "3. Rhythm Changes — A Section (Bebop Engine)",
+            level: "Intermediate",
+            standards: "I Got Rhythm • Oleo • Anthropology • Moose the Mooche • Cottontail",
+            explain: "After the Blues, 'Rhythm Changes' (32-bar AABA in Bb) is the second most called form in jazz history. The A section is a rapid 2-chords-per-bar turnaround cycle followed by a quick tonicization of IV.",
+            roman: "I–vi | ii–V | iii–VI | ii–V | I–I7 | IV–#IV°7 | I–V | I",
+            tips: [
+              "At fast tempos (180+ BPM), don't panic on every chord — you can solo with Bb Major Pentatonic or Bb Bebop over Bars 1–4!",
+              "Play crisp, short rootless comping hits so the bass and drums have room to breathe."
+            ],
+            drillName: "Rhythm Changes A Section (Key of Bb)",
+            baseKeyPc: 10,
+            bpm: 138,
+            steps: [
+              { bar: "1a", roman: "Imaj9", name: "Bbmaj9", scale: "Bb Ionian", bass: "Bb2", rh: ["A3","C4","D4","F4"], int: ["7","9","3","5"], tip: "Fast turnaround begins", beats: 2 },
+              { bar: "1b", roman: "vi9", name: "G7(b9, b13)", scale: "G Altered", bass: "G2", rh: ["F3","Ab3","B3","Eb4"], int: ["b7","b9","3","b13"], tip: "Dominant VI7 adds bebop drive", beats: 2 },
+              { bar: "2a", roman: "ii9", name: "Cm9", scale: "C Dorian", bass: "C3", rh: ["Bb3","D4","Eb4","G4"], int: ["b7","9","b3","5"], tip: "Quick ii–V", beats: 2 },
+              { bar: "2b", roman: "V13", name: "F13", scale: "F Mixolydian", bass: "F2", rh: ["A3","D4","Eb4","G4"], int: ["3","13","b7","9"], tip: "Resolves deceptively to iii", beats: 2 },
+              { bar: "3a", roman: "iii11", name: "Dm11", scale: "D Phrygian / Dorian", bass: "D2", rh: ["C3","E3","F3","G3"], int: ["b7","9","b3","11"], tip: "iii substitutes for I", beats: 2 },
+              { bar: "3b", roman: "bIII13", name: "Db13", scale: "Db Lydian Dom", bass: "Db2", rh: ["B2","Eb3","F3","Bb3"], int: ["b7","9","3","13"], tip: "Tritone sub of G7!", beats: 2 },
+              { bar: "5", roman: "I7 → IV", name: "Bb13 → Ebmaj9", scale: "Bb Mixo → Eb Lydian", bass: "Eb2", rh: ["G3","Bb3","D4","F4"], int: ["3","5","7","9"], tip: "Bar 5–6 lift to IV + #IV°7", beats: 4 },
+              { bar: "7–8", roman: "ii–V–I", name: "Cm9 → F13 → Bbmaj9", scale: "Bb Major", bass: "Bb2", rh: ["D3","G3","A3","C4"], int: ["3","13","7","9"], tip: "Clean A-section cadence", beats: 4 }
+            ]
+          },
+          {
+            id: "std-rhythm-b",
+            title: "4. Rhythm Changes — B Section (Dominant Cycle Bridge)",
+            level: "Intermediate",
+            standards: "I Got Rhythm • Oleo • Lester Leaps In • Satin Doll (bridge feel)",
+            explain: "The Rhythm Changes bridge is pure Circle-of-Fourths dominant momentum: 4 dominant 7th chords (III7 → VI7 → II7 → V7), each lasting 2 bars. Pros often split each 2-bar dominant into its own ii–V or tritone sub!",
+            roman: "III7 (2 bars) → VI7 (2 bars) → II7 (2 bars) → V7 (2 bars)",
+            tips: [
+              "In Bb, the cycle is D7 → G7 → C7 → F7 — notice how each chord's 3rd drops a half-step to become the next chord's b7!",
+              "Upgrade any 2-bar dominant by inserting its relative ii7 on bar 1 (e.g. Am7→D7, Dm7→G7, Gm7→C7, Cm7→F7)."
+            ],
+            drillName: "Rhythm Changes Bridge (Key of Bb)",
+            baseKeyPc: 10,
+            bpm: 132,
+            steps: [
+              { bar: "17–18", roman: "III13", name: "D13", scale: "D Mixolydian", bass: "D2", rh: ["F#3","B3","C4","E4"], int: ["3","13","b7","9"], tip: "F# (3) & C (b7) tritone", beats: 4 },
+              { bar: "19–20", roman: "VI13", name: "G13", scale: "G Mixolydian", bass: "G2", rh: ["F3","A3","B3","E4"], int: ["b7","9","3","13"], tip: "F#→F, C→B — effortless half-step drop!", beats: 4 },
+              { bar: "21–22", roman: "II13", name: "C13", scale: "C Mixolydian", bass: "C3", rh: ["E3","A3","Bb3","D4"], int: ["3","13","b7","9"], tip: "F→E, B→Bb — same smooth glide!", beats: 4 },
+              { bar: "23–24", roman: "V13(b9)", name: "F13(b9)", scale: "F Half-Whole Dim", bass: "F2", rh: ["Eb3","Gb3","A3","D4"], int: ["b7","b9","3","13"], tip: "D major triad over F–Eb sets up final A!", beats: 4 }
+            ]
+          }
+        ]
+      },
+      {
+        title: "Module 2 • Universal Turnarounds & Passing Chords",
+        topics: [
+          {
+            id: "std-dameron",
+            title: "5. The Tadd Dameron Turnaround (I – bIII – bVI – bII)",
+            level: "Advanced",
+            standards: "Lady Bird • Half Nelson • Blue Moon • Any I–VI–ii–V Ending",
+            explain: "One of the slickest substitutions in jazz: take a plain I–VI–ii–V turnaround and replace the last three chords with major 7th or dominant 9th chords a minor 3rd apart (bIIImaj9 → bVImaj9 → bIImaj9 → Imaj9).",
+            roman: "Imaj9 → bIIImaj9 → bVImaj9 → bIImaj9 → Imaj9",
+            tips: [
+              "Works at the end of ANY major standard instead of a boring C–Am–Dm–G7.",
+              "You can play all four as lush maj9 chords (Lady Bird) OR make the last three dominant 13(#11) chords for extra grit!"
+            ],
+            drillName: "Tadd Dameron Turnaround (Key of C)",
+            baseKeyPc: 0,
+            bpm: 100,
+            steps: [
+              { bar: "1a", roman: "Imaj9", name: "Cmaj9", scale: "C Ionian", bass: "C2", rh: ["E3","G3","B3","D4"], int: ["3","5","7","9"], tip: "Start on home I", beats: 2 },
+              { bar: "1b", roman: "bIIImaj9", name: "Ebmaj9", scale: "Eb Lydian", bass: "Eb2", rh: ["G3","Bb3","D4","F4"], int: ["3","5","7","9"], tip: "Jump up a minor 3rd — bright surprise!", beats: 2 },
+              { bar: "2a", roman: "bVImaj9", name: "Abmaj9", scale: "Ab Lydian", bass: "Ab2", rh: ["G3","Bb3","C4","Eb4"], int: ["7","9","3","5"], tip: "Cycle of 4ths from Eb", beats: 2 },
+              { bar: "2b", roman: "bIImaj9", name: "Dbmaj9(#11)", scale: "Db Lydian", bass: "Db2", rh: ["F3","G3","C4","Eb4"], int: ["3","#11","7","9"], tip: "Half-step above C — slides home!", beats: 2 },
+              { bar: "3", roman: "Imaj13", name: "Cmaj13", scale: "C Lydian", bass: "C2", rh: ["E3","A3","B3","D4"], int: ["3","13","7","9"], tip: "Velvet resolution to I", beats: 4 }
+            ]
+          },
+          {
+            id: "std-passing-dim",
+            title: "6. Ascending Passing Diminished Chords (I – #I° – ii – #II° – iii)",
+            level: "Intermediate",
+            standards: "Ain't Misbehavin' • Joy Spring • Have Yourself a Merry Little Christmas • Cherokee",
+            explain: "Diminished 7th chords are the glue of Great American Songbook harmony. Placing a #I°7 between I and ii (and #II°7 between ii and iii) creates a climbing chromatic bass line where every diminished chord acts as a rootless V7(b9)!",
+            roman: "Imaj7 → #I°7 (= VI7b9) → ii7 → #II°7 (= VII7b9) → iii7",
+            tips: [
+              "Think of C#dim7 as simply A7(b9) without the A! That's why it pulls magnetically into Dm7.",
+              "Because diminished 7th chords are symmetrical (stacked minor 3rds), there are only 3 unique diminished chords in all of music!"
+            ],
+            drillName: "Chromatic Diminished Climb (Key of C)",
+            baseKeyPc: 0,
+            bpm: 96,
+            steps: [
+              { bar: "1a", roman: "Imaj9", name: "Cmaj9", scale: "C Ionian", bass: "C2", rh: ["E3","G3","B3","D4"], int: ["3","5","7","9"], tip: "Bass starts on C", beats: 2 },
+              { bar: "1b", roman: "#I°7", name: "C#dim7", scale: "C# Whole-Half Dim", bass: "C#2", rh: ["E3","G3","Bb3","C#4"], int: ["b3","b5","bb7","1"], tip: "Secretly A7(b9) over C# bass!", beats: 2 },
+              { bar: "2a", roman: "ii9", name: "Dm9", scale: "D Dorian", bass: "D2", rh: ["F3","A3","C4","E4"], int: ["b3","5","b7","9"], tip: "Resolves cleanly up to D", beats: 2 },
+              { bar: "2b", roman: "#II°7", name: "D#dim7", scale: "D# Whole-Half Dim", bass: "D#2", rh: ["F#3","A3","C4","D#4"], int: ["b3","b5","bb7","1"], tip: "Secretly B7(b9) over D# bass!", beats: 2 },
+              { bar: "3", roman: "iii11", name: "Em11", scale: "E Phrygian / Dorian", bass: "E2", rh: ["D3","F#3","G3","A3"], int: ["b7","9","b3","11"], tip: "Lands smoothly on E!", beats: 4 }
+            ]
+          },
+          {
+            id: "std-tag-ending",
+            title: "7. Classic Jazz Tag Ending (3x Repeat + Basie Closer)",
+            level: "Intermediate",
+            standards: "Autumn Leaves • Take the 'A' Train • Fly Me to the Moon • Satin Doll",
+            explain: "When a jazz group finishes a standard, instead of stopping abruptly on the last I chord, they 'tag' the final phrase 3 times using deceptive iii–VI–ii–V loops before landing on a crisp bII9#11 → I6/9 (or Basie's famous high-register chime).",
+            roman: "iii7 → bIII13 → ii7 → bII9(#11) → Imaj13(#11)",
+            tips: [
+              "On the first two repeats, avoid I by going to iii7 (Em11 in C) so the harmony keeps floating.",
+              "On the 3rd and final time, slow down on Db9(#11) and resolve softly to Cmaj13(#11)."
+            ],
+            drillName: "3x Deceptive Tag Ending (Key of C)",
+            baseKeyPc: 0,
+            bpm: 88,
+            steps: [
+              { bar: "Tag 1", roman: "iii11", name: "Em11", scale: "E Dorian", bass: "E2", rh: ["D3","F#3","G3","A3"], int: ["b7","9","b3","11"], tip: "Deceptive iii keeps the ending alive", beats: 2 },
+              { bar: "Tag 2", roman: "bIII13", name: "Eb13", scale: "Eb Lydian Dom", bass: "Eb2", rh: ["Db3","F3","G3","C4"], int: ["b7","9","3","13"], tip: "Tritone sub of A7", beats: 2 },
+              { bar: "Tag 3", roman: "ii11", name: "Dm11", scale: "D Dorian", bass: "D2", rh: ["C3","E3","F3","G3"], int: ["b7","9","b3","11"], tip: "Chromatic bass: E→Eb→D→Db", beats: 2 },
+              { bar: "Tag 4", roman: "bII9#11", name: "Db9(#11)", scale: "Db Lydian Dom", bass: "Db2", rh: ["B2","Eb3","F3","G3"], int: ["b7","9","3","#11"], tip: "Hold with ritardando!", beats: 2 },
+              { bar: "Final", roman: "Imaj13#11", name: "Cmaj13(#11)", scale: "C Lydian", bass: "C2", rh: ["E3","F#3","A3","B3"], int: ["3","#11","13","7"], tip: "Sparkling Lydian final chord", beats: 4 }
+            ]
+          }
+        ]
+      },
+      {
+        title: "Module 3 • Real Book Modulations & Borrowed Chords",
+        topics: [
+          {
+            id: "std-cycle-fourths",
+            title: "8. Diatonic Cycle of Fourths (All The Things / Autumn Leaves)",
+            level: "Intermediate",
+            standards: "Autumn Leaves • All the Things You Are • Fly Me to the Moon • I Will Survive",
+            explain: "The backbone of jazz harmony: roots moving continuously up a 4th (down a 5th) through the entire key — vi → ii → V → I → IV → viiø7 → III7 → vi. Notice how it seamlessly bridges Relative Major and Relative Minor!",
+            roman: "vi7 → ii7 → V7 → Imaj7 → IVmaj7 → viiø7 → III7alt → vi",
+            tips: [
+              "In any standard, spot the 4-bar Major ii–V–I–IV followed immediately by the 4-bar Minor iiø–V7alt–i.",
+              "One single parent scale (C Major / A Minor) covers bars 1–6; only bar 7 (E7alt) requires switching to A harmonic minor / E altered!"
+            ],
+            drillName: "Full Diatonic Cycle (C Major / A Minor)",
+            baseKeyPc: 0,
+            bpm: 108,
+            steps: [
+              { bar: "1", roman: "vi9", name: "Am9", scale: "A Aeolian", bass: "A2", rh: ["G3","B3","C4","E4"], int: ["b7","9","b3","5"], tip: "Starts the 4ths cycle", beats: 4 },
+              { bar: "2", roman: "ii9", name: "Dm9", scale: "D Dorian", bass: "D2", rh: ["F3","A3","C4","E4"], int: ["b3","5","b7","9"], tip: "A→D up a 4th", beats: 4 },
+              { bar: "3", roman: "V13", name: "G13", scale: "G Mixolydian", bass: "G2", rh: ["F3","A3","B3","E4"], int: ["b7","9","3","13"], tip: "D→G up a 4th", beats: 4 },
+              { bar: "4", roman: "Imaj9", name: "Cmaj9", scale: "C Ionian", bass: "C2", rh: ["E3","G3","B3","D4"], int: ["3","5","7","9"], tip: "G→C up a 4th", beats: 4 },
+              { bar: "5", roman: "IVmaj9#11", name: "Fmaj9(#11)", scale: "F Lydian", bass: "F2", rh: ["E3","G3","A3","B3"], int: ["7","9","3","#11"], tip: "C→F up a 4th (Lydian IV)", beats: 4 },
+              { bar: "6", roman: "viiø7", name: "Bm11(b5)", scale: "B Locrian ♮2", bass: "B2", rh: ["A3","D4","E4","F4"], int: ["b7","b3","11","b5"], tip: "Tritone jump F→B pivots to Minor!", beats: 4 },
+              { bar: "7", roman: "III7alt", name: "E7(b9, b13)", scale: "E Altered", bass: "E2", rh: ["G#3","C4","D4","F4"], int: ["3","b13","b7","b9"], tip: "Pulls darkly back to Am", beats: 4 },
+              { bar: "8", roman: "vi9", name: "Am9", scale: "A Dorian / Mel. Min", bass: "A2", rh: ["G3","B3","C4","E4"], int: ["b7","9","b3","5"], tip: "Cycle complete!", beats: 4 }
+            ]
+          },
+          {
+            id: "std-bridge-mod",
+            title: "9. Half-Step & Major-3rd Bridge Modulations",
+            level: "Advanced",
+            standards: "Body and Soul • The Girl from Ipanema • Cherokee • Have You Met Miss Jones",
+            explain: "To create breathtaking contrast in the B section (bridge), classic jazz composers shift the key center abruptly UP a half-step (Body and Soul: Db → D; Ipanema: F → Gb) or cycle through distant keys a major 3rd apart (Have You Met Miss Jones).",
+            roman: "Home I (F)  ⟶  bIImaj7 (Gb) → bV7 (B13) → #im7 (F#m11) → VI7 (D13)",
+            tips: [
+              "Don't get thrown by sharp-to-flat enharmonic shifts (Gb major = F# minor) — think of the sound, not just the spelling.",
+              "Notice how every distant bridge uses a familiar ii–V chain to steer you seamlessly back home to Bar 25!"
+            ],
+            drillName: "Half-Step Bridge Modulation (F → Gb → F#m → Gm)",
+            baseKeyPc: 5,
+            bpm: 110,
+            steps: [
+              { bar: "End A", roman: "Imaj9", name: "Fmaj9", scale: "F Ionian", bass: "F2", rh: ["E3","G3","A3","C4"], int: ["7","9","3","5"], tip: "Home key of F", beats: 4 },
+              { bar: "Bridge 1", roman: "bIImaj9", name: "Gbmaj9", scale: "Gb Lydian", bass: "Gb2", rh: ["F3","Ab3","Bb3","Db4"], int: ["7","9","3","5"], tip: "Sudden lift up a half-step to Gb!", beats: 4 },
+              { bar: "Bridge 2", roman: "IV7 of Gb", name: "B13", scale: "B Lydian Dom", bass: "B2", rh: ["A3","C#4","D#4","G#4"], int: ["b7","9","3","13"], tip: "Backdoor dominant color", beats: 4 },
+              { bar: "Bridge 3", roman: "#im11", name: "F#m11", scale: "F# Dorian", bass: "F#2", rh: ["E3","G#3","A3","B3"], int: ["b7","9","b3","11"], tip: "Enharmonic pivot to F# minor", beats: 4 },
+              { bar: "Bridge 4", roman: "bVI7 of F#", name: "D13(#11)", scale: "D Lydian Dom", bass: "D2", rh: ["C3","E3","F#3","G#3"], int: ["b7","9","3","#11"], tip: "Steers toward Gm", beats: 4 },
+              { bar: "Return", roman: "ii–V → I", name: "Gm11 → C7alt", scale: "G Dorian / C Alt", bass: "G2", rh: ["F3","A3","Bb3","C4"], int: ["b7","9","b3","11"], tip: "Smooth ii–V right back to Fmaj9!", beats: 4 }
+            ]
+          },
+          {
+            id: "std-modal-interchange",
+            title: "10. Modal Interchange (Borrowed Chords from Parallel Minor)",
+            level: "Intermediate",
+            standards: "Stella by Starlight • There Will Never Be Another You • Misty • Days of Wine and Roses",
+            explain: "Modal interchange means borrowing chords from C minor while you're in C major — giving you ivm9 (Fm9), bVII13 (Bb13), bVImaj9 (Abmaj9), and bIIImaj9 (Ebmaj9). It's the #1 source of bittersweet jazz emotion.",
+            roman: "Imaj9 → bIIImaj9 → ivm9 → bVII13 → Imaj9",
+            tips: [
+              "Every time you see Fm7–Bb7 resolving to Cmaj7 (the 'Backdoor ii–V'), that's modal interchange from C minor!",
+              "Solo over borrowed chords by briefly shifting into C natural minor (Eb, Ab, Bb) before brightening back to C major."
+            ],
+            drillName: "Parallel Minor Modal Interchange (Key of C)",
+            baseKeyPc: 0,
+            bpm: 84,
+            steps: [
+              { bar: "1", roman: "Imaj9", name: "Cmaj9", scale: "C Ionian", bass: "C2", rh: ["E3","G3","B3","D4"], int: ["3","5","7","9"], tip: "Bright C Major home", beats: 4 },
+              { bar: "2", roman: "bVImaj9", name: "Abmaj9(#11)", scale: "Ab Lydian", bass: "Ab2", rh: ["G3","Bb3","C4","D4"], int: ["7","9","3","#11"], tip: "Borrowed bVI from C minor", beats: 4 },
+              { bar: "3", roman: "ivm9", name: "Fm9", scale: "F Dorian", bass: "F2", rh: ["Eb3","G3","Ab3","C4"], int: ["b7","9","b3","5"], tip: "Borrowed minor iv", beats: 4 },
+              { bar: "4", roman: "bVII13", name: "Bb13", scale: "Bb Lydian Dom", bass: "Bb2", rh: ["Ab3","C4","D4","G4"], int: ["b7","9","3","13"], tip: "Backdoor dominant back to C", beats: 4 },
+              { bar: "5", roman: "Imaj13", name: "Cmaj13", scale: "C Ionian", bass: "C2", rh: ["E3","A3","B3","D4"], int: ["3","13","7","9"], tip: "Warm sunrise return to major", beats: 4 }
+            ]
+          }
+        ]
+      },
+      {
+        title: "Module 4 • Advanced Harmony & Modern Standards",
+        topics: [
+          {
+            id: "std-coltrane",
+            title: "11. Coltrane Changes (Three-Tonic Major-3rd Matrix)",
+            level: "Advanced",
+            standards: "Giant Steps • Countdown • 26-2 • Central Park West • Satellite",
+            explain: "John Coltrane revolutionized jazz harmony by dividing the octave into three equal Major 3rds (e.g. C → Ab → E → C), approaching each tonic with its own V7 chord! You can also superimpose Coltrane changes over any standard 4-bar ii–V–I (Countdown).",
+            roman: "Imaj7 → bIII7 → bVImaj7 → VII7 → IIImaj7 → V7 → Imaj7",
+            tips: [
+              "Notice the 3 key centers: C, Ab, and E — they form an augmented triad!",
+              "For soloing, practice 1–2–3–5 digital patterns (C–D–E–G → Ab–Bb–C–Eb → E–F#–G#–B) to outline the rapid key shifts cleanly."
+            ],
+            drillName: "Coltrane Three-Tonic Cycle (C – Ab – E)",
+            baseKeyPc: 0,
+            bpm: 116,
+            steps: [
+              { bar: "1a", roman: "I (Center 1)", name: "Cmaj9", scale: "C Major", bass: "C2", rh: ["E3","G3","B3","D4"], int: ["3","5","7","9"], tip: "Tonic #1: C Major", beats: 2 },
+              { bar: "1b", roman: "V7 / Ab", name: "Eb13", scale: "Eb Mixolydian", bass: "Eb2", rh: ["Db3","F3","G3","C4"], int: ["b7","9","3","13"], tip: "Dominant into Center #2 (Ab)", beats: 2 },
+              { bar: "2a", roman: "bVI (Center 2)", name: "Abmaj9", scale: "Ab Major", bass: "Ab2", rh: ["G3","Bb3","C4","Eb4"], int: ["7","9","3","5"], tip: "Tonic #2: Ab Major (down M3)", beats: 2 },
+              { bar: "2b", roman: "V7 / E", name: "B13", scale: "B Mixolydian", bass: "B2", rh: ["A3","C#4","D#4","G#4"], int: ["b7","9","3","13"], tip: "Dominant into Center #3 (E)", beats: 2 },
+              { bar: "3a", roman: "III (Center 3)", name: "Emaj9", scale: "E Major", bass: "E2", rh: ["G#3","B3","D#4","F#4"], int: ["3","5","7","9"], tip: "Tonic #3: E Major (down M3)", beats: 2 },
+              { bar: "3b", roman: "V7 / C", name: "G13", scale: "G Mixolydian", bass: "G2", rh: ["F3","A3","B3","E4"], int: ["b7","9","3","13"], tip: "Dominant back to Center #1", beats: 2 },
+              { bar: "4", roman: "I (Home)", name: "Cmaj9", scale: "C Major", bass: "C2", rh: ["E3","G3","B3","D4"], int: ["3","5","7","9"], tip: "Full symmetrical 3-tonic circle!", beats: 4 }
+            ]
+          },
+          {
+            id: "std-modal",
+            title: "12. Modal Jazz & Constant-Structure Pedal Harmony",
+            level: "Advanced",
+            standards: "So What • Impressions • Maiden Voyage • Milestones • Nardis",
+            explain: "In 1959, Miles Davis and Bill Evans broke free from rapid ii–V–I progressions with Modal Jazz: staying on ONE scale/mode for 8 or 16 bars, creating motion through quartal voicings, side-slipping (moving a chord up a half-step and back), and suspended pedal points.",
+            roman: "D Dorian Vamp (Dm11 ⇄ Em11 / D)  →  Eb Dorian (Side-Slip / Bridge)",
+            tips: [
+              "Plan your phrasing across 4-bar and 8-bar arcs since there are no fast chord changes to lean on.",
+              "Try 'side-slipping': shift your entire Dm11 quartal voicing UP a half-step to Ebm11 for 2 beats, then resolve back to Dm11!"
+            ],
+            drillName: "Modal Dorian Quartals & Side-Slipping",
+            baseKeyPc: 2,
+            bpm: 112,
+            steps: [
+              { bar: "1", roman: "i11 (Dorian)", name: "Dm11 (So What)", scale: "D Dorian", bass: "D2", rh: ["G3","C4","F4","A4"], int: ["11","b7","b3","5"], tip: "Iconic 4ths + M3 modal voicing", beats: 4 },
+              { bar: "2", roman: "ii11 / i", name: "Em11 / D", scale: "D Dorian", bass: "D2", rh: ["A3","D4","G4","B4"], int: ["5","1","11","13"], tip: "Shift shape up 1 scale step over D pedal", beats: 4 },
+              { bar: "3", roman: "bii11 (Slip)", name: "Ebm11 (Side-Slip)", scale: "Eb Dorian (Outside!)", bass: "Eb2", rh: ["Ab3","Db4","Gb4","Bb4"], int: ["11","b7","b3","5"], tip: "Half-step 'outside' tension (or So What bridge!)", beats: 4 },
+              { bar: "4", roman: "i11 (Resolve)", name: "Dm11", scale: "D Dorian", bass: "D2", rh: ["G3","C4","F4","A4"], int: ["11","b7","b3","5"], tip: "Snaps cleanly back inside D Dorian", beats: 4 }
+            ]
+          }
+        ]
+      },
+      {
+        title: "Module 5 • Essential Jazz Piano Idioms",
+        topics: [
+          {
+            id: "std-drop2",
+            title: "13. Drop-2 & Block-Chord Melody Harmonization",
+            level: "Advanced",
+            standards: "George Shearing • Red Garland • Barry Harris 6th-Diminished Scale",
+            explain: "How do jazz pianists harmonize a moving melody so every note sounds like a big band horn section? Use the Barry Harris Major 6th-Diminished scale: chord tones get a C6 voicing, and passing tones get a Ddim7 voicing — drop the 2nd note from the top down an octave (Drop-2) for an open, resonant piano spread!",
+            roman: "C6 (chord tone) → D°7 (passing) → C6 (1st inv) → D°7 → C6 (2nd inv)",
+            tips: [
+              "Every single note of the C Major scale is harmonized by alternating just TWO chords: C6 and Ddim7!",
+              "For Drop-2: take a 4-note close-position chord (e.g. E–G–A–C) and drop the 2nd-highest note (A) down an octave into your LH!"
+            ],
+            drillName: "Barry Harris 6th-Diminished Drop-2 Harmonization",
+            baseKeyPc: 0,
+            bpm: 92,
+            steps: [
+              { bar: "Note C", roman: "I6 (Drop-2)", name: "C6 (Melody: C)", scale: "C 6th-Diminished", bass: "A2", rh: ["E3","G3","C4"], int: ["3","5","1"], tip: "Drop-2: A in LH, E–G–C in RH!", beats: 2 },
+              { bar: "Note D", roman: "ii°7 (Drop-2)", name: "Ddim7 (Melody: D)", scale: "Passing Diminished", bass: "B2", rh: ["F3","Ab3","D4"], int: ["b3","b5","1"], tip: "Passing dim7 harmonizes D cleanly", beats: 2 },
+              { bar: "Note E", roman: "I6 (Drop-2)", name: "C6 (Melody: E)", scale: "C 6th-Diminished", bass: "C3", rh: ["G3","A3","E4"], int: ["5","6","3"], tip: "C in LH, G–A–E in RH — lush open spread!", beats: 2 },
+              { bar: "Note F", roman: "ii°7 (Drop-2)", name: "Ddim7 (Melody: F)", scale: "Passing Diminished", bass: "D3", rh: ["Ab3","B3","F4"], int: ["b5","bb7","b3"], tip: "Every scale tone gets instant big-band harmony", beats: 2 },
+              { bar: "Note G", roman: "I6 (Drop-2)", name: "C6 (Melody: G)", scale: "C 6th-Diminished", bass: "E3", rh: ["A3","C4","G4"], int: ["6","1","5"], tip: "Keep alternating C6 and Ddim7 up the scale!", beats: 4 }
+            ]
+          },
+          {
+            id: "std-spread",
+            title: "14. Two-Handed Spread Voicings (Kenny Barron & Open 10ths)",
+            level: "Advanced",
+            standards: "Solo Jazz Piano Ballads • Bill Evans • Kenny Barron • Fred Hersch",
+            explain: "In solo jazz piano (no bass player), stacked-5th 'Kenny Barron' voicings (LH: 1–5–9, RH: b3–b7–11) and open-10th spreads give you a huge, orchestral concert-grand sound with zero muddiness.",
+            roman: "Kenny Barron m11: [1–5–9] + [b3–b7–11]   •   Open Major: [1–5–10] + [7–9–5]",
+            tips: [
+              "If a 10th (like C2–E3) is too wide to reach at once, gently roll it bottom-to-top — classic jazz ballad style!",
+              "Listen to how spacious stacked 5ths sound compared to tight rootless voicings."
+            ],
+            drillName: "Orchestral Two-Handed Spread ii–V–I",
+            baseKeyPc: 0,
+            bpm: 68,
+            steps: [
+              { bar: "ii11", name: "Dm11 (Kenny Barron)", roman: "ii11", scale: "D Dorian", bass: "D2", rh: ["A2","E3","F3","C4","G4"], int: ["5","9","b3","b7","11"], tip: "Stacked 5ths: D–A–E (LH) + F–C–G (RH)!", beats: 4 },
+              { bar: "V13", name: "G13 (Open Spread)", roman: "V13", scale: "G Mixolydian", bass: "G2", rh: ["F3","A3","B3","E4","A4"], int: ["b7","9","3","13","9"], tip: "Wide, resonant ballad dominant", beats: 4 },
+              { bar: "Imaj9", name: "Cmaj9 (Open 10th)", roman: "Imaj9", scale: "C Ionian", bass: "C2", rh: ["G2","E3","B3","D4","G4"], int: ["5","3","7","9","5"], tip: "Roll C–G–E in LH, B–D–G in RH — concert-hall sound!", beats: 4 },
+              { bar: "Imaj9#11", name: "Cmaj9(#11) Spread", roman: "Imaj9#11", scale: "C Lydian", bass: "C2", rh: ["G2","E3","B3","D4","F#4"], int: ["5","3","7","9","#11"], tip: "Lift top G→F# for luminous Lydian finale", beats: 4 }
+            ]
+          }
+        ]
+      }
+    ];
+
+    const ALL_TOPICS = MODULES.flatMap((m, mi) => m.topics.map((t) => ({ ...t, modTitle: m.title, modIdx: mi })));
+    const PROGRESS_KEY = "jazz_standards_lab_v1";
+    let completedSet = new Set();
+    try { completedSet = new Set(JSON.parse(localStorage.getItem(PROGRESS_KEY) || "[]")); } catch (_) {}
+
+    let topicIdx = 0;
+    let stepIdx = 0;
+    let transposeSemi = 0;
+    let isPlaying = false, playTimer = null;
+
+    // =================== TRANSPOSITION HELPERS ===================
+    function noteToMidi(n) {
+      const m = n.match(/^([A-G][#b]?)(-?\d)$/);
+      return m ? (parseInt(m[2], 10) + 1) * 12 + NOTE_MAP[m[1]] : 60;
+    }
+    function midiToFreq(m) { return 440 * Math.pow(2, (m - 69) / 12); }
+    function midiToName(midi, sharp) {
+      return (sharp ? PC_SHARP : PC_FLAT)[((midi % 12) + 12) % 12] + (Math.floor(midi / 12) - 1);
+    }
+    function transposeText(text, semi, sharp) {
+      if (!semi) return text;
+      const names = sharp ? PC_SHARP : PC_FLAT;
+      return text.replace(/\b([A-G][#b]?)(?=(m|maj|dim|aug|sus|add|6|7|9|11|13|\(|\/|\s|$))/g, (m, root) => {
+        const pc = NOTE_MAP[root];
+        return pc === undefined ? m : names[((pc + semi) % 12 + 12) % 12];
+      });
+    }
+    function getStep(raw, topic) {
+      if (!transposeSemi) return raw;
+      const targetPc = (((topic.baseKeyPc || 0) + transposeSemi) % 12 + 12) % 12;
+      const sharp = SHARP_PCS.has(targetPc);
+      let bassM = noteToMidi(raw.bass) + transposeSemi;
+      let rhMs = raw.rh.map((n) => noteToMidi(n) + transposeSemi);
+      while (Math.max(...rhMs) > 79) { rhMs = rhMs.map((m) => m - 12); bassM -= 12; }
+      while (bassM < 36) { bassM += 12; if (Math.min(...rhMs) <= bassM) rhMs = rhMs.map((m) => m + 12); }
+      while (Math.max(...rhMs) > 79) { rhMs = rhMs.map((m) => m - 12); }
+      return {
+        ...raw,
+        name: transposeText(raw.name, transposeSemi, sharp),
+        scale: transposeText(raw.scale, transposeSemi, sharp),
+        bass: midiToName(bassM, sharp),
+        rh: rhMs.map((m) => midiToName(m, sharp)),
+      };
+    }
+
+    // =================== CRASH-FREE ANDROID GRAND PIANO ENGINE ===================
+    let audioCtx = null, masterBus = null, activeVoices = [];
+    let currentSound = "grand";
+    const grandSamples = new Map();
+    let grandState = "idle";
+    const SALAMANDER_URL = "https://tonejs.github.io/audio/salamander/";
+    const SALAMANDER_NOTES = [
+      ["C2", 36], ["Fs2", 42], ["C3", 48], ["Fs3", 54],
+      ["C4", 60], ["Fs4", 66], ["C5", 72], ["Fs5", 78],
+    ];
+
+    function ensureAudio() {
+      if (!audioCtx) {
+        const AC = window.AudioContext || window.webkitAudioContext;
+        try { audioCtx = new AC({ latencyHint: "playback" }); } catch (_) { audioCtx = new AC(); }
+        masterBus = audioCtx.createGain();
+        masterBus.gain.value = 0.85;
+        const lpf = audioCtx.createBiquadFilter();
+        lpf.type = "lowpass";
+        lpf.frequency.value = 2800;
+        const dry = audioCtx.createGain(); dry.gain.value = 0.88;
+        const delay = audioCtx.createDelay(0.3); delay.delayTime.value = 0.11;
+        const fb = audioCtx.createGain(); fb.gain.value = 0.16;
+        const wet = audioCtx.createGain(); wet.gain.value = 0.13;
+        masterBus.connect(lpf);
+        lpf.connect(dry); dry.connect(audioCtx.destination);
+        lpf.connect(delay); delay.connect(fb); fb.connect(delay); delay.connect(wet); wet.connect(audioCtx.destination);
+      }
+      if (audioCtx.state === "suspended") audioCtx.resume();
+    }
+
+    async function loadGrandPiano() {
+      if (grandState === "ready" || grandState === "loading") return;
+      grandState = "loading";
+      ensureAudio();
+      const st = document.getElementById("soundStatus");
+      st.textContent = "Loading piano...";
+      let loaded = 0;
+      try {
+        for (const [name, midi] of SALAMANDER_NOTES) {
+          const res = await fetch(`${SALAMANDER_URL}${name}.mp3`);
+          if (!res.ok) throw new Error("HTTP " + res.status);
+          const decoded = await audioCtx.decodeAudioData(await res.arrayBuffer());
+          grandSamples.set(midi, decoded);
+          loaded++;
+          st.textContent = `Loading piano (${loaded}/${SALAMANDER_NOTES.length})...`;
+        }
+        grandState = "ready";
+        st.textContent = "";
+      } catch (_) {
+        grandState = "error";
+        st.textContent = "Offline — Soft Piano";
+        setTimeout(() => { if (st.textContent.startsWith("Offline")) st.textContent = ""; }, 3000);
+      }
+    }
+
+    function releaseVoices(fade = 0.07) {
+      if (!audioCtx || !activeVoices.length) return;
+      const now = audioCtx.currentTime;
+      activeVoices.forEach(({ g, stop }) => {
+        try {
+          if (g.gain.cancelAndHoldAtTime) g.gain.cancelAndHoldAtTime(now);
+          else g.gain.cancelScheduledValues(now);
+          g.gain.linearRampToValueAtTime(0, now + fade);
+          stop(now + fade + 0.03);
+        } catch (_) {}
+      });
+      activeVoices = [];
+    }
+
+    function playNotes(notes, durSec = 1.6, single = false) {
+      ensureAudio();
+      if (currentSound === "grand" && grandState === "idle") loadGrandPiano();
+      if (!single) releaseVoices(0.07);
+      const startBase = audioCtx.currentTime + 0.04;
+      const midis = notes.map((n) => (typeof n === "number" ? n : noteToMidi(n))).sort((a, b) => a - b);
+      const roll = midis.length > 1 ? 0.016 : 0;
+      midis.forEach((m, i) => {
+        const st = startBase + i * roll;
+        const end = st + durSec + 0.24;
+        const freq = midiToFreq(m);
+        const vel = i === 0 && midis.length > 1 ? 0.95 : 0.78;
+        const g = audioCtx.createGain();
+        g.connect(masterBus);
+
+        if (currentSound === "grand" && grandState === "ready" && grandSamples.size) {
+          let bestM = 60, bestD = 999;
+          grandSamples.forEach((_, sm) => { const d = Math.abs(sm - m); if (d < bestD) { bestD = d; bestM = sm; } });
+          const src = audioCtx.createBufferSource();
+          src.buffer = grandSamples.get(bestM);
+          src.playbackRate.value = Math.pow(2, (m - bestM) / 12);
+          g.gain.setValueAtTime(0, st);
+          g.gain.linearRampToValueAtTime(vel * 0.42, st + 0.01);
+          g.gain.setValueAtTime(vel * 0.42, st + Math.max(0.08, durSec - 0.12));
+          g.gain.linearRampToValueAtTime(0, end);
+          src.connect(g);
+          src.start(st);
+          src.stop(end + 0.04);
+          activeVoices.push({ g, stop: (t) => { try { src.stop(t); } catch (_) {} } });
+        } else if (currentSound === "rhodes") {
+          const o1 = audioCtx.createOscillator(); o1.type = "sine"; o1.frequency.value = freq; o1.connect(g);
+          const o2 = audioCtx.createOscillator(); o2.type = "sine"; o2.frequency.value = freq * 2;
+          const g2 = audioCtx.createGain(); g2.gain.setValueAtTime(0.18, st); g2.gain.exponentialRampToValueAtTime(0.01, st + 0.35);
+          o2.connect(g2); g2.connect(g);
+          g.gain.setValueAtTime(0, st);
+          g.gain.linearRampToValueAtTime(vel * 0.16, st + 0.014);
+          g.gain.exponentialRampToValueAtTime(vel * 0.08, st + Math.min(durSec * 0.65, 0.9));
+          g.gain.linearRampToValueAtTime(0, end);
+          o1.start(st); o2.start(st); o1.stop(end + 0.04); o2.stop(end + 0.04);
+          activeVoices.push({ g, stop: (t) => { try { o1.stop(t); o2.stop(t); } catch (_) {} } });
+        } else {
+          const o1 = audioCtx.createOscillator(); o1.type = "triangle"; o1.frequency.value = freq; o1.connect(g);
+          const o2 = audioCtx.createOscillator(); o2.type = "sine"; o2.frequency.value = freq * 2;
+          const g2 = audioCtx.createGain(); g2.gain.setValueAtTime(0.22, st); g2.gain.exponentialRampToValueAtTime(0.015, st + 0.5);
+          o2.connect(g2); g2.connect(g);
+          g.gain.setValueAtTime(0, st);
+          g.gain.linearRampToValueAtTime(vel * 0.15, st + 0.01);
+          g.gain.exponentialRampToValueAtTime(vel * 0.07, st + Math.min(durSec * 0.55, 0.85));
+          g.gain.linearRampToValueAtTime(0, end);
+          o1.start(st); o2.start(st); o1.stop(end + 0.04); o2.stop(end + 0.04);
+          activeVoices.push({ g, stop: (t) => { try { o1.stop(t); o2.stop(t); } catch (_) {} } });
+        }
+      });
+    }
+
+    // =================== PIANO & RENDER ===================
+    function buildPiano(bassNote, rhNotes, intervals) {
+      const piano = document.getElementById("piano");
+      piano.innerHTML = "";
+      const bassMidi = noteToMidi(bassNote);
+      const rhMap = new Map();
+      rhNotes.forEach((n, i) => rhMap.set(noteToMidi(n), { label: n.replace(/\d/, ""), int: intervals[i] || "" }));
+      let whiteIndex = 0;
+      for (let midi = 36; midi <= 79; midi++) {
+        const isBlack = [1,3,6,8,10].includes(midi % 12);
+        const key = document.createElement("div");
+        key.className = isBlack ? "key-black" : "key-white";
+        if (isBlack) key.style.left = (whiteIndex * 42 - 14) + "px";
+        else whiteIndex++;
+        if (midi === bassMidi) {
+          key.classList.add("lh");
+          key.innerHTML = `<span class="badge">LH</span><span>${bassNote.replace(/\d/,"")}</span>`;
+        } else if (rhMap.has(midi)) {
+          const info = rhMap.get(midi);
+          key.classList.add("rh");
+          key.innerHTML = `<span class="badge">${info.int}</span><span>${info.label}</span>`;
+        }
+        key.onclick = () => playNotes([midi], 1.1, true);
+        piano.appendChild(key);
+      }
+    }
+
+    function stopLoop() {
+      isPlaying = false;
+      clearTimeout(playTimer);
+      releaseVoices(0.12);
+      document.getElementById("playLoopBtn").textContent = "▶ Play Blueprint";
+    }
+
+    function renderSidebar() {
+      const pct = Math.round((completedSet.size / ALL_TOPICS.length) * 100);
+      document.getElementById("progressText").textContent = `${completedSet.size} / ${ALL_TOPICS.length}`;
+      document.getElementById("progressFill").style.width = `${pct}%`;
+
+      let idx = 0;
+      document.getElementById("topicList").innerHTML = MODULES.map((m) => `
+        <div class="mod-group">
+          <div class="mod-title">${m.title}</div>
+          ${m.topics.map((t) => {
+            const myIdx = idx++;
+            const done = completedSet.has(t.id);
+            return `
+              <button class="topic-btn ${myIdx === topicIdx ? "active" : ""}" onclick="selectTopic(${myIdx})">
+                <div class="t-top">
+                  <span class="t-name">${t.title}</span>
+                  ${done ? `<span class="check-dot">✓</span>` : ""}
+                </div>
+                <span class="t-meta">${t.level} • ${t.steps.length} bars</span>
+              </button>
+            `;
+          }).join("")}
+        </div>
+      `).join("");
+    }
+
+    function renderKeySelect(topic) {
+      const sel = document.getElementById("keySelect");
+      const basePc = topic.baseKeyPc || 0;
+      const targetPc = ((basePc + transposeSemi) % 12 + 12) % 12;
+      sel.innerHTML = Array.from({ length: 12 }, (_, pc) => {
+        const name = SHARP_PCS.has(pc) ? PC_SHARP[pc] : PC_FLAT[pc];
+        return `<option value="${pc}" ${pc === targetPc ? "selected" : ""}>Key: ${name}${pc === basePc ? " (orig)" : ""}</option>`;
+      }).join("");
+    }
+
+    const DEEP_NOTES = {
+      "std-jazz-blues": {
+        why: "The Jazz Blues turns a static 12-bar blues into forward-moving functional harmony. Bar 4 converts the tonic F7 into a ii–V (Cm7→F7) targeting Bb7; Bar 6's Bdim7 raises Bb by a half-step (acting as G7b9/B) to walk into F/C; Bar 8's D7alt pivots into the classic ii–V (Gm7→C7) turnaround.",
+        solo: "Weave between F Blues / F Mixolydian on bars 1–3, highlight the Eb→D guide-tone shift into Bb7 (bar 5), target F# or Eb over D7alt (bar 8), and play crisp bebop enclosures resolving onto the 3rd of Gm7 (Bb) and C7 (E).",
+        pro: "Avoid playing only the minor blues scale for all 12 bars. Upgrade to 'Bird Blues' (Charlie Parker's Blues for Alice): replace bars 1–4 with a descending chain of ii–Vs (Fmaj7 | Em7b5–A7 | Dm7–G7 | Cm7–F7 → Bb7)!"
+      },
+      "std-minor-blues": {
+        why: "Instead of a major ii–V in bars 9–10, the Minor Blues uses bVI7 (Ab7) dropping by half-step to V7alt (G7alt). Harmonically, Ab7 acts as the tritone substitution of D7 (V/V), creating a dark, brooding chromatic bass cadence (Ab → G → C).",
+        solo: "Play C Dorian (with natural 6th A) or C Blues on Cm, switch to F Dorian on Fm, lean into the #11 (D natural) over Ab13(#11) (Lydian Dominant), and use G Altered (Ab melodic minor) over G7alt to resolve onto G or Eb in bar 11.",
+        pro: "Don't play C natural minor's flat-6 (Ab) as a long sustained note on Cm7—it clashes with the 5th. Save Ab for Fm7 and Ab7! For an advanced comping sound, use stacked-4th quartal voicings on Cm11 and Fm11."
+      },
+      "std-rhythm-a": {
+        why: "The A section is built on harmonic rhythm compression: 2 chords per bar cycling around I–vi–ii–V. Because the chords move every 2 beats, every chord's guide tones (3rd & 7th) resolve by step or stay common, creating effortless bebop momentum.",
+        solo: "At 160–240 BPM, thinking chord-by-chord causes stiffness. Treat bars 1–4 as a single Bb Major / Bebop key center, then specifically outline the Ab (b7 of Bb7) resolving down to G (3 of Eb) in bar 5, and the E natural in Edim7 (bar 6).",
+        pro: "Don't over-comp on every single beat—leave space! Replace vi–ii–V in bars 3–4 with chromatic tritone subs (Dm7 → Db7 → Cm7 → B7 → Bb) or a Tadd Dameron turnaround for instant modern swing."
+      },
+      "std-rhythm-b": {
+        why: "Each dominant 7th chord (D7 → G7 → C7 → F7) is the V7 of the next chord (secondary dominants). Watch the tritone guide tones: F#–C (D7) drops half-step to F–B (G7), then E–Bb (C7), then Eb–A (F7)—pure descending chromatic voice leading.",
+        solo: "Play Mixolydian or Bebop Dominant on each 2-bar chord, and deliberately connect the 3rd of each chord down a half-step to the b7 of the next chord across the barline (F#→F, B→Bb, E→Eb). Add b9/b13 tension on beat 3–4 of the second bar.",
+        pro: "Instead of holding one static dominant for 2 full bars, insert its related ii7 on the first bar (Am7→D7 | Dm7→G7 | Gm7→C7 | Cm7→F7), or tritone-sub every second chord (D7 → Db7 → C7 → B7) for a slick descending bass line!"
+      },
+      "std-dameron": {
+        why: "Start from a standard tritone-substituted turnaround (C → A7 → D7 → G7 becomes C → Eb7 → Ab7 → Db7). Tadd Dameron noticed that turning those tritone dominants into lush major 7th chords (Ebmaj7 → Abmaj7 → Dbmaj7) preserves the exact chromatic root motion while sounding floating and modern.",
+        solo: "Outline each chord's major triad or 1–2–3–5 cell (C–D–E–G → Eb–F–G–Bb → Ab–Bb–C–Eb → Db–Eb–F–Ab) or target the sparkling Lydian #11 on each chord. Because the chords change every 2 beats, crisp 8th-note arpeggios sound electric.",
+        pro: "Watch out for clashing with a bassist who plays a standard C–A–D–G turnaround—either agree beforehand or play it during solo piano/outro tags! You can also mix qualities: Cmaj9 → Eb13 → Abmaj9 → Db9(#11) → Cmaj13."
+      },
+      "std-passing-dim": {
+        why: "A fully diminished 7th chord is simply a rootless dominant 7(b9) chord built on its 3rd! So C#dim7 (C#–E–G–Bb) is literally A7(b9) without the A, and D#dim7 (D#–F#–A–C) is B7(b9) without the B. That's why ascending diminished chords pull so strongly into ii and iii.",
+        solo: "Over any passing dim7 chord, think of its parent V7(b9) or play the Whole-Half Diminished scale starting on the bass note. Even simpler: target the chromatic bass note resolving up a half-step (C#→D, D#→E).",
+        pro: "Don't play blocky root-position dim7 chords in your LH—it sounds clunky. Put the single bass note in your LH and voice the dim7 in your RH with a melody note on top, or drop the 2nd voice for a clean Drop-2 spread."
+      },
+      "std-tag-ending": {
+        why: "Ending directly on I can feel abrupt. Replacing the expected I with iii7 (Em7 shares 3 of 4 notes with Cmaj7!) keeps the harmonic tension gently suspended so the band can cycle iii–VI–ii–V three times before finally releasing onto I.",
+        solo: "Build a short, repeatable melodic motif on the first tag, vary it higher on the second tag, and resolve softly on the third tag as the rhythm section slows down (ritardando).",
+        pro: "For the classic Count Basie ending, leave 2 beats of silence after the final I chord, then play a delicate high-register triad/6th chime (e.g. G5–A5–C6) right on beat 4."
+      },
+      "std-cycle-fourths": {
+        why: "Moving roots up a 4th is the strongest gravity in Western harmony. The diatonic cycle (vi–ii–V–I–IV–viiø–III7–vi) uses the single tritone jump from IV (F) to viiø (B) to pivot seamlessly from the Major key (C) into its Relative Minor (Am).",
+        solo: "Play C Major across bars 1–5 (highlighting B natural on Fmaj7 for Lydian color), lean into the dark b5 (F) on Bm7b5, and switch to A Harmonic Minor or E Altered on E7 so the G# resolves cleanly up to A on Am9!",
+        pro: "Don't let bars 1–6 sound like a plain C major scale exercise—aim for the 3rds and 7ths on every chord change! Reharm tip: turn bars 1–4 into a descending bass line using tritone subs on V7 (Am9 → Dm9 → Db9#11 → Cmaj9)."
+      },
+      "std-bridge-mod": {
+        why: "Modulating up a half-step (F → Gb) resets the listener's ear completely because Gb shares almost NO diatonic notes with F. Composers make the leap feel effortless by keeping one common tone in the melody (e.g. F is the root of Fmaj7 and immediately becomes the major 7th of Gbmaj7!).",
+        solo: "Lock in the new key's 3rd and 7th immediately on bar 1 of the bridge (Bb and F on Gbmaj7) so your solo sounds intentional rather than lost. Use the ii–V at the end of the bridge to glide smoothly back into the home key.",
+        pro: "Common pitfall: panicking at 5–6 flats/sharps (Gb major / F# minor). Practice bridges in isolation using a 4-bar loop until the hand shapes feel just as natural as C major."
+      },
+      "std-modal-interchange": {
+        why: "A major key and its parallel minor share the same tonic (C), so you can freely borrow any chord from C minor (Fm7, Bb7, Abmaj7, Ebmaj7) without formally changing key. The bVII7→I ('Backdoor Cadence') works because Bb7 contains F and Ab, which resolve down by half-step to E and G of Cmaj7!",
+        solo: "Over Fm9 → Bb13, play F Dorian / Bb Lydian Dominant (which is simply C natural minor with a natural 2nd D!). That gives you the lush Eb, Ab, and G colors before snapping back to E natural on Cmaj9.",
+        pro: "Whenever a standard sits on a plain IV chord for 2 bars (like Misty or White Christmas), try turning bar 2 into ivm9 (Fmaj9 → Fm9) or adding a backdoor Bb13 before returning to Cmaj9."
+      },
+      "std-coltrane": {
+        why: "Coltrane noticed that dividing the 12-tone octave into 3 equal Major 3rds (C, Ab, E) creates total tonal symmetry—no key feels 'dominant' over the others. Approaching each tonic with its own V7 (Eb7→Ab, B7→E, G7→C) turns a static 4-bar ii–V–I into a kaleidoscope of 3 key centers.",
+        solo: "You don't have time for long scales at fast tempos! Use 4-note digital cells (1–2–3–5 or 3–5–7–9) in each key center and connect them by half-step across the barlines. Start slow (80 BPM) until your ear anticipates each Major-3rd drop.",
+        pro: "Practice 'Countdown' substitution: take any standard 4-bar ii–V–I (Dm7 | G7 | Cmaj7 | Cmaj7) and reharm it as (Dm7–Eb7 | Abmaj7–B7 | Emaj7–G7 | Cmaj7)!"
+      },
+      "std-modal": {
+        why: "Without fast chord changes, harmonic interest comes from color and texture rather than tension-resolution. Stacking 4ths (quartal voicings) removes the strong Major/Minor gravity of triads, letting every note of the Dorian mode float freely over a single pedal bass.",
+        solo: "Use pentatonic scales built on the 1st, 2nd, and 5th degrees of Dorian (for D Dorian: D minor pent, E minor pent, and A minor pent!). Shifting between those three pentatonics creates instant McCoy Tyner / Herbie Hancock modal lines.",
+        pro: "Common pitfall: playing nonstop 8th notes until the mode gets boring. Leave dramatic space, vary your rhythm, and use 'side-slipping' (move a phrase up a half-step to Eb Dorian for 1 bar, then snap cleanly back into D Dorian)."
+      },
+      "std-drop2": {
+        why: "Barry Harris's 6th-Diminished system adds one passing note (Ab) to the C Major scale to create an 8-note symmetrical scale (C–D–E–F–G–Ab–A–B). The 4 chord tones form C6 (C–E–G–A) and the 4 passing tones form Ddim7 (D–F–Ab–B). Dropping the 2nd-highest voice down an octave opens the chord so it breathes like a string quartet or horn section.",
+        solo: "Use Drop-2 block chords during a solo chorus ('locked hands' style like George Shearing or Red Garland) to build huge rhythmic climax after single-note lines.",
+        pro: "Make sure the melody note on top is played slightly louder (voiced with your pinky) than the inner harmony notes—otherwise the melody disappears inside the chord."
+      },
+      "std-spread": {
+        why: "Close-position chords sound muddy below C3 because low overtones clash. Two-handed spread voicings put wide, consonant intervals (5ths, 7ths, 10ths) in the bass register and crisp extensions (9, 11, 13, #11) in the middle/upper register—giving solo piano orchestral clarity.",
+        solo: "In rubato ballads, treat the top note of your spread voicing as a singing melody and let the LH 5ths/10ths ring gently with the sustain pedal (clearing the pedal cleanly on every bass change).",
+        pro: "Try the 'Kenny Barron Minor 11' (LH: 1–5–9, RH: b3–b7–11) on ANY minor chord in a ballad—it's just two stacked perfect 5ths in each hand and sounds like a million bucks immediately!"
+      }
+    };
+
+    function render() {
+      const topic = ALL_TOPICS[topicIdx];
+      const step = getStep(topic.steps[stepIdx], topic);
+      const deep = DEEP_NOTES[topic.id] || { why: "", solo: "", pro: "" };
+
+      renderSidebar();
+      renderKeySelect(topic);
+
+      document.getElementById("topicTitle").textContent = topic.title;
+      document.getElementById("topicBadges").innerHTML = `
+        <span class="badge-pill ${topic.level === "Advanced" ? "adv" : "inter"}">${topic.level}</span>
+        <span class="badge-pill">${topic.modTitle.split("•")[0].trim()}</span>
+        <span class="badge-pill tunes">Real Book Essential</span>
+      `;
+      document.getElementById("topicExplain").textContent = topic.explain;
+      document.getElementById("topicRoman").textContent = topic.roman;
+      document.getElementById("topicStandards").textContent = "Heard in: " + topic.standards;
+      document.getElementById("topicTips").innerHTML = topic.tips.map((t) => `<li>${t}</li>`).join("");
+      document.getElementById("deepWhy").textContent = deep.why;
+      document.getElementById("deepSolo").textContent = deep.solo;
+      document.getElementById("deepPro").textContent = deep.pro;
+
+      const targetPc = (((topic.baseKeyPc || 0) + transposeSemi) % 12 + 12) % 12;
+      const keyName = SHARP_PCS.has(targetPc) ? PC_SHARP[targetPc] : PC_FLAT[targetPc];
+      document.getElementById("drillTitle").textContent = `${topic.drillName.replace(/\(Key of [^)]+\)/, "")} — Key of ${keyName}`;
+
+      const done = completedSet.has(topic.id);
+      const cBtn = document.getElementById("completeBtn");
+      cBtn.classList.toggle("completed", done);
+      cBtn.textContent = done ? "✓ Mastered" : "✓ Mark Mastered";
+
+      document.getElementById("chordGrid").innerHTML = topic.steps.map((raw, i) => {
+        const st = getStep(raw, topic);
+        return `
+          <div class="chord-card ${i === stepIdx ? "active" : ""}" onclick="selectStep(${i}, true)">
+            <div class="top"><span>${st.bar}</span><span class="roman">${st.roman}</span></div>
+            <div class="name">${st.name}</div>
+            <div class="scale">Scale: ${st.scale}</div>
+          </div>
+        `;
+      }).join("");
+
+      document.getElementById("activeTip").textContent = `${step.tip}  •  Improv Scale: ${step.scale}`;
+      document.getElementById("activeNotes").textContent = `LH: ${step.bass}  |  RH: ${step.rh.join(" – ")}`;
+      buildPiano(step.bass, step.rh, step.int);
+    }
+
+    window.selectTopic = (i) => {
+      stopLoop();
+      topicIdx = i;
+      stepIdx = 0;
+      transposeSemi = 0;
+      render();
+    };
+    window.selectStep = (i, sound = false) => {
+      stopLoop();
+      stepIdx = i;
+      render();
+      if (sound) {
+        const topic = ALL_TOPICS[topicIdx];
+        const st = getStep(topic.steps[stepIdx], topic);
+        playNotes([st.bass, ...st.rh]);
+      }
+    };
+
+    function playDrillLoop() {
+      if (isPlaying) { stopLoop(); return; }
+      isPlaying = true;
+      document.getElementById("playLoopBtn").textContent = "■ Stop";
+      const run = () => {
+        if (!isPlaying) return;
+        const topic = ALL_TOPICS[topicIdx];
+        const st = getStep(topic.steps[stepIdx], topic);
+        render();
+        const ms = (60000 / (topic.bpm || 100)) * (st.beats || 4);
+        playNotes([st.bass, ...st.rh], ms / 1000);
+        playTimer = setTimeout(() => {
+          stepIdx = (stepIdx + 1) % topic.steps.length;
+          run();
+        }, ms);
+      };
+      run();
+    }
+
+    document.getElementById("playChordBtn").onclick = () => {
+      const topic = ALL_TOPICS[topicIdx];
+      const st = getStep(topic.steps[stepIdx], topic);
+      playNotes([st.bass, ...st.rh]);
+    };
+    document.getElementById("playLoopBtn").onclick = playDrillLoop;
+    document.getElementById("prevTopicBtn").onclick = () => selectTopic((topicIdx - 1 + ALL_TOPICS.length) % ALL_TOPICS.length);
+    document.getElementById("nextTopicBtn").onclick = () => selectTopic((topicIdx + 1) % ALL_TOPICS.length);
+    document.getElementById("completeBtn").onclick = () => {
+      const id = ALL_TOPICS[topicIdx].id;
+      if (completedSet.has(id)) completedSet.delete(id); else completedSet.add(id);
+      localStorage.setItem(PROGRESS_KEY, JSON.stringify(Array.from(completedSet)));
+      render();
+    };
+    document.getElementById("soundSelect").onchange = async (e) => {
+      currentSound = e.target.value;
+      if (currentSound === "grand") await loadGrandPiano();
+      else document.getElementById("soundStatus").textContent = "";
+      if (!isPlaying) {
+        const topic = ALL_TOPICS[topicIdx];
+        const st = getStep(topic.steps[stepIdx], topic);
+        playNotes([st.bass, ...st.rh]);
+      }
+    };
+    document.getElementById("keySelect").onchange = (e) => {
+      const basePc = ALL_TOPICS[topicIdx].baseKeyPc || 0;
+      let diff = (parseInt(e.target.value, 10) - basePc + 12) % 12;
+      if (diff > 6) diff -= 12;
+      transposeSemi = diff;
+      render();
+      if (!isPlaying) {
+        const topic = ALL_TOPICS[topicIdx];
+        const st = getStep(topic.steps[stepIdx], topic);
+        playNotes([st.bass, ...st.rh]);
+      }
+    };
+    document.getElementById("circleBtn").onclick = () => {
+      const basePc = ALL_TOPICS[topicIdx].baseKeyPc || 0;
+      const curPc = ((basePc + transposeSemi) % 12 + 12) % 12;
+      const nextPc = (curPc + 5) % 12;
+      let diff = (nextPc - basePc + 12) % 12;
+      if (diff > 6) diff -= 12;
+      transposeSemi = diff;
+      render();
+      if (!isPlaying) {
+        const topic = ALL_TOPICS[topicIdx];
+        const st = getStep(topic.steps[stepIdx], topic);
+        playNotes([st.bass, ...st.rh]);
+      }
+    };
+    document.getElementById("toggleSidebarBtn").onclick = () => {
+      const hidden = document.body.classList.toggle("sidebar-hidden");
+      document.getElementById("toggleSidebarBtn").textContent = hidden ? "☰ Show Topics" : "☰ Hide Topics";
+    };
+    const fsBtn = document.getElementById("fsBtn");
+    fsBtn.onclick = () => {
+      const isFs = !!(document.fullscreenElement || document.webkitFullscreenElement);
+      if (!isFs) (document.documentElement.requestFullscreen || document.documentElement.webkitRequestFullscreen)?.call(document.documentElement);
+      else (document.exitFullscreen || document.webkitExitFullscreen)?.call(document);
+    };
+    document.addEventListener("fullscreenchange", () => {
+      fsBtn.textContent = document.fullscreenElement ? "✕ Exit Full" : "⛶ Fullscreen";
+    });
+
+    render();
+  </script>
+</body>
+</html>
