@@ -27,6 +27,47 @@
       display: flex;
       flex-direction: column;
     }
+    /* Unified 3-App Top Navigation Bar */
+    .app-nav {
+      background: #0b0e14;
+      border-bottom: 1px solid var(--border);
+      padding: 10px 20px;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 12px;
+      flex-wrap: wrap;
+    }
+    .app-brand {
+      font-weight: 800;
+      font-size: 0.98rem;
+      color: var(--accent);
+      letter-spacing: 0.3px;
+      display: flex;
+      align-items: center;
+      gap: 8px;
+    }
+    .nav-pills {
+      display: flex;
+      gap: 6px;
+      background: var(--panel);
+      padding: 4px;
+      border-radius: 10px;
+      border: 1px solid var(--border);
+    }
+    .nav-pill {
+      text-decoration: none;
+      color: var(--muted);
+      font-size: 0.82rem;
+      font-weight: 700;
+      padding: 6px 14px;
+      border-radius: 7px;
+      transition: 0.15s;
+      white-space: nowrap;
+    }
+    .nav-pill:hover { color: var(--text); background: rgba(255,255,255,0.05); }
+    .nav-pill.active { background: var(--accent); color: #111; }
+
     header {
       background: var(--panel);
       border-bottom: 1px solid var(--border);
@@ -224,7 +265,7 @@
 
     @media print {
       body { background: #fff; }
-      header, .subbar, .transport-bar, .dropzone, .status-msg { display: none !important; }
+      .app-nav, header, .subbar, .transport-bar, .dropzone, .status-msg { display: none !important; }
       main { padding: 0; }
       .paper-shell { box-shadow: none; border-radius: 0; max-width: 100%; padding: 8px 0; }
       #playheadRect, #beatCursor { display: none !important; }
@@ -232,13 +273,21 @@
   </style>
 </head>
 <body>
+  <nav class="app-nav">
+    <div class="app-brand">🎹 Jazz Piano Studio</div>
+    <div class="nav-pills">
+      <a class="nav-pill" href="./index.html">🎵 Reharm Songbook</a>
+      <a class="nav-pill" href="./jazz-theory.html">🎓 Jazz Theory Course</a>
+      <a class="nav-pill active" href="./midi-to-sheet.html">🎼 MIDI → Sheet</a>
+    </div>
+  </nav>
+
   <header>
     <div class="brand">
       <h1>🎼 MIDI → Sheet Music</h1>
       <span>VexFlow Studio</span>
     </div>
     <div class="toolbar">
-      <a class="btn" href="./index.html">← Songbook</a>
       <button class="btn primary" id="openMidiBtn">📂 Add MIDI</button>
       <input type="file" id="midiInput" accept=".mid,.midi,audio/midi,audio/x-midi" multiple style="display:none" />
       <select id="librarySelect" class="btn" title="Saved MIDI library on this device" style="display:none;max-width:210px;"></select>

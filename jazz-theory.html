@@ -1,0 +1,1008 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Jazz Piano Course — Theory & Voicings</title>
+  <style>
+    :root {
+      --bg: #0f1117;
+      --panel: #161b26;
+      --card: #1e2433;
+      --border: #2c3448;
+      --text: #eef2f9;
+      --muted: #94a3b8;
+      --accent: #f59e0b;
+      --accent-soft: rgba(245, 158, 11, 0.14);
+      --bass: #38bdf8;
+      --rh: #f59e0b;
+      --done: #34d399;
+    }
+    * { box-sizing: border-box; margin: 0; padding: 0; }
+    body {
+      font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif;
+      background: var(--bg);
+      color: var(--text);
+      min-height: 100vh;
+      display: flex;
+      flex-direction: column;
+    }
+
+    /* Unified 3-App Top Navigation Bar */
+    .app-nav {
+      background: #0b0e14;
+      border-bottom: 1px solid var(--border);
+      padding: 10px 20px;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 12px;
+      flex-wrap: wrap;
+    }
+    .app-brand {
+      font-weight: 800;
+      font-size: 0.98rem;
+      color: var(--accent);
+      letter-spacing: 0.3px;
+      display: flex;
+      align-items: center;
+      gap: 8px;
+    }
+    .nav-pills {
+      display: flex;
+      gap: 6px;
+      background: var(--panel);
+      padding: 4px;
+      border-radius: 10px;
+      border: 1px solid var(--border);
+    }
+    .nav-pill {
+      text-decoration: none;
+      color: var(--muted);
+      font-size: 0.82rem;
+      font-weight: 700;
+      padding: 6px 14px;
+      border-radius: 7px;
+      transition: 0.15s;
+      white-space: nowrap;
+    }
+    .nav-pill:hover { color: var(--text); background: rgba(255,255,255,0.05); }
+    .nav-pill.active { background: var(--accent); color: #111; }
+
+    .layout {
+      flex: 1;
+      display: flex;
+      min-height: calc(100vh - 54px);
+    }
+
+    aside {
+      width: 300px;
+      background: var(--panel);
+      border-right: 1px solid var(--border);
+      padding: 16px 14px;
+      display: flex;
+      flex-direction: column;
+      gap: 14px;
+      flex-shrink: 0;
+      max-height: calc(100vh - 54px);
+      overflow-y: auto;
+    }
+    body.sidebar-hidden aside { display: none; }
+
+    .progress-box {
+      background: var(--card);
+      border: 1px solid var(--border);
+      border-radius: 10px;
+      padding: 11px 12px;
+    }
+    .progress-top { display: flex; justify-content: space-between; font-size: 0.78rem; color: var(--muted); margin-bottom: 6px; }
+    .progress-top strong { color: var(--done); }
+    .progress-track { height: 7px; background: #0f131d; border-radius: 99px; overflow: hidden; }
+    .progress-fill { height: 100%; background: var(--done); width: 0%; transition: 0.25s; }
+
+    .mod-group { display: flex; flex-direction: column; gap: 6px; }
+    .mod-title {
+      font-size: 0.72rem;
+      text-transform: uppercase;
+      letter-spacing: 0.7px;
+      color: var(--accent);
+      font-weight: 800;
+      padding: 4px 4px 2px;
+    }
+    .lesson-btn {
+      text-align: left;
+      background: var(--card);
+      border: 1px solid var(--border);
+      color: var(--text);
+      padding: 9px 11px;
+      border-radius: 9px;
+      cursor: pointer;
+      transition: 0.15s;
+      display: flex;
+      flex-direction: column;
+      gap: 3px;
+    }
+    .lesson-btn:hover { border-color: var(--accent); }
+    .lesson-btn.active { border-color: var(--accent); background: #26221b; }
+    .lesson-btn .l-top { display: flex; justify-content: space-between; align-items: center; gap: 6px; }
+    .lesson-btn .l-name { font-weight: 600; font-size: 0.85rem; }
+    .lesson-btn .l-meta { font-size: 0.72rem; color: var(--muted); }
+    .check-dot { color: var(--done); font-weight: 800; font-size: 0.82rem; }
+
+    main {
+      flex: 1;
+      padding: 22px 26px 36px;
+      display: flex;
+      flex-direction: column;
+      gap: 16px;
+      overflow-x: hidden;
+    }
+    .header-row {
+      display: flex;
+      flex-wrap: wrap;
+      justify-content: space-between;
+      align-items: flex-start;
+      gap: 12px;
+    }
+    .header-row h2 { font-size: 1.45rem; }
+    .badges { display: flex; gap: 6px; flex-wrap: wrap; margin-top: 6px; }
+    .badge-pill {
+      font-size: 0.72rem;
+      font-weight: 700;
+      padding: 3px 9px;
+      border-radius: 999px;
+      background: var(--card);
+      border: 1px solid var(--border);
+      color: var(--muted);
+    }
+    .badge-pill.inter { color: #38bdf8; border-color: rgba(56,189,248,0.35); }
+    .badge-pill.adv { color: #f59e0b; border-color: rgba(245,158,11,0.35); }
+    .badge-pill.style { color: #c084fc; border-color: rgba(192,132,252,0.35); }
+
+    .controls { display: flex; align-items: center; gap: 8px; flex-wrap: wrap; }
+    button.ctrl, select.ctrl {
+      background: var(--card);
+      color: var(--text);
+      border: 1px solid var(--border);
+      padding: 7px 12px;
+      border-radius: 8px;
+      cursor: pointer;
+      font-weight: 600;
+      font-size: 0.82rem;
+    }
+    button.ctrl:hover, select.ctrl:hover { border-color: var(--accent); }
+    button.ctrl.primary { background: var(--accent); color: #111; border-color: var(--accent); }
+    button.ctrl.done-btn.completed { background: rgba(52,211,153,0.16); color: var(--done); border-color: var(--done); }
+
+    .theory-grid {
+      display: grid;
+      grid-template-columns: 1.35fr 1fr;
+      gap: 14px;
+    }
+    .box {
+      background: var(--panel);
+      border: 1px solid var(--border);
+      border-radius: 12px;
+      padding: 16px 18px;
+    }
+    .box h3 {
+      font-size: 0.82rem;
+      text-transform: uppercase;
+      letter-spacing: 0.6px;
+      color: var(--accent);
+      margin-bottom: 8px;
+    }
+    .box p { font-size: 0.92rem; line-height: 1.55; color: #dbe3f0; }
+    .formula {
+      margin-top: 10px;
+      background: var(--card);
+      border-left: 3px solid var(--accent);
+      padding: 10px 12px;
+      border-radius: 6px;
+      font-family: ui-monospace, SFMono-Regular, Menlo, monospace;
+      font-size: 0.84rem;
+      color: #fde68a;
+    }
+    .tips-list { list-style: none; display: flex; flex-direction: column; gap: 7px; }
+    .tips-list li { font-size: 0.86rem; color: #cbd5e1; line-height: 1.45; padding-left: 16px; position: relative; }
+    .tips-list li::before { content: "▸"; position: absolute; left: 0; color: var(--accent); }
+
+    /* Interactive Drill Section */
+    .drill-bar {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      flex-wrap: wrap;
+      gap: 10px;
+    }
+    .drill-bar h3 { font-size: 0.92rem; color: var(--text); }
+    .chord-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fill, minmax(175px, 1fr));
+      gap: 10px;
+    }
+    .chord-card {
+      background: var(--card);
+      border: 1px solid var(--border);
+      border-radius: 10px;
+      padding: 11px 13px;
+      cursor: pointer;
+      transition: 0.15s;
+    }
+    .chord-card:hover { border-color: var(--accent); }
+    .chord-card.active { border-color: var(--accent); background: #272219; box-shadow: 0 0 0 1px var(--accent); }
+    .chord-card .top { display: flex; justify-content: space-between; font-size: 0.72rem; color: var(--muted); }
+    .chord-card .name { font-size: 1.15rem; font-weight: 700; margin-top: 5px; }
+    .chord-card .sub { font-size: 0.76rem; color: var(--muted); margin-top: 4px; }
+
+    .piano-wrap {
+      background: var(--panel);
+      border: 1px solid var(--border);
+      border-radius: 12px;
+      padding: 16px;
+      overflow-x: auto;
+    }
+    .piano {
+      position: relative;
+      display: flex;
+      height: 168px;
+      width: max-content;
+      margin: 0 auto;
+      user-select: none;
+    }
+    .key-white {
+      width: 42px; height: 168px; background: #f8fafc; border: 1px solid #cbd5e1;
+      border-radius: 0 0 6px 6px; position: relative; cursor: pointer;
+      display: flex; flex-direction: column; justify-content: flex-end; align-items: center;
+      padding-bottom: 8px; color: #475569; font-size: 0.7rem; font-weight: 700;
+    }
+    .key-black {
+      width: 28px; height: 106px; background: #1e293b; border: 1px solid #0f172a;
+      border-radius: 0 0 5px 5px; position: absolute; top: 0; z-index: 2; cursor: pointer;
+      display: flex; flex-direction: column; justify-content: flex-end; align-items: center;
+      padding-bottom: 6px; color: #e2e8f0; font-size: 0.64rem; font-weight: 700;
+    }
+    .key-white.lh, .key-black.lh { background: var(--bass); color: #082f49; }
+    .key-white.rh, .key-black.rh { background: var(--rh); color: #1c1917; }
+    .badge { font-size: 0.63rem; background: rgba(0,0,0,0.22); padding: 1px 4px; border-radius: 4px; margin-bottom: 2px; }
+
+    .active-detail {
+      background: var(--panel);
+      border: 1px solid var(--border);
+      border-radius: 12px;
+      padding: 13px 18px;
+      display: flex;
+      flex-wrap: wrap;
+      justify-content: space-between;
+      align-items: center;
+      gap: 10px;
+    }
+    .active-detail .note-line { font-family: ui-monospace, SFMono-Regular, Menlo, monospace; font-size: 0.88rem; color: var(--muted); }
+    .active-detail .tip-line { font-size: 0.9rem; color: #dbeafe; }
+
+    @media (max-width: 900px) {
+      .theory-grid { grid-template-columns: 1fr; }
+      .layout { flex-direction: column; }
+      aside { width: 100%; max-height: 260px; border-right: none; border-bottom: 1px solid var(--border); }
+    }
+  </style>
+</head>
+<body>
+  <nav class="app-nav">
+    <div class="app-brand">🎹 Jazz Piano Studio</div>
+    <div class="nav-pills">
+      <a class="nav-pill" href="./index.html">🎵 Reharm Songbook</a>
+      <a class="nav-pill active" href="./jazz-theory.html">🎓 Jazz Theory Course</a>
+      <a class="nav-pill" href="./midi-to-sheet.html">🎼 MIDI → Sheet</a>
+    </div>
+  </nav>
+
+  <div class="layout">
+    <aside>
+      <div class="progress-box">
+        <div class="progress-top">
+          <span>Course Progress</span>
+          <strong id="progressText">0 / 15</strong>
+        </div>
+        <div class="progress-track"><div id="progressFill" class="progress-fill"></div></div>
+      </div>
+      <div id="syllabusList"></div>
+    </aside>
+
+    <main>
+      <div class="header-row">
+        <div>
+          <h2 id="lessonTitle">—</h2>
+          <div id="lessonBadges" class="badges"></div>
+        </div>
+        <div class="controls">
+          <button class="ctrl" id="toggleSidebarBtn">☰ Hide Syllabus</button>
+          <button class="ctrl" id="prevLessonBtn">← Prev Lesson</button>
+          <button class="ctrl" id="nextLessonBtn">Next Lesson →</button>
+          <button class="ctrl done-btn" id="completeBtn">✓ Mark Complete</button>
+          <button class="ctrl" id="fsBtn">⛶ Fullscreen</button>
+        </div>
+      </div>
+
+      <div class="theory-grid">
+        <div class="box">
+          <h3>Core Concept</h3>
+          <p id="lessonConcept"></p>
+          <div id="lessonFormula" class="formula"></div>
+        </div>
+        <div class="box">
+          <h3>How to Practice (Ballad & Swing)</h3>
+          <ul id="lessonTips" class="tips-list"></ul>
+        </div>
+      </div>
+
+      <div class="drill-bar">
+        <h3 id="drillTitle">Interactive Drill</h3>
+        <div class="controls">
+          <select id="keySelect" class="ctrl" title="Transpose drill to any of 12 keys"></select>
+          <button class="ctrl" id="circleBtn" title="Advance to the next key around the Circle of 4ths">↻ Next Key (4ths)</button>
+          <button class="ctrl" id="playChordBtn">Play Step</button>
+          <button class="ctrl primary" id="playLoopBtn">▶ Play Drill</button>
+        </div>
+      </div>
+
+      <div id="chordGrid" class="chord-grid"></div>
+
+      <div class="piano-wrap">
+        <div id="piano" class="piano"></div>
+      </div>
+
+      <div class="active-detail">
+        <div id="activeTip" class="tip-line"></div>
+        <div id="activeNotes" class="note-line"></div>
+      </div>
+    </main>
+  </div>
+
+  <script>
+    const NOTE_MAP = { C:0,"C#":1,Db:1,D:2,"D#":3,Eb:3,E:4,F:5,"F#":6,Gb:6,G:7,"G#":8,Ab:8,A:9,"A#":10,Bb:10,B:11 };
+    const PC_FLAT  = ["C","Db","D","Eb","E","F","Gb","G","Ab","A","Bb","B"];
+    const PC_SHARP = ["C","C#","D","D#","E","F","F#","G","G#","A","A#","B"];
+    const SHARP_PCS = new Set([7, 2, 9, 4, 11]); // G, D, A, E, B
+
+    // =================== 5-MODULE INTERMEDIATE → ADVANCED JAZZ CURRICULUM ===================
+    const MODULES = [
+      {
+        title: "Module 1 • Shells & Guide-Tone Foundations",
+        lessons: [
+          {
+            id: "m1-shells",
+            title: "1. Root–3rd–7th Shells & Money Range",
+            level: "Intermediate",
+            style: "Jazz Ballads & Swing",
+            concept: "Every jazz chord's identity lives in two notes: the 3rd (major vs. minor) and the 7th (major7 vs. dominant7). Keeping your chord shells in the piano's warm 'money range' (roughly C3–C4) prevents muddiness while leaving your right hand free for melody or soloing.",
+            formula: "Shell = Root (LH) + 3rd & 7th (guide tones)  •  Major ii–V–I: Dm7 → G7 → Cmaj7",
+            tips: [
+              "Play the 3rd and 7th cleanly: notice how F (b3 of Dm7) stays F (b7 of G7) and resolves down a half-step to E (3 of Cmaj7).",
+              "Practice in 2-feel ballad tempo first, then add light Charleston swing hits on beat 1 and the 'and' of 2.",
+              "Tap '↻ Next Key (4ths)' to run this shell drill around all 12 keys."
+            ],
+            drillName: "Major ii–V–I Guide-Tone Shells",
+            bpm: 84,
+            steps: [
+              { label: "ii7", name: "Dm7 (Shell)", bass: "D2", rh: ["F3","C4"], int: ["b3","b7"], tip: "F (b3) & C (b7) define Dm7 cleanly", beats: 4 },
+              { label: "V7",  name: "G7 (Shell)",  bass: "G2", rh: ["F3","B3"], int: ["b7","3"],  tip: "Keep F common; C drops half-step to B!", beats: 4 },
+              { label: "Imaj7", name: "Cmaj7 (Shell)", bass: "C2", rh: ["E3","B3"], int: ["3","7"], tip: "Keep B common; F drops half-step to E!", beats: 4 },
+              { label: "VI7", name: "A7 (Shell)",  bass: "A2", rh: ["G3","C#4"], int: ["b7","3"], tip: "Secondary dominant pulls back to Dm7", beats: 4 }
+            ]
+          },
+          {
+            id: "m1-color",
+            title: "2. Adding the 5th, 9th & 13th to Shells",
+            level: "Intermediate",
+            style: "Jazz Ballads",
+            concept: "Once your 3rd–7th shells are automatic, add one or two color tones (9th or 13th) on top to transform basic lead-sheet chords into lush ballad harmony without losing clarity.",
+            formula: "m9 = R + b3–b7–9   |   13 = R + b7–3–13   |   maj9 = R + 3–7–9",
+            tips: [
+              "Keep the 3rd and 7th on the bottom of your right hand and stack the 9th or 13th on top.",
+              "In ballads, gently roll the chord from bottom to top so the upper color tone rings out like a melody.",
+              "Compare the color jump between Dm7→Dm9 and G7→G13."
+            ],
+            drillName: "Color-Tone Ballad ii–V–I",
+            bpm: 76,
+            steps: [
+              { label: "ii9",   name: "Dm9",   bass: "D2", rh: ["F3","C4","E4"], int: ["b3","b7","9"],  tip: "Add E (9) on top of the F–C shell", beats: 4 },
+              { label: "V13",   name: "G13",   bass: "G2", rh: ["F3","B3","E4"], int: ["b7","3","13"],  tip: "E stays on top as the 13th of G!", beats: 4 },
+              { label: "Imaj9", name: "Cmaj9", bass: "C2", rh: ["E3","B3","D4"], int: ["3","7","9"],    tip: "E drops to D (9) for warm resolution", beats: 4 },
+              { label: "Imaj13",name: "Cmaj13",bass: "C2", rh: ["E3","A3","B3","D4"], int: ["3","13","7","9"], tip: "Full 4-note ballad color on I", beats: 4 }
+            ]
+          },
+          {
+            id: "m1-minor-251",
+            title: "3. Minor ii–V–i Foundations (m7b5 → 7alt → m9)",
+            level: "Intermediate",
+            style: "Jazz Ballads & Swing",
+            concept: "Minor ii–V–i progressions (heard in Autumn Leaves, Summertime, and Moon River) use a half-diminished ii (m7b5) and an altered dominant V (b9, b13) that pulls darkly into a minor tonic.",
+            formula: "iiø7 (Dm7b5) → V7(b9,b13) (G7alt) → im9 (Cm9)",
+            tips: [
+              "Notice the Ab (b5 of Dm7b5) stays right on top as the b9 of G7(b9,b13) before resolving to G (5 of Cm9).",
+              "Practice hearing the tension of the b9 + b13 resolving into a calm Cm9 or Cm(maj9).",
+              "Transpose to G minor and A minor to match Autumn Leaves and Summertime."
+            ],
+            drillName: "Minor ii–V–i in C Minor",
+            bpm: 82,
+            steps: [
+              { label: "iiø7", name: "Dm11(b5)", bass: "D2", rh: ["C3","F3","G3","Ab3"], int: ["b7","b3","11","b5"], tip: "C + F–G–Ab half-diminished cluster", beats: 4 },
+              { label: "V7alt", name: "G7(b9, b13)", bass: "G2", rh: ["B2","Eb3","F3","Ab3"], int: ["3","b13","b7","b9"], tip: "Keep Ab on top! Eb (b13) adds dark pull", beats: 4 },
+              { label: "im9",  name: "Cm9", bass: "C2", rh: ["Bb2","D3","Eb3","G3"], int: ["b7","9","b3","5"], tip: "Ebmaj7 shape over C bass", beats: 4 },
+              { label: "im(maj9)", name: "Cm(maj9)", bass: "C2", rh: ["B2","D3","Eb3","G3"], int: ["7","9","b3","5"], tip: "Noir jazz ballad ending color", beats: 4 }
+            ]
+          }
+        ]
+      },
+      {
+        title: "Module 2 • Bill Evans Rootless Voicings (A & B)",
+        lessons: [
+          {
+            id: "m2-form-a",
+            title: "4. Form A Rootless Voicings (3rd on Bottom)",
+            level: "Intermediate",
+            style: "Jazz Swing & Ballads",
+            concept: "Bill Evans popularized 4-note rootless voicings so the pianist doesn't clash with the bass player (or can play single bass notes in the LH while comping rich chords in the RH). Form A always places the 3rd at the bottom.",
+            formula: "m9 (A): b3–5–b7–9  |  13 (A): 3–13–b7–9  |  maj9 (A): 3–5–7–9",
+            tips: [
+              "Think of Dm9 Form A (F–A–C–E) as simply an Fmaj7 chord!",
+              "Think of Cmaj9 Form A (E–G–B–D) as simply an Em7 chord!",
+              "Practice playing the rootless chord in your LH alone (around Middle C) while improvising a melody in your RH."
+            ],
+            drillName: "Form A Rootless Shapes",
+            bpm: 92,
+            steps: [
+              { label: "m9 (A)", name: "Dm9 — Form A", bass: "D2", rh: ["F3","A3","C4","E4"], int: ["b3","5","b7","9"], tip: "Shortcut: Fmaj7 shape over D", beats: 4 },
+              { label: "13 (A)", name: "G13 — Form A", bass: "G2", rh: ["B3","E4","F4","A4"], int: ["3","13","b7","9"], tip: "3rd on bottom + warm E–F rub inside", beats: 4 },
+              { label: "maj9 (A)", name: "Cmaj9 — Form A", bass: "C2", rh: ["E3","G3","B3","D4"], int: ["3","5","7","9"], tip: "Shortcut: Em7 shape over C", beats: 4 },
+              { label: "maj13 (A)", name: "Cmaj13 — Form A", bass: "C2", rh: ["E3","A3","B3","D4"], int: ["3","13","7","9"], tip: "Replace 5th (G) with 13th (A)", beats: 4 }
+            ]
+          },
+          {
+            id: "m2-form-b",
+            title: "5. Form B Rootless Voicings (7th on Bottom)",
+            level: "Intermediate",
+            style: "Jazz Swing & Ballads",
+            concept: "Form B inverts Form A so the 7th sits on the bottom. Having both Form A and Form B lets you connect ANY two chords with minimal finger movement—never jumping awkwardly around the keyboard.",
+            formula: "m9 (B): b7–9–b3–5  |  13 (B): b7–9–3–13  |  maj9 (B): 7–9–3–5",
+            tips: [
+              "Notice the tight major-2nd/minor-2nd rub in the middle of Form B (like E–F in Dm9 or B–C in Cmaj9) — that's the classic warm jazz crunch!",
+              "Compare Form A and Form B back-to-back to hear how Form B feels slightly darker and more compact."
+            ],
+            drillName: "Form B Rootless Shapes",
+            bpm: 92,
+            steps: [
+              { label: "m9 (B)", name: "Dm9 — Form B", bass: "D2", rh: ["C4","E4","F4","A4"], int: ["b7","9","b3","5"], tip: "E–F minor-2nd rub gives instant jazz warmth", beats: 4 },
+              { label: "13 (B)", name: "G13 — Form B", bass: "G2", rh: ["F3","A3","B3","E4"], int: ["b7","9","3","13"], tip: "A–B major-2nd rub + bright E on top", beats: 4 },
+              { label: "maj9 (B)", name: "Cmaj9 — Form B", bass: "C2", rh: ["B3","D4","E4","G4"], int: ["7","9","3","5"], tip: "7th on bottom — super lush for ballads", beats: 4 },
+              { label: "6/9 (B)", name: "C6/9 — Form B", bass: "C2", rh: ["A3","D4","E4","G4"], int: ["13","9","3","5"], tip: "Drop B→A for classic vintage swing ending", beats: 4 }
+            ]
+          },
+          {
+            id: "m2-ab-flow",
+            title: "6. Seamless A→B→A & B→A→B Voice Leading",
+            level: "Intermediate",
+            style: "Jazz Swing & Ballads",
+            concept: "The secret of pro jazz pianists: alternate Form A and Form B through a ii–V–I so only ONE or TWO fingers move per chord! Your hand barely shifts at all.",
+            formula: "A–B–A: Dm9(A) → G13(B) → Cmaj9(A)   |   B–A–B: Dm9(B) → G13(A) → Cmaj9(B)",
+            tips: [
+              "Watch the keyboard on A→B→A: from Dm9 (F–A–C–E) to G13 (F–A–B–E), ONLY the C moves down a half-step to B!",
+              "From G13 (F–A–B–E) to Cmaj9 (E–G–B–D), the bottom three notes glide smoothly down by step.",
+              "Use '↻ Next Key (4ths)' to drill A–B–A in all 12 keys."
+            ],
+            drillName: "Zero-Jump A→B→A Voice Leading",
+            bpm: 96,
+            steps: [
+              { label: "ii (A)", name: "Dm9 (Form A)", bass: "D2", rh: ["F3","A3","C4","E4"], int: ["b3","5","b7","9"], tip: "Start in Form A (F–A–C–E)", beats: 4 },
+              { label: "V (B)",  name: "G13 (Form B)", bass: "G2", rh: ["F3","A3","B3","E4"], int: ["b7","9","3","13"], tip: "ONLY 1 note moves: C → B!", beats: 4 },
+              { label: "I (A)",  name: "Cmaj9 (Form A)", bass: "C2", rh: ["E3","G3","B3","D4"], int: ["3","5","7","9"], tip: "F→E, A→G, E→D; B stays common!", beats: 4 },
+              { label: "VI (B)", name: "A7(b9, b13)", bass: "A2", rh: ["G3","Bb3","C#4","F4"], int: ["b7","b9","3","b13"], tip: "Altered VI7 glides straight back to Dm9!", beats: 4 }
+            ]
+          },
+          {
+            id: "m2-alt-rootless",
+            title: "7. Altered Dominant & Half-Dim Rootless Voicings",
+            level: "Advanced",
+            style: "Jazz Swing & Ballads",
+            concept: "In minor keys (and spicy major turnarounds), replace plain G13 with G7alt (b9, #9, b13) paired with Dm7b5 rootless voicings for maximum Bill Evans / McCoy Tyner drama.",
+            formula: "m7b5: b3–b5–b7–9(or 11)   |   7alt: 3–b13–b7–#9 (or b7–b9–3–b13)",
+            tips: [
+              "Notice G7(#9, b13) Form A (B–Eb–F–Bb) is just an Ebmaj7/B feel — super easy to grab!",
+              "From Dm11(b5) to G7alt, keep common tones glued while inner voices resolve by half-step."
+            ],
+            drillName: "Altered Minor ii–V–i Rootless Flow",
+            bpm: 86,
+            steps: [
+              { label: "iiø (A)", name: "Dm11(b5)", bass: "D2", rh: ["F3","Ab3","C4","G4"], int: ["b3","b5","b7","11"], tip: "F–Ab–C (Fm triad) + G (11) on top", beats: 4 },
+              { label: "V7alt (B)", name: "G7(b9, b13)", bass: "G2", rh: ["F3","Ab3","B3","Eb4"], int: ["b7","b9","3","b13"], tip: "Keep F–Ab; C→B, G→Eb!", beats: 4 },
+              { label: "i (A)", name: "Cm9", bass: "C2", rh: ["Eb3","G3","Bb3","D4"], int: ["b3","5","b7","9"], tip: "Ebmaj7 shape over C bass", beats: 4 },
+              { label: "V7#9", name: "G7(#9, b13)", bass: "G2", rh: ["B3","Eb4","F4","Bb4"], int: ["3","b13","b7","#9"], tip: "Crunchy Hendrix/jazz #9 + b13 tension", beats: 4 }
+            ]
+          }
+        ]
+      },
+      {
+        title: "Module 3 • Jazz Ballad Harmony & Arranging",
+        lessons: [
+          {
+            id: "m3-backdoor",
+            title: "8. Minor iv Swap & Backdoor bVII13 Cadence",
+            level: "Intermediate",
+            style: "Jazz Ballads",
+            concept: "One of the most recognizable sounds in jazz ballads (Misty, White Christmas, Moon River, There Will Never Be Another You): borrowing the minor iv chord (Fm9) and resolving to I through the backdoor dominant bVII13 (Bb13 → Cmaj9).",
+            formula: "IVmaj9 (Fmaj9) → ivm9 (Fm9) → bVII13 (Bb13) → Imaj9 (Cmaj9)",
+            tips: [
+              "Play this whenever a ballad sits on IV for 2 bars or has a plain V7→I ending.",
+              "Listen to the lush chromatic inner voice descending: A (3 of F) → Ab (b3 of Fm) → G (13 of Bb13 / 5 of C)."
+            ],
+            drillName: "Classic Ballad Backdoor Cadence",
+            bpm: 72,
+            steps: [
+              { label: "IVmaj9", name: "Fmaj9", bass: "F2", rh: ["E3","G3","A3","C4"], int: ["7","9","3","5"], tip: "Warm major IV", beats: 4 },
+              { label: "ivm9", name: "Fm9", bass: "F2", rh: ["Eb3","G3","Ab3","C4"], int: ["b7","9","b3","5"], tip: "Drop E→Eb and A→Ab for instant nostalgia", beats: 4 },
+              { label: "bVII13", name: "Bb13", bass: "Bb2", rh: ["Ab3","C4","D4","G4"], int: ["b7","9","3","13"], tip: "Backdoor dominant — whole-step bass lift to C!", beats: 4 },
+              { label: "Imaj9", name: "Cmaj9", bass: "C2", rh: ["E3","G3","B3","D4"], int: ["3","5","7","9"], tip: "Dreamy resolution home", beats: 4 }
+            ]
+          },
+          {
+            id: "m3-walkdown",
+            title: "9. Chromatic Bass Walkdowns & Stride-Ballad LH",
+            level: "Intermediate",
+            style: "Jazz Ballads",
+            concept: "When a ballad lingers on one chord or moves from iii to ii, connect the bass line chromatically (E → Eb → D → Db → C). Pair it with a gentle stride-ballad LH (low bass on beat 1, mid-range chord on beat 2).",
+            formula: "Em11 → Eb13 (tritone of A7) → Dm11 → Db9#11 (tritone of G7) → Cmaj9",
+            tips: [
+              "Notice how every single bass note steps down by a half-step (E→Eb→D→Db→C) while the RH glides down in parallel!",
+              "You'll recognize this exact move from Silent Night, Have Yourself a Merry Little Christmas, and Fly Me to the Moon."
+            ],
+            drillName: "Chromatic iii–bIII–ii–bII–I Walkdown",
+            bpm: 78,
+            steps: [
+              { label: "iii11", name: "Em11", bass: "E2", rh: ["D3","F#3","G3","A3"], int: ["b7","9","b3","11"], tip: "Starts the chromatic descent on E", beats: 2 },
+              { label: "bIII13", name: "Eb13", bass: "Eb2", rh: ["Db3","F3","G3","C4"], int: ["b7","9","3","13"], tip: "Tritone sub of A7 — bass drops to Eb", beats: 2 },
+              { label: "ii11", name: "Dm11", bass: "D2", rh: ["C3","E3","F3","G3"], int: ["b7","9","b3","11"], tip: "Bass drops to D", beats: 2 },
+              { label: "bII9#11", name: "Db9(#11)", bass: "Db2", rh: ["B2","Eb3","F3","G3"], int: ["b7","9","3","#11"], tip: "Tritone sub of G7 — bass drops to Db", beats: 2 },
+              { label: "Imaj9", name: "Cmaj9(#11)", bass: "C2", rh: ["E3","F#3","B3","D4"], int: ["3","#11","7","9"], tip: "Lands softly on Lydian Cmaj9(#11)", beats: 4 }
+            ]
+          },
+          {
+            id: "m3-intros",
+            title: "10. Lush Jazz Ballad Intros & Outros",
+            level: "Intermediate",
+            style: "Jazz Ballads",
+            concept: "Never start a ballad cold! A classic 4-bar turnaround intro (I – VI – ii – V with chromatic subs) sets the tempo and mood, while a Lydian #11 or bVI→bVII→I tag creates a concert-hall ending.",
+            formula: "Outro Tag: Abmaj9(#11) → Bb13 → Cmaj9(#11)   (Mario/Jazz cinematic lift!)",
+            tips: [
+              "Slow down (ritardando) on the last two chords and roll the final Cmaj9(#11) slowly from low C2 up to F#4.",
+              "Try this exact 3-chord outro on the end of any major ballad in the Songbook."
+            ],
+            drillName: "Concert Ballad Outro Tag (bVI → bVII → I)",
+            bpm: 68,
+            steps: [
+              { label: "iii11", name: "Em11", bass: "E2", rh: ["D3","F#3","G3","A3"], int: ["b7","9","b3","11"], tip: "Deceptive lift instead of ending on C", beats: 2 },
+              { label: "bVImaj9", name: "Abmaj9(#11)", bass: "Ab2", rh: ["G3","Bb3","C4","D4"], int: ["7","9","3","#11"], tip: "Dramatic modal-interchange shimmer", beats: 4 },
+              { label: "bVII13", name: "Bb13", bass: "Bb2", rh: ["Ab3","C4","D4","G4"], int: ["b7","9","3","13"], tip: "Warm whole-step climb toward home", beats: 4 },
+              { label: "Imaj9#11", name: "Cmaj9(#11)", bass: "C2", rh: ["E3","F#3","B3","D4"], int: ["3","#11","7","9"], tip: "Roll slowly for a Bill Evans finish", beats: 4 }
+            ]
+          }
+        ]
+      },
+      {
+        title: "Module 4 • Modern Voicings & Reharmonization",
+        lessons: [
+          {
+            id: "m4-tritone",
+            title: "11. Tritone Substitution & Lydian Dominant (#11)",
+            level: "Advanced",
+            style: "Reharmonization",
+            concept: "Two dominant 7th chords a tritone apart (G7 and Db7) share the EXACT same 3rd and 7th (B and F — just swapped!). Replacing V7 with bII7(#11) turns a standard ii–V–I into a sleek chromatic bass line.",
+            formula: "G7 (tritone: B–F)  ⇄  Db7#11 (tritone: F–B)  •  Dm9 → Db13(#11) → Cmaj9",
+            tips: [
+              "Keep your RH almost frozen while your LH walks D → Db → C!",
+              "Add the #11 (G on Db7) to make the tritone sub sparkle with Lydian Dominant color."
+            ],
+            drillName: "Tritone-Sub ii–bII–I",
+            bpm: 90,
+            steps: [
+              { label: "ii9", name: "Dm9", bass: "D2", rh: ["F3","A3","C4","E4"], int: ["b3","5","b7","9"], tip: "Standard Dm9 Form A", beats: 4 },
+              { label: "bII7#11", name: "Db9(#11)", bass: "Db2", rh: ["F3","G3","B3","Eb4"], int: ["3","#11","b7","9"], tip: "Same F & B tritone as G7 + G (#11) shimmer!", beats: 4 },
+              { label: "Imaj9", name: "Cmaj9", bass: "C2", rh: ["E3","G3","B3","D4"], int: ["3","5","7","9"], tip: "Half-step resolution in bass and outer voices", beats: 4 },
+              { label: "bII13", name: "Db13(#11)", bass: "Db2", rh: ["B2","Eb3","F3","G3","Bb3"], int: ["b7","9","3","#11","13"], tip: "Full 5-note modern tritone sub", beats: 4 }
+            ]
+          },
+          {
+            id: "m4-quartal",
+            title: "12. 5-Note Quartal Voicings ('So What' & Modern 4ths)",
+            level: "Advanced",
+            style: "Modern Jazz & Swing",
+            concept: "Instead of stacking 3rds, McCoy Tyner and Bill Evans stack 4ths! The iconic 'So What' voicing stacks three perfect 4ths topped by a major 3rd—giving minor and dominant chords an open, modern modal ring.",
+            formula: "So What (m11): R–4–b7–b3–5  (e.g. Dm11: D–G–C–F–A, or rootless E–A–D–G–B)",
+            tips: [
+              "Split 2 notes in LH + 3 notes in RH, or play 4-note quartals in RH over a single bass note.",
+              "Slide the exact same quartal shape up a whole step inside D Dorian (Dm11 → Em11) for instant modal jazz comping!"
+            ],
+            drillName: "Modal Quartal & 'So What' Voicings",
+            bpm: 100,
+            steps: [
+              { label: "So What 1", name: "Dm11 (Quartal)", bass: "D2", rh: ["G3","C4","F4","A4"], int: ["11","b7","b3","5"], tip: "Three 4ths + major 3rd on top (Miles Davis 'So What')", beats: 4 },
+              { label: "So What 2", name: "Em11 / D (Dorian)", bass: "D2", rh: ["A3","D4","G4","B4"], int: ["5","1","11","13"], tip: "Move every RH note up 1 scale step over D pedal!", beats: 4 },
+              { label: "V7 Quartal", name: "G13sus4 (Quartal)", bass: "G2", rh: ["F3","A3","D4","G4"], int: ["b7","9","5","1"], tip: "Open quartal dominant — no harsh tritone clash", beats: 4 },
+              { label: "I Quartal", name: "C6/9 (Quartal)", bass: "C2", rh: ["E3","A3","D4","G4"], int: ["3","13","9","5"], tip: "Pure stacked 4ths (E–A–D–G) over C!", beats: 4 }
+            ]
+          },
+          {
+            id: "m4-upper",
+            title: "13. Upper-Structure Triads Over Dominant 7th",
+            level: "Advanced",
+            style: "Jazz Ballads & Swing",
+            concept: "Want instant pro-level altered dominants without memorizing complex formulas? Play the tritone shell (3 & b7) in your LH and stack a simple major triad in your RH! Different triads unlock completely different colors.",
+            formula: "US VI (E maj / G7) = 13, b9   |   US bVI (Eb maj / G7) = b13, #9   |   US II (A maj / G7) = 9, #11, 13",
+            tips: [
+              "Over G7 (LH: F–B): play an E major triad (E–G#–B) for gospel/ballad G13(b9)!",
+              "Over G7 (LH: F–B): play an Eb major triad (Eb–G–Bb) for dark altered G7(#9, b13)!",
+              "Over G7 (LH: F–B): play an A major triad (A–C#–E) for bright Lydian G13(#11)!"
+            ],
+            drillName: "3 Essential Upper-Structure Triads on G7",
+            bpm: 82,
+            steps: [
+              { label: "US VI", name: "G13(b9) — E Triad", bass: "G2", rh: ["F3","Ab3","B3","E4"], int: ["b7","b9","3","13"], tip: "E major triad (G#/Ab–B–E) over G–F", beats: 4 },
+              { label: "US bVI", name: "G7(#9, b13) — Eb Triad", bass: "G2", rh: ["F3","Bb3","Eb4","G4"], int: ["b7","#9","b13","1"], tip: "Eb major triad (Bb–Eb–G) over G–F", beats: 4 },
+              { label: "US II", name: "G13(#11) — A Triad", bass: "G2", rh: ["F3","A3","C#4","E4"], int: ["b7","9","#11","13"], tip: "A major triad (A–C#–E) over G–F", beats: 4 },
+              { label: "US bV", name: "G7(b9, #11) — Db Triad", bass: "G2", rh: ["F3","Ab3","Db4","F4"], int: ["b7","b9","#11","b7"], tip: "Db major triad creates intense symmetrical diminished sound", beats: 4 }
+            ]
+          }
+        ]
+      },
+      {
+        title: "Module 5 • Jazz Swing, Walking Bass & Improv",
+        lessons: [
+          {
+            id: "m5-walking",
+            title: "14. Walking Bass + Swing Comping Patterns",
+            level: "Intermediate",
+            style: "Jazz Swing",
+            concept: "Great solo jazz swing pairs a steady 4-beat LH walking bass (root → 3rd → 5th → chromatic approach to the next root) with syncopated RH rootless voicings hitting the 'and' of 2 and beat 4.",
+            formula: "Walk: 1 – 3 – 5 – (b2 or 7 approach)   •   Comping: Charleston (1, & of 2) & Anticipation (& of 4)",
+            tips: [
+              "Start with a '2-feel' bass (roots & 5ths on beats 1 and 3) before moving to full 4-beat walking bass.",
+              "Always aim beat 4 a half-step above or below the NEXT chord's root—that magnetic pull makes your bass line swing!"
+            ],
+            drillName: "Walking Bass + Rootless Swing Comping",
+            bpm: 118,
+            steps: [
+              { label: "Beat 1–2", name: "Dm9 (Root→3rd)", bass: "D2", rh: ["F3","A3","C4","E4"], int: ["b3","5","b7","9"], tip: "Hit Dm9 on beat 1 with D in bass", beats: 2 },
+              { label: "Beat 3–4", name: "Dm9 → Ab approach", bass: "Ab2", rh: ["F3","A3","C4","E4"], int: ["b3","5","b7","9"], tip: "Beat 4 bass Ab slides half-step down to G!", beats: 2 },
+              { label: "Beat 1–2", name: "G13 (Root→3rd)", bass: "G2", rh: ["F3","A3","B3","E4"], int: ["b7","9","3","13"], tip: "Syncopated comping hit on the 'and' of 2", beats: 2 },
+              { label: "Beat 3–4", name: "G13 → Db approach", bass: "Db2", rh: ["F3","A3","B3","E4"], int: ["b7","9","3","13"], tip: "Beat 4 bass Db slides half-step down to C!", beats: 2 },
+              { label: "Bar 3", name: "Cmaj9 (Home)", bass: "C2", rh: ["E3","G3","B3","D4"], int: ["3","5","7","9"], tip: "Clean landing on Cmaj9", beats: 4 }
+            ]
+          },
+          {
+            id: "m5-mixoblues",
+            title: "15. Soloing Over ii–V–I: Mixo-Blues & Altered Scales",
+            level: "Advanced",
+            style: "Jazz Improv",
+            concept: "Instead of thinking of a new scale for every bar, use the 9-note Mixo-Blues scale over a major ii–V–I (combining Mixolydian + major/minor blues notes) for instant bluesy jazz lines—and switch to the Altered scale on V7alt for modern tension!",
+            formula: "C Major / G Mixo-Blues: C–D–Eb–E–F–F#–G–A–Bb   |   G Altered: G–Ab–Bb–B–Db–Eb–F",
+            tips: [
+              "Target chord tones (3rds, 7ths, 9ths) on strong beats (1 and 3) and use chromatic/blues notes as passing tones on off-beats.",
+              "Add grace-note slides (Eb→E on Cmaj9, or F#→G) for authentic jazz phrasing.",
+              "Practice soloing in two zones: Lower Position (middle register) and Upper Position (one octave higher) to build a story."
+            ],
+            drillName: "Improv Scale Colors Over ii–V–I",
+            bpm: 96,
+            steps: [
+              { label: "D Dorian", name: "Dm9 — Dorian Color", bass: "D2", rh: ["F3","A3","B3","C4","E4"], int: ["b3","5","13","b7","9"], tip: "Highlight the natural 6th (B) & 9th (E) over Dm9", beats: 4 },
+              { label: "G Mixo-Blues", name: "G13 — Bluesy Swing", bass: "G2", rh: ["F3","A3","Bb3","B3","E4"], int: ["b7","9","#9","3","13"], tip: "Slide Bb→B (blue note to 3rd!) over G13", beats: 4 },
+              { label: "G Altered", name: "G7alt — Modern Tension", bass: "G2", rh: ["Ab3","Bb3","B3","Db4","Eb4"], int: ["b9","#9","3","#11","b13"], tip: "All 4 altered tensions (= Ab melodic minor!)", beats: 4 },
+              { label: "C Lydian", name: "Cmaj9#11 — Resolution", bass: "C2", rh: ["E3","F#3","G3","B3","D4"], int: ["3","#11","5","7","9"], tip: "Resolve cleanly onto E, G, B, or D", beats: 4 }
+            ]
+          }
+        ]
+      }
+    ];
+
+    const ALL_LESSONS = MODULES.flatMap((m, mi) => m.lessons.map((l) => ({ ...l, modTitle: m.title, modIdx: mi })));
+    const PROGRESS_KEY = "jazz_course_completed_v1";
+    let completedSet = new Set();
+    try { completedSet = new Set(JSON.parse(localStorage.getItem(PROGRESS_KEY) || "[]")); } catch (_) {}
+
+    let lessonIdx = 0;
+    let stepIdx = 0;
+    let transposeSemi = 0;
+    let isPlaying = false, playTimer = null;
+
+    // =================== TRANSPOSITION HELPERS ===================
+    function noteToMidi(n) {
+      const m = n.match(/^([A-G][#b]?)(-?\d)$/);
+      return m ? (parseInt(m[2], 10) + 1) * 12 + NOTE_MAP[m[1]] : 60;
+    }
+    function midiToFreq(m) { return 440 * Math.pow(2, (m - 69) / 12); }
+    function midiToName(midi, sharp) {
+      return (sharp ? PC_SHARP : PC_FLAT)[((midi % 12) + 12) % 12] + (Math.floor(midi / 12) - 1);
+    }
+    function transposeName(text, semi, sharp) {
+      if (!semi) return text;
+      const names = sharp ? PC_SHARP : PC_FLAT;
+      return text.replace(/\b([A-G][#b]?)(?=(m|maj|dim|aug|sus|add|6|7|9|11|13|\(|\/|\s|$))/g, (m, root) => {
+        const pc = NOTE_MAP[root];
+        return pc === undefined ? m : names[((pc + semi) % 12 + 12) % 12];
+      });
+    }
+    function getStep(raw) {
+      if (!transposeSemi) return raw;
+      const targetPc = ((transposeSemi % 12) + 12) % 12;
+      const sharp = SHARP_PCS.has(targetPc);
+      let bassM = noteToMidi(raw.bass) + transposeSemi;
+      let rhMs = raw.rh.map((n) => noteToMidi(n) + transposeSemi);
+      while (Math.max(...rhMs) > 79) { rhMs = rhMs.map((m) => m - 12); bassM -= 12; }
+      while (bassM < 36) { bassM += 12; if (Math.min(...rhMs) <= bassM) rhMs = rhMs.map((m) => m + 12); }
+      while (Math.max(...rhMs) > 79) { rhMs = rhMs.map((m) => m - 12); }
+      return {
+        ...raw,
+        name: transposeName(raw.name, transposeSemi, sharp),
+        bass: midiToName(bassM, sharp),
+        rh: rhMs.map((m) => midiToName(m, sharp)),
+      };
+    }
+
+    // =================== ZERO-CRACKLE ANDROID AUDIO ===================
+    let audioCtx = null, masterBus = null, activeVoices = [];
+    function ensureAudio() {
+      if (!audioCtx) {
+        const AC = window.AudioContext || window.webkitAudioContext;
+        try { audioCtx = new AC({ latencyHint: "playback" }); } catch (_) { audioCtx = new AC(); }
+        masterBus = audioCtx.createGain();
+        masterBus.gain.value = 0.85;
+        const lpf = audioCtx.createBiquadFilter();
+        lpf.type = "lowpass";
+        lpf.frequency.value = 2800;
+        const dry = audioCtx.createGain(); dry.gain.value = 0.88;
+        const delay = audioCtx.createDelay(0.3); delay.delayTime.value = 0.11;
+        const fb = audioCtx.createGain(); fb.gain.value = 0.16;
+        const wet = audioCtx.createGain(); wet.gain.value = 0.13;
+        masterBus.connect(lpf);
+        lpf.connect(dry); dry.connect(audioCtx.destination);
+        lpf.connect(delay); delay.connect(fb); fb.connect(delay); delay.connect(wet); wet.connect(audioCtx.destination);
+      }
+      if (audioCtx.state === "suspended") audioCtx.resume();
+    }
+    function releaseVoices(fade = 0.07) {
+      if (!audioCtx || !activeVoices.length) return;
+      const now = audioCtx.currentTime;
+      activeVoices.forEach(({ g, stop }) => {
+        try {
+          if (g.gain.cancelAndHoldAtTime) g.gain.cancelAndHoldAtTime(now);
+          else g.gain.cancelScheduledValues(now);
+          g.gain.linearRampToValueAtTime(0, now + fade);
+          stop(now + fade + 0.03);
+        } catch (_) {}
+      });
+      activeVoices = [];
+    }
+    function playNotes(notes, durSec = 1.6, single = false) {
+      ensureAudio();
+      if (!single) releaseVoices(0.07);
+      const startBase = audioCtx.currentTime + 0.04;
+      const midis = notes.map((n) => (typeof n === "number" ? n : noteToMidi(n))).sort((a, b) => a - b);
+      const roll = midis.length > 1 ? 0.016 : 0;
+      midis.forEach((m, i) => {
+        const st = startBase + i * roll;
+        const end = st + durSec + 0.22;
+        const freq = midiToFreq(m);
+        const vel = i === 0 && midis.length > 1 ? 0.95 : 0.78;
+        const g = audioCtx.createGain();
+        g.connect(masterBus);
+        const o1 = audioCtx.createOscillator(); o1.type = "sine"; o1.frequency.value = freq; o1.connect(g);
+        const o2 = audioCtx.createOscillator(); o2.type = "sine"; o2.frequency.value = freq * 2;
+        const g2 = audioCtx.createGain(); g2.gain.setValueAtTime(0.18, st); g2.gain.exponentialRampToValueAtTime(0.01, st + 0.35);
+        o2.connect(g2); g2.connect(g);
+        g.gain.setValueAtTime(0, st);
+        g.gain.linearRampToValueAtTime(vel * 0.16, st + 0.014);
+        g.gain.exponentialRampToValueAtTime(vel * 0.08, st + Math.min(durSec * 0.65, 0.9));
+        g.gain.linearRampToValueAtTime(0, end);
+        o1.start(st); o2.start(st); o1.stop(end + 0.04); o2.stop(end + 0.04);
+        activeVoices.push({ g, stop: (t) => { try { o1.stop(t); o2.stop(t); } catch (_) {} } });
+      });
+    }
+
+    // =================== PIANO & RENDER ===================
+    function buildPiano(bassNote, rhNotes, intervals) {
+      const piano = document.getElementById("piano");
+      piano.innerHTML = "";
+      const bassMidi = noteToMidi(bassNote);
+      const rhMap = new Map();
+      rhNotes.forEach((n, i) => rhMap.set(noteToMidi(n), { label: n.replace(/\d/, ""), int: intervals[i] || "" }));
+      let whiteIndex = 0;
+      for (let midi = 36; midi <= 79; midi++) {
+        const isBlack = [1,3,6,8,10].includes(midi % 12);
+        const key = document.createElement("div");
+        key.className = isBlack ? "key-black" : "key-white";
+        if (isBlack) key.style.left = (whiteIndex * 42 - 14) + "px";
+        else whiteIndex++;
+        if (midi === bassMidi) {
+          key.classList.add("lh");
+          key.innerHTML = `<span class="badge">LH</span><span>${bassNote.replace(/\d/,"")}</span>`;
+        } else if (rhMap.has(midi)) {
+          const info = rhMap.get(midi);
+          key.classList.add("rh");
+          key.innerHTML = `<span class="badge">${info.int}</span><span>${info.label}</span>`;
+        }
+        key.onclick = () => playNotes([midi], 1.1, true);
+        piano.appendChild(key);
+      }
+    }
+
+    function stopLoop() {
+      isPlaying = false;
+      clearTimeout(playTimer);
+      releaseVoices(0.12);
+      document.getElementById("playLoopBtn").textContent = "▶ Play Drill";
+    }
+
+    function renderSyllabus() {
+      const pct = Math.round((completedSet.size / ALL_LESSONS.length) * 100);
+      document.getElementById("progressText").textContent = `${completedSet.size} / ${ALL_LESSONS.length}`;
+      document.getElementById("progressFill").style.width = `${pct}%`;
+
+      let idx = 0;
+      document.getElementById("syllabusList").innerHTML = MODULES.map((m) => `
+        <div class="mod-group">
+          <div class="mod-title">${m.title}</div>
+          ${m.lessons.map((l) => {
+            const myIdx = idx++;
+            const done = completedSet.has(l.id);
+            return `
+              <button class="lesson-btn ${myIdx === lessonIdx ? "active" : ""}" onclick="selectLesson(${myIdx})">
+                <div class="l-top">
+                  <span class="l-name">${l.title}</span>
+                  ${done ? `<span class="check-dot">✓</span>` : ""}
+                </div>
+                <span class="l-meta">${l.level} • ${l.style}</span>
+              </button>
+            `;
+          }).join("")}
+        </div>
+      `).join("");
+    }
+
+    function renderKeySelect() {
+      const sel = document.getElementById("keySelect");
+      const targetPc = ((transposeSemi % 12) + 12) % 12;
+      sel.innerHTML = Array.from({ length: 12 }, (_, pc) => {
+        const name = (SHARP_PCS.has(pc) ? PC_SHARP[pc] : PC_FLAT[pc]);
+        return `<option value="${pc}" ${pc === targetPc ? "selected" : ""}>Key: ${name}${pc === 0 ? " (orig)" : ""}</option>`;
+      }).join("");
+    }
+
+    function render() {
+      const lesson = ALL_LESSONS[lessonIdx];
+      const step = getStep(lesson.steps[stepIdx]);
+
+      renderSyllabus();
+      renderKeySelect();
+
+      document.getElementById("lessonTitle").textContent = lesson.title;
+      document.getElementById("lessonBadges").innerHTML = `
+        <span class="badge-pill ${lesson.level === "Advanced" ? "adv" : "inter"}">${lesson.level}</span>
+        <span class="badge-pill style">${lesson.style}</span>
+        <span class="badge-pill">${lesson.modTitle.split("•")[0].trim()}</span>
+      `;
+      document.getElementById("lessonConcept").textContent = lesson.concept;
+      document.getElementById("lessonFormula").textContent = lesson.formula;
+      document.getElementById("lessonTips").innerHTML = lesson.tips.map((t) => `<li>${t}</li>`).join("");
+
+      const targetPc = ((transposeSemi % 12) + 12) % 12;
+      const keyName = SHARP_PCS.has(targetPc) ? PC_SHARP[targetPc] : PC_FLAT[targetPc];
+      document.getElementById("drillTitle").textContent = `${lesson.drillName} — Key of ${keyName}`;
+
+      const done = completedSet.has(lesson.id);
+      const cBtn = document.getElementById("completeBtn");
+      cBtn.classList.toggle("completed", done);
+      cBtn.textContent = done ? "✓ Completed" : "✓ Mark Complete";
+
+      document.getElementById("chordGrid").innerHTML = lesson.steps.map((raw, i) => {
+        const st = getStep(raw);
+        return `
+          <div class="chord-card ${i === stepIdx ? "active" : ""}" onclick="selectStep(${i}, true)">
+            <div class="top"><span>${st.label}</span><span>${st.beats} beats</span></div>
+            <div class="name">${st.name}</div>
+            <div class="sub">${st.rh.map((n) => n.replace(/\d/,"")).join(" – ")}</div>
+          </div>
+        `;
+      }).join("");
+
+      document.getElementById("activeTip").textContent = step.tip;
+      document.getElementById("activeNotes").textContent = `LH: ${step.bass}  |  RH: ${step.rh.join(" – ")}`;
+      buildPiano(step.bass, step.rh, step.int);
+    }
+
+    window.selectLesson = (i) => {
+      stopLoop();
+      lessonIdx = i;
+      stepIdx = 0;
+      transposeSemi = 0;
+      render();
+    };
+    window.selectStep = (i, sound = false) => {
+      stopLoop();
+      stepIdx = i;
+      render();
+      if (sound) {
+        const st = getStep(ALL_LESSONS[lessonIdx].steps[stepIdx]);
+        playNotes([st.bass, ...st.rh]);
+      }
+    };
+
+    function playDrillLoop() {
+      if (isPlaying) { stopLoop(); return; }
+      isPlaying = true;
+      document.getElementById("playLoopBtn").textContent = "■ Stop";
+      const run = () => {
+        if (!isPlaying) return;
+        const lesson = ALL_LESSONS[lessonIdx];
+        const st = getStep(lesson.steps[stepIdx]);
+        render();
+        const ms = (60000 / (lesson.bpm || 90)) * (st.beats || 4);
+        playNotes([st.bass, ...st.rh], ms / 1000);
+        playTimer = setTimeout(() => {
+          stepIdx = (stepIdx + 1) % lesson.steps.length;
+          run();
+        }, ms);
+      };
+      run();
+    }
+
+    document.getElementById("playChordBtn").onclick = () => {
+      const st = getStep(ALL_LESSONS[lessonIdx].steps[stepIdx]);
+      playNotes([st.bass, ...st.rh]);
+    };
+    document.getElementById("playLoopBtn").onclick = playDrillLoop;
+    document.getElementById("prevLessonBtn").onclick = () => selectLesson((lessonIdx - 1 + ALL_LESSONS.length) % ALL_LESSONS.length);
+    document.getElementById("nextLessonBtn").onclick = () => selectLesson((lessonIdx + 1) % ALL_LESSONS.length);
+    document.getElementById("completeBtn").onclick = () => {
+      const id = ALL_LESSONS[lessonIdx].id;
+      if (completedSet.has(id)) completedSet.delete(id); else completedSet.add(id);
+      localStorage.setItem(PROGRESS_KEY, JSON.stringify(Array.from(completedSet)));
+      render();
+    };
+    document.getElementById("keySelect").onchange = (e) => {
+      let diff = parseInt(e.target.value, 10);
+      if (diff > 6) diff -= 12;
+      transposeSemi = diff;
+      render();
+      if (!isPlaying) {
+        const st = getStep(ALL_LESSONS[lessonIdx].steps[stepIdx]);
+        playNotes([st.bass, ...st.rh]);
+      }
+    };
+    document.getElementById("circleBtn").onclick = () => {
+      const curPc = ((transposeSemi % 12) + 12) % 12;
+      let nextPc = (curPc + 5) % 12; // Circle of 4ths: C→F→Bb→Eb→Ab→Db...
+      if (nextPc > 6) nextPc -= 12;
+      transposeSemi = nextPc;
+      render();
+      if (!isPlaying) {
+        const st = getStep(ALL_LESSONS[lessonIdx].steps[stepIdx]);
+        playNotes([st.bass, ...st.rh]);
+      }
+    };
+    document.getElementById("toggleSidebarBtn").onclick = () => {
+      const hidden = document.body.classList.toggle("sidebar-hidden");
+      document.getElementById("toggleSidebarBtn").textContent = hidden ? "☰ Show Syllabus" : "☰ Hide Syllabus";
+    };
+    const fsBtn = document.getElementById("fsBtn");
+    fsBtn.onclick = () => {
+      const isFs = !!(document.fullscreenElement || document.webkitFullscreenElement);
+      if (!isFs) (document.documentElement.requestFullscreen || document.documentElement.webkitRequestFullscreen)?.call(document.documentElement);
+      else (document.exitFullscreen || document.webkitExitFullscreen)?.call(document);
+    };
+    document.addEventListener("fullscreenchange", () => {
+      fsBtn.textContent = document.fullscreenElement ? "✕ Exit Full" : "⛶ Fullscreen";
+    });
+
+    render();
+  </script>
+</body>
+</html>

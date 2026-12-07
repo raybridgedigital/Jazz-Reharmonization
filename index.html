@@ -22,8 +22,49 @@
       background: var(--bg);
       color: var(--text);
       display: flex;
+      flex-direction: column;
       min-height: 100vh;
     }
+    .app-nav {
+      background: #0b0e14;
+      border-bottom: 1px solid var(--border);
+      padding: 10px 20px;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 12px;
+      flex-wrap: wrap;
+    }
+    .app-brand {
+      font-weight: 800;
+      font-size: 0.98rem;
+      color: var(--accent);
+      letter-spacing: 0.3px;
+      display: flex;
+      align-items: center;
+      gap: 8px;
+    }
+    .nav-pills {
+      display: flex;
+      gap: 6px;
+      background: var(--panel);
+      padding: 4px;
+      border-radius: 10px;
+      border: 1px solid var(--border);
+    }
+    .nav-pill {
+      text-decoration: none;
+      color: var(--muted);
+      font-size: 0.82rem;
+      font-weight: 700;
+      padding: 6px 14px;
+      border-radius: 7px;
+      transition: 0.15s;
+      white-space: nowrap;
+    }
+    .nav-pill:hover { color: var(--text); background: rgba(255,255,255,0.05); }
+    .nav-pill.active { background: var(--accent); color: #111; }
+    .app-body { display: flex; flex: 1; min-height: calc(100vh - 54px); }
     aside {
       width: 270px;
       background: var(--panel);
@@ -33,7 +74,7 @@
       flex-direction: column;
       gap: 12px;
       flex-shrink: 0;
-      max-height: 100vh;
+      max-height: calc(100vh - 54px);
       overflow-y: auto;
     }
     body.sidebar-hidden aside { display: none; }
@@ -234,14 +275,24 @@
       margin-bottom: 2px;
     }
     @media (max-width: 780px) {
-      body { flex-direction: column; }
-      aside { width: 100%; border-right: none; border-bottom: 1px solid var(--border); }
+      .app-body { flex-direction: column; }
+      aside { width: 100%; max-height: 240px; border-right: none; border-bottom: 1px solid var(--border); }
     }
   </style>
 </head>
 <body>
+  <nav class="app-nav">
+    <div class="app-brand">🎹 Jazz Piano Studio</div>
+    <div class="nav-pills">
+      <a class="nav-pill active" href="./index.html">🎵 Reharm Songbook</a>
+      <a class="nav-pill" href="./jazz-theory.html">🎓 Jazz Theory Course</a>
+      <a class="nav-pill" href="./midi-to-sheet.html">🎼 MIDI → Sheet</a>
+    </div>
+  </nav>
+
+  <div class="app-body">
   <aside>
-    <h1>Jazz Reharm Songbook</h1>
+    <h1>Songbook</h1>
     <div id="filterBar" class="filter-bar">
       <button class="filter-btn active" onclick="setFilter('all')">All</button>
       <button class="filter-btn" onclick="setFilter('christmas')">Christmas</button>
@@ -257,7 +308,6 @@
         <div id="songMeta" style="color: var(--muted); font-size: 0.88rem; margin-top: 2px;"></div>
       </div>
       <div class="controls">
-        <a class="ctrl" href="./midi-to-sheet.html" style="text-decoration:none;display:inline-flex;align-items:center;">🎼 MIDI → Sheet</a>
         <button class="ctrl" id="toggleSidebarBtn" title="Hide or show song list">☰ Hide Songs</button>
         <button class="ctrl" id="toggleScoreBtn" title="Show or hide music score">🎼 Hide Score</button>
         <button class="ctrl" id="fullscreenBtn" title="Toggle fullscreen mode">⛶ Fullscreen</button>
@@ -315,6 +365,7 @@
       <div id="activeNotes" class="notes-readout"></div>
     </div>
   </main>
+  </div>
 
   <script>
     const NOTE_MAP = { C:0, "C#":1, Db:1, D:2, "D#":3, Eb:3, E:4, F:5, "F#":6, Gb:6, G:7, "G#":8, Ab:8, A:9, "A#":10, Bb:10, B:11 };
