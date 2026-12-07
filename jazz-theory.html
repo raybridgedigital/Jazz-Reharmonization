@@ -339,6 +339,12 @@
       <div class="drill-bar">
         <h3 id="drillTitle">Interactive Drill</h3>
         <div class="controls">
+          <select id="soundSelect" class="ctrl" title="Instrument sound">
+            <option value="grand" selected>Grand Piano (Real)</option>
+            <option value="piano">Soft Jazz Piano</option>
+            <option value="rhodes">Rhodes EP</option>
+          </select>
+          <span id="soundStatus" style="font-size:0.74rem;color:var(--accent);"></span>
           <select id="keySelect" class="ctrl" title="Transpose drill to any of 12 keys"></select>
           <button class="ctrl" id="circleBtn" title="Advance to the next key around the Circle of 4ths">↻ Next Key (4ths)</button>
           <button class="ctrl" id="playChordBtn">Play Step</button>
@@ -747,8 +753,19 @@
       };
     }
 
-    // =================== ZERO-CRACKLE ANDROID AUDIO ===================
+    // =================== ZERO-CRACKLE ANDROID PIANO ENGINE ===================
     let audioCtx = null, masterBus = null, activeVoices = [];
+    let currentSound = "grand";
+    const grandSamples = new Map();
+    let grandState = "idle";
+    const SALAMANDER_URL = "https://tonejs.github.io/audio/salamander/";
+    const SALAMANDER_NOTES = [
+      ["C2", 36], ["Ds2", 39], ["Fs2", 42], ["A2", 45],
+      ["C3", 48], ["Ds3", 51], ["Fs3", 54], ["A3", 57],
+      ["C4", 60], ["Ds4", 63], ["Fs4", 66], ["A4", 69],
+      ["C5", 72], ["Ds5", 75], ["Fs5", 78], ["A5", 81],
+    ];
+
     function ensureAudio() {
       if (!audioCtx) {
         const AC = window.AudioContext || window.webkitAudioContext;
@@ -767,7 +784,34 @@
         lpf.connect(delay); delay.connect(fb); fb.connect(delay); delay.connect(wet); wet.connect(audioCtx.destination);
       }
       if (audioCtx.state === "suspended") audioCtx.resume();
+      if (currentSound === "grand" && grandState === "idle") loadGrandPiano();
     }
+
+    async function loadGrandPiano() {
+      if (grandState === "ready" || grandState === "loading") return;
+      ensureAudio();
+      grandState = "loading";
+      const st = document.getElementById("soundStatus");
+      st.textContent = "Loading piano...";
+      let loaded = 0;
+      try {
+        await Promise.all(SALAMANDER_NOTES.map(async ([name, midi]) => {
+          const res = await fetch(`${SALAMANDER_URL}${name}.mp3`);
+          if (!res.ok) throw new Error("HTTP " + res.status);
+          const decoded = await audioCtx.decodeAudioData(await res.arrayBuffer());
+          grandSamples.set(midi, decoded);
+          loaded++;
+          st.textContent = `Loading piano (${loaded}/${SALAMANDER_NOTES.length})...`;
+        }));
+        grandState = "ready";
+        st.textContent = "";
+      } catch (_) {
+        grandState = "error";
+        st.textContent = "Offline — Soft Piano";
+        setTimeout(() => { if (st.textContent.startsWith("Offline")) st.textContent = ""; }, 3000);
+      }
+    }
+
     function releaseVoices(fade = 0.07) {
       if (!audioCtx || !activeVoices.length) return;
       const now = audioCtx.currentTime;
@@ -781,6 +825,7 @@
       });
       activeVoices = [];
     }
+
     function playNotes(notes, durSec = 1.6, single = false) {
       ensureAudio();
       if (!single) releaseVoices(0.07);
@@ -789,21 +834,50 @@
       const roll = midis.length > 1 ? 0.016 : 0;
       midis.forEach((m, i) => {
         const st = startBase + i * roll;
-        const end = st + durSec + 0.22;
+        const end = st + durSec + 0.24;
         const freq = midiToFreq(m);
         const vel = i === 0 && midis.length > 1 ? 0.95 : 0.78;
         const g = audioCtx.createGain();
         g.connect(masterBus);
-        const o1 = audioCtx.createOscillator(); o1.type = "sine"; o1.frequency.value = freq; o1.connect(g);
-        const o2 = audioCtx.createOscillator(); o2.type = "sine"; o2.frequency.value = freq * 2;
-        const g2 = audioCtx.createGain(); g2.gain.setValueAtTime(0.18, st); g2.gain.exponentialRampToValueAtTime(0.01, st + 0.35);
-        o2.connect(g2); g2.connect(g);
-        g.gain.setValueAtTime(0, st);
-        g.gain.linearRampToValueAtTime(vel * 0.16, st + 0.014);
-        g.gain.exponentialRampToValueAtTime(vel * 0.08, st + Math.min(durSec * 0.65, 0.9));
-        g.gain.linearRampToValueAtTime(0, end);
-        o1.start(st); o2.start(st); o1.stop(end + 0.04); o2.stop(end + 0.04);
-        activeVoices.push({ g, stop: (t) => { try { o1.stop(t); o2.stop(t); } catch (_) {} } });
+
+        if (currentSound === "grand" && grandState === "ready" && grandSamples.size) {
+          let bestM = 60, bestD = 999;
+          grandSamples.forEach((_, sm) => { const d = Math.abs(sm - m); if (d < bestD) { bestD = d; bestM = sm; } });
+          const src = audioCtx.createBufferSource();
+          src.buffer = grandSamples.get(bestM);
+          src.playbackRate.value = Math.pow(2, (m - bestM) / 12);
+          g.gain.setValueAtTime(0, st);
+          g.gain.linearRampToValueAtTime(vel * 0.42, st + 0.01);
+          g.gain.setValueAtTime(vel * 0.42, st + Math.max(0.08, durSec - 0.12));
+          g.gain.linearRampToValueAtTime(0, end);
+          src.connect(g);
+          src.start(st);
+          src.stop(end + 0.04);
+          activeVoices.push({ g, stop: (t) => { try { src.stop(t); } catch (_) {} } });
+        } else if (currentSound === "rhodes") {
+          const o1 = audioCtx.createOscillator(); o1.type = "sine"; o1.frequency.value = freq; o1.connect(g);
+          const o2 = audioCtx.createOscillator(); o2.type = "sine"; o2.frequency.value = freq * 2;
+          const g2 = audioCtx.createGain(); g2.gain.setValueAtTime(0.18, st); g2.gain.exponentialRampToValueAtTime(0.01, st + 0.35);
+          o2.connect(g2); g2.connect(g);
+          g.gain.setValueAtTime(0, st);
+          g.gain.linearRampToValueAtTime(vel * 0.16, st + 0.014);
+          g.gain.exponentialRampToValueAtTime(vel * 0.08, st + Math.min(durSec * 0.65, 0.9));
+          g.gain.linearRampToValueAtTime(0, end);
+          o1.start(st); o2.start(st); o1.stop(end + 0.04); o2.stop(end + 0.04);
+          activeVoices.push({ g, stop: (t) => { try { o1.stop(t); o2.stop(t); } catch (_) {} } });
+        } else {
+          // Soft Jazz Piano (also instant fallback while Grand Piano samples finish loading)
+          const o1 = audioCtx.createOscillator(); o1.type = "triangle"; o1.frequency.value = freq; o1.connect(g);
+          const o2 = audioCtx.createOscillator(); o2.type = "sine"; o2.frequency.value = freq * 2;
+          const g2 = audioCtx.createGain(); g2.gain.setValueAtTime(0.22, st); g2.gain.exponentialRampToValueAtTime(0.015, st + 0.5);
+          o2.connect(g2); g2.connect(g);
+          g.gain.setValueAtTime(0, st);
+          g.gain.linearRampToValueAtTime(vel * 0.15, st + 0.01);
+          g.gain.exponentialRampToValueAtTime(vel * 0.07, st + Math.min(durSec * 0.55, 0.85));
+          g.gain.linearRampToValueAtTime(0, end);
+          o1.start(st); o2.start(st); o1.stop(end + 0.04); o2.stop(end + 0.04);
+          activeVoices.push({ g, stop: (t) => { try { o1.stop(t); o2.stop(t); } catch (_) {} } });
+        }
       });
     }
 
@@ -966,6 +1040,15 @@
       if (completedSet.has(id)) completedSet.delete(id); else completedSet.add(id);
       localStorage.setItem(PROGRESS_KEY, JSON.stringify(Array.from(completedSet)));
       render();
+    };
+    document.getElementById("soundSelect").onchange = async (e) => {
+      currentSound = e.target.value;
+      if (currentSound === "grand") await loadGrandPiano();
+      else document.getElementById("soundStatus").textContent = "";
+      if (!isPlaying) {
+        const st = getStep(ALL_LESSONS[lessonIdx].steps[stepIdx]);
+        playNotes([st.bass, ...st.rh]);
+      }
     };
     document.getElementById("keySelect").onchange = (e) => {
       let diff = parseInt(e.target.value, 10);

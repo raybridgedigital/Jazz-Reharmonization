@@ -293,9 +293,9 @@
       <select id="librarySelect" class="btn" title="Saved MIDI library on this device" style="display:none;max-width:210px;"></select>
       <button class="btn" id="deleteLibBtn" title="Remove selected MIDI from saved library" style="display:none;">🗑</button>
       <select id="soundSelect" class="btn" title="Instrument sound">
-        <option value="rhodes">Rhodes EP</option>
-        <option value="grand">Grand Piano (Real)</option>
+        <option value="grand" selected>Grand Piano (Real)</option>
         <option value="piano">Soft Jazz Piano</option>
+        <option value="rhodes">Rhodes EP</option>
         <option value="organ">Warm Organ</option>
       </select>
       <span id="soundStatus" class="status-msg"></span>
@@ -837,7 +837,7 @@
 
     // =================== ANDROID-OPTIMIZED AUDIO ENGINE ===================
     let audioCtx = null, masterBus = null;
-    let currentSound = "rhodes";
+    let currentSound = "grand";
     let liveVoices = [];
     const grandSamples = new Map();
     let grandState = "idle";
@@ -879,6 +879,7 @@
         wet.connect(audioCtx.destination);
       }
       if (audioCtx.state === "suspended") audioCtx.resume();
+      if (currentSound === "grand" && grandState === "idle") loadGrandPiano();
     }
 
     async function loadGrandPiano() {
